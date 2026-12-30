@@ -2,6 +2,28 @@
 
 单文件 Web 应用，源码入口为 `index.html`。本文件随 GitHub 备份同步更新，按版本记录每次上线/同步的变更。
 
+## [v1.5.0] - 2026-12-30
+
+**人物定位自选 / 剧本修改模式与版本号 / 人物表与场景表导出 · 线上部署版**
+
+### 新增 · 人物定位自选
+- 人物编辑弹窗新增 `#cf_role` 下拉（主角 `lead` / 配角 `supporting` / 群演 `extra`，新建默认主角），`saveChar` 写入 `data.role = normRole(...)`；新增 `normRole()`、`roleChipHTML()`、`roleSuffix()`、`roleOrderNum()`，兼容中文与英文写法。
+- 卡片芯片、详情定位、人物窗口统计（主角 x · 配角 y · 群演 z）、关系弹窗下拉后缀、关系图节点副标题与旧数据归一化均适配；「主角」兜底查找改为严格 `=== 'lead'`，避免误选群演。
+
+### 新增 · 剧本改名、生成/修改模式、定版同步与版本号
+- 「剧本输出」更名为「剧本」（小说模式为「小说」），导航、视图标题、首页快捷入口与使用说明同步。
+- 剧本界面新增 `#scriptModeSeg` 模式切换（生成模式 / 修改模式）。修改模式隐藏生成/确认按钮，显示 `#revisePanel`：修改级别（小修改 / 较大修改 / 大修改）、修改意见、「按意见修改」「定版」「撤回未定版修改」与状态提示；切场次自动清空意见，无正文时禁用按钮。
+- `runRevision` 调 AI 带项目 brief / 场次 / 级别 / 意见 / 现有正文，改动记为「待定版」草稿 `s.revDraft`，不改版本号，可重复修改或撤回；`finalizeRevision` 定版时按级别 `bumpScriptVersion` 递增 `X.Y.Z`（小改 Z+1、较大改 Y+1 且 Z=0、大改 X+1 且 Y=Z=0），累计 `revisionCount`，当前版本记录加 `ver/level/final/opinion`，拦截重复定版；顶栏 `#scriptVerBadge`、版本面板 `#verSummary` 与版本列表显示版本号。
+- 定版同步 `syncProjectAfterRevision`：AI 返回 JSON（logline / outline / 场景字段 / 人物含 `isNew` / cast / worlds），合并时已有角色只更新非空字段、新角色按 `normRole` / `normMbti` 建档并按姓名解析 cast、场景仅非空覆盖；无 API 或失败时 `localCastSync` 只补出场人物，结果由 `#revSyncModal` 逐项列出。
+
+### 新增 · 人物表 / 场景表导出（Word .docx + Excel .xlsx）
+- 人物窗口与场景编排头部各增导出菜单（`#charExportMenu` / `#sceneExportMenu`），可选 Word / Excel，互斥打开、点外部或 Esc 关闭；小说模式下场景表按钮文案切为「导出章节表」。
+- 人物表 Word：横向 A4、统计行、9 列主表（按定位排序，MBTI「无」显示「无（不作性格分类）」），后附逐人「人物小传」条目；场景表 Word：横向 A4、统计行、11 列主表与「人物出场统计」表（小说模式改为章节列）。新增 Word 表格辅助 `docxCellXml/docxTableXml/docxPackage/docxDocXml/docxLandscapeSect`（表头重复、行不拆分、固定列宽）。
+- 人物表 Excel：3 个工作表「人物表」（17 列全字段、冻结前 3 行、自动筛选、表头深绿白字、隔行浅底）、「人物关系」（双向去重、标注单向/双向）、「概览」；场景表 Excel：3 个工作表「场景表 / 人物出场 / 统计」。由 `buildXlsxBlob` 手写 OOXML（inlineStr + styles.xml + worksheet），`zipStoreBlob` 支持自定义 mime。
+
+### 校验
+- `index.html` 共 586,290 字节 / 8,270 行，相对 v1.4.0 新增 919 行、删改 48 行；与线上部署版一致。四类表格导出经 `textutil` / `openpyxl` 读取核对，版本号序列、修改/撤回/定版/同步流程、人物定位与 390px 移动端布局均验证通过。
+
 ## [v1.4.0] - 2026-12-30
 
 **顶栏模式切换 / 文风上传分析 / 本地路径选择 / MBTI「无」与人物留空 · 线上部署版**
