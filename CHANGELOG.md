@@ -2,6 +2,23 @@
 
 单文件 Web 应用，源码入口为 `index.html`。本文件随 GitHub 备份同步更新，按版本记录每次上线/同步的变更。
 
+## [v1.4.0] - 2026-12-30
+
+**顶栏模式切换 / 文风上传分析 / 本地路径选择 / MBTI「无」与人物留空 · 线上部署版**
+
+### 新增
+- **顶栏剧本 / 小说切换**：顶栏原「推演本场」按钮改为 `#modeSwitch`（剧本 / 小说），`setProjectMode()` 切换当前项目 `p.mode` 并同步 `applyModeUI()` 高亮与 `aria-pressed`；无项目时置灰并提示先建立项目。⌘/Ctrl+Enter 推演快捷键与剧本输出页「生成／重写本场」保留。
+- **文风预设「上传文字自动分析」**：文风面板新增 `#styleUploadBtn`、`#styleFile` 与 `#styleSource` 区（粘贴框 `#st_source`、分析/清空按钮与状态提示）。`localStyleAnalysis` 按句长、长短句、引号对白、第一人称、感叹疑问、段落等统计本地生成七字段；配置 API 时 `analyzeStyleFromText` 以 `requestJSONChat`（temperature 0.4，样本前 6000 字）深度分析，失败自动回退本地并标红提示；结果填入 `#styleEditor` 可修改后保存。
+- **本地存储路径选择**：`#defaultProjectPath` / `#currentProjectPath` 默认只读，点击输入框或「选择文件夹」调出路径选择，另有「手动输入」切换（`toggleManualPath`）。`chooseLocalFolder` 优先走 Mac 客户端原生桥 `window.webkit.messageHandlers.pickFolder` → 回调 `window.__onFolderPicked(path)` 返回真实路径；浏览器依次降级 `showDirectoryPicker`（仅文件夹名）与 `webkitdirectory`。Mac 客户端同步支持 `pickFolder` 消息与 `NSOpenPanel` 选文件夹。
+
+### 调整与修复
+- **MBTI「无」与人物未填项留空**：`#cf_mbti` 改为「暂不设定」+「无 · 不作性格分类」+ 16 型；新增 `normMbti()` / `isMbtiNone()`，提示词增加「标为『无』时不套用类型框架」。手动新建/编辑人物不再调用 `autoFillCharacter`，未填字段保持「暂不设定」（无姓名显示「未命名人物」）；删除 MBTI 自动推导与旧数据兜底。AI 路径（创建配角、推演识别新角色、导入分析）保留自动补全并兼容「无」；帮助文案同步。
+- **输入框光标修复**：`setFieldValue()` 仅在非焦点时回写 value，修复作者信息、大纲、场景、搜索等输入框在中间按删除键时光标跳到末尾的问题；`renderColors()` 同样跳过正在编辑的颜色输入框。
+- **文件与图片兼容**：`bindFileOverlay()` 以覆盖式原生文件输入替代隐藏 `input.click()`，兼容 Safari / WKWebView；`compressImage()` 支持 12MB 与更多图片后缀，WebP 编码失败时降级 JPEG 并按尺寸/质量重试。
+
+### 校验
+- `index.html` 共 522,831 字节 / 7,393 行，相对 v1.3.0 新增 317 行、删改 59 行；与线上部署版一致。输入框编辑、文风本地/API 分析回退、文件夹选择、MBTI「无」、旧数据迁移与窄屏布局均已验证通过。
+
 ## [v1.3.0] - 2026-12-30
 
 **多格式导出（TXT / Word / PDF）与作品文件导入解析 · 线上部署版**
