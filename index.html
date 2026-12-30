@@ -1174,7 +1174,8 @@ html[data-skin="night"] .ap-preview{background:var(--accent);color:var(--accent-
   .topbar-actions .tbtn{padding:0 11px}
   .topbar-actions .tbtn span{display:none}
   .topbar-actions .tbtn#topHelp{white-space:nowrap}
-  #topGen{white-space:nowrap;flex:none}
+  .mode-switch{height:32px;padding:2px}
+  .mode-switch button{padding:0 10px}
 }
 @media(max-width:1080px){
   .home-cols{grid-template-columns:1fr}
@@ -1666,6 +1667,33 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
 @media(max-width:720px){
   .export-menu{min-width:216px}
 }
+/* --- 文件上传：原生覆盖式（兼容 Safari / WKWebView） --- */
+.file-btn{position:relative;display:inline-flex;flex:none;max-width:100%}
+.file-btn>.btn{pointer-events:none}
+.file-btn>.file-cover{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;z-index:3;font-size:0}
+.file-btn>.file-cover::-webkit-file-upload-button{cursor:pointer}
+.file-btn:hover>.btn{filter:brightness(.96)}
+.file-btn>.file-cover:focus-visible+.btn{outline:2px solid var(--accent);outline-offset:2px}
+/* --- 顶栏：剧本 / 小说切换 --- */
+.mode-switch{display:inline-flex;align-items:center;gap:2px;height:34px;padding:3px;border:1px solid var(--line-2);border-radius:8px;background:var(--paper);flex:none}
+.mode-switch button{height:26px;padding:0 14px;border:0;border-radius:6px;background:transparent;font-size:12.5px;color:var(--ink-3);white-space:nowrap;line-height:1;font-family:inherit}
+.mode-switch button:hover{color:var(--ink)}
+.mode-switch button.on{background:var(--ink);color:#fff;font-weight:600}
+.mode-switch.off{opacity:.55}
+/* --- 文风：上传文字分析 --- */
+.style-source{padding:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;margin-bottom:18px}
+.style-source .ss-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:10px}
+.style-source .ss-head b{font-size:13.5px}
+.style-source .ss-head .hint{font-size:12px;color:var(--ink-3)}
+.style-source textarea{width:100%;min-height:88px;margin-bottom:10px}
+.style-source .ss-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.style-source .ss-foot .hint{font-size:12px;color:var(--ink-3);flex:1;min-width:180px}
+.style-source .ss-foot .hint.bad{color:#c0392b}
+/* --- 本地存储：路径选择 --- */
+.path-pick{display:flex;align-items:center;gap:8px}
+.path-pick .inp{flex:1;min-width:0}
+.path-pick .inp[readonly]{cursor:pointer;background:var(--surface-2)}
+@media(max-width:720px){.path-pick{flex-wrap:wrap}.path-pick .inp{flex-basis:100%}}
 </style>
 </head>
 <body data-ui>
@@ -1751,7 +1779,7 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
         <button class="tbtn" id="topAppearance" title="修改主题、强调色与背景"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18z"/></svg><span>外观</span></button>
         <button class="tbtn" id="topHelp">使用说明</button>
       </div>
-      <button class="tbtn primary" id="topGen" title="推演当前场次"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/></svg><span class="tbtn-label">推演本场</span><span class="shortcut" id="genShortcut">⌘↵</span></button>
+      <div class="mode-switch" id="modeSwitch" role="group" aria-label="切换剧本 / 小说模式" title="切换剧本模式 / 小说模式"><button type="button" data-mode="script" class="on">剧本</button><button type="button" data-mode="novel">小说</button></div>
     </header>
 
     <div class="views">
@@ -2091,7 +2119,7 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
       </div>
       <div class="grid2">
         <div class="field"><label>身份背景</label><input class="inp" id="cf_identity" placeholder="职业、家庭、社会关系等"></div>
-        <div class="field"><label>MBTI <span class="hint">只用于理解人物，不会写进剧本</span></label><select class="inp" id="cf_mbti"><option value="">未设置（参考性格自动判断）</option><option value="INTJ">INTJ · 建筑师</option><option value="INTP">INTP · 逻辑学家</option><option value="ENTJ">ENTJ · 指挥官</option><option value="ENTP">ENTP · 辩论家</option><option value="INFJ">INFJ · 提倡者</option><option value="INFP">INFP · 调停者</option><option value="ENFJ">ENFJ · 主人公</option><option value="ENFP">ENFP · 竞选者</option><option value="ISTJ">ISTJ · 物流师</option><option value="ISFJ">ISFJ · 守卫者</option><option value="ESTJ">ESTJ · 总经理</option><option value="ESFJ">ESFJ · 执政官</option><option value="ISTP">ISTP · 鉴赏家</option><option value="ISFP">ISFP · 探险家</option><option value="ESTP">ESTP · 企业家</option><option value="ESFP">ESFP · 表演者</option></select></div>
+        <div class="field"><label>MBTI <span class="hint">只用于理解人物，不会写进剧本；选「无」表示不以此作为性格锚点</span></label><select class="inp" id="cf_mbti"><option value="">暂不设定</option><option value="无">无 · 不作性格分类</option><option value="INTJ">INTJ · 建筑师</option><option value="INTP">INTP · 逻辑学家</option><option value="ENTJ">ENTJ · 指挥官</option><option value="ENTP">ENTP · 辩论家</option><option value="INFJ">INFJ · 提倡者</option><option value="INFP">INFP · 调停者</option><option value="ENFJ">ENFJ · 主人公</option><option value="ENFP">ENFP · 竞选者</option><option value="ISTJ">ISTJ · 物流师</option><option value="ISFJ">ISFJ · 守卫者</option><option value="ESTJ">ESTJ · 总经理</option><option value="ESFJ">ESFJ · 执政官</option><option value="ISTP">ISTP · 鉴赏家</option><option value="ISFP">ISFP · 探险家</option><option value="ESTP">ESTP · 企业家</option><option value="ESFP">ESFP · 表演者</option></select></div>
       </div>
       <div class="field"><label>外貌与体态 <span class="hint">可拍摄的外形特征</span></label><input class="inp" id="cf_appearance" placeholder="写下可拍摄的外形特征"></div>
       <div class="field"><label>性格内核 <span class="hint">决定他在冲突中会怎么选</span></label><textarea class="ta" id="cf_personality" placeholder="写下性格特点与在冲突中的反应"></textarea></div>
@@ -2105,7 +2133,7 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
         <button type="button" class="btn sm" id="cf_addLink">＋ 添加关系</button>
       </div>
       <div class="field"><label>关系备注 <span class="hint">选填：补充这段关系的来龙去脉</span></label><textarea class="ta" id="cf_relations" placeholder="补充这段关系的来龙去脉"></textarea></div>
-      <div class="field"><label>人物弧光 <span class="hint">选填：留空会参考其他内容自动补全</span></label><textarea class="ta" id="cf_arc" placeholder="全剧中他将发生怎样的变化"></textarea></div>
+      <div class="field"><label>人物弧光 <span class="hint">选填：留空即为「暂不设定」，不会自动生成</span></label><textarea class="ta" id="cf_arc" placeholder="全剧中他将发生怎样的变化"></textarea></div>
       <div class="field" style="margin-bottom:0"><label>标识色 <span class="hint">可选预设，也可输入任意颜色</span></label><div class="color-row" id="colorRow"></div><div class="custom-color"><input type="color" id="cf_customColor" value="#a8632a" aria-label="自定义人物标识色"><input class="inp" id="cf_colorHex" placeholder="#a8632a" maxlength="7" aria-label="颜色色值"></div></div>
     </div>
     <div class="modal-foot">
@@ -2326,7 +2354,13 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
         <div class="field" style="margin-bottom:0"><label>固定创作习惯 <span class="hint">会作为个人偏好进入每次推演</span></label><textarea class="ta" id="authorHabits" placeholder="写下固定的写作习惯与禁忌"></textarea></div>
       </section>
       <section class="workspace-pane" data-wpane="style">
-        <div class="workspace-toolbar"><div><h3>文风预设</h3><p>把长篇文风拆成可复用的描述、语言、对白与禁忌。</p></div><button class="btn accent" id="newStylePreset">＋ 新建预设</button></div>
+        <div class="workspace-toolbar"><div><h3>文风预设</h3><p>把长篇文风拆成可复用的描述、语言、对白与禁忌；也可以上传一段文字，自动分析生成预设。</p></div><div class="au-actions"><button class="btn" id="styleUploadBtn">上传文字生成预设</button><button class="btn accent" id="newStylePreset">＋ 新建预设</button></div></div>
+        <input type="file" id="styleFile" accept=".txt,.md,.markdown,.text,.pdf,.doc,.docx,text/plain,text/markdown,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+        <div class="style-source" id="styleSource">
+          <div class="ss-head"><b>从文字自动分析文风</b><span class="hint">上传 TXT / Word / PDF，或直接粘贴一段有代表性的文字（建议 300 字以上），自动拆解成整体文风、语言、对白、习惯与禁用清单</span></div>
+          <textarea class="ta" id="st_source" placeholder="把想分析的文字粘贴到这里，再点右下角「分析并填入」"></textarea>
+          <div class="ss-foot"><span class="hint" id="styleSourceMeta">已配置 API 时由模型深度分析；未配置时使用本地统计规则分析，结果可修改后再保存。</span><div class="au-actions"><button class="btn sm ghost" id="styleClearBtn">清空</button><button class="btn sm accent" id="styleAnalyzeBtn">分析并填入</button></div></div>
+        </div>
         <div class="style-preset-list" id="stylePresetList"></div>
         <div class="group-editor" id="styleEditor" hidden>
           <div class="grid2"><div class="field"><label>预设名称</label><input class="inp" id="st_name" placeholder="预设名称"></div><div class="field"><label>一句话风格</label><input class="inp" id="st_summary" placeholder="一句话风格"></div></div>
@@ -2350,8 +2384,8 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
       </section>
       <section class="workspace-pane" data-wpane="storage">
         <div class="storage-card"><h3>本地数据与备份</h3><p>数据保存在浏览器 localStorage。清理浏览器数据、更换设备或更换浏览器前，请先导出备份。</p><div class="au-actions"><button class="btn accent" id="exportWorkspace">导出完整备份</button><button class="btn" id="importWorkspace">导入完整备份</button><input type="file" id="workspaceFile" accept=".json,application/json" hidden><input type="file" id="projectFile" accept=".json,application/json" hidden></div></div>
-        <div class="field" style="margin-top:22px"><label>默认项目归档位置 <span class="hint">仅作为本地备忘位置，不会自动上传</span></label><input class="inp" id="defaultProjectPath" placeholder="本地文件夹路径"></div>
-        <div class="field"><label>当前项目位置</label><input class="inp" id="currentProjectPath" placeholder="本地文件夹路径"></div>
+        <div class="field" style="margin-top:22px"><label>默认项目归档位置 <span class="hint">仅作为本地备忘位置，不会自动上传；点击输入框或「选择文件夹」调出本机路径选择</span></label><div class="path-pick"><input class="inp" id="defaultProjectPath" readonly placeholder="点击选择本地文件夹"><button type="button" class="btn sm" id="pickDefaultPath">选择文件夹</button><button type="button" class="btn sm ghost" id="manualDefaultPath">手动输入</button></div></div>
+        <div class="field"><label>当前项目位置 <span class="hint" id="currentProjectLabel">先打开一个项目后可记录它的保存位置</span></label><div class="path-pick"><input class="inp" id="currentProjectPath" readonly placeholder="点击选择本地文件夹"><button type="button" class="btn sm" id="pickCurrentPath">选择文件夹</button><button type="button" class="btn sm ghost" id="manualCurrentPath">手动输入</button></div></div>
         <div class="side-note"><b>存储状态：</b><span id="storageStatus">计算中…</span><br>头像与背景会压缩后保存；若空间不足，请导出备份并移除不用的图片。</div>
       </section>
       <section class="workspace-pane" data-wpane="bug">
@@ -2442,7 +2476,7 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
     <div class="modal-body" style="font-size:13.5px;line-height:1.85;color:var(--ink-2)">
       <p><b style="color:var(--ink)">准备素材：</b></p>
       <p>① 点击顶部<b>导入作品</b>，上传或粘贴剧本、小说、文本（支持 .txt / .md / .pdf / .doc / .docx），可用 API 一键分析并创建人物、世界观、大纲与推荐分组。新建项目时也可以直接导入文件或粘贴文本，创建后会自动分析并填入人物、素材与场次；没有配置 API 时用本地规则拆分。</p>
-      <p>② 在<b>人物窗口</b>点「创建人物」或「创建配角」：所有字段都不是必填，没填的部分会参考已写内容与当前项目自动补全。配角也可以只写一句描述让 AI 生成，或在推演剧本后自动识别出场的新角色并加入。人物卡片右上角的 × 可以快速删除人物，卡片上方的搜索框可以按姓名、身份、MBTI 等查找。<b>MBTI</b>只作为理解人物的思考辅助，不会写进剧本。</p>
+      <p>② 在<b>人物窗口</b>点「创建人物」：所有字段都不是必填，<b>没有填写的部分会保持「暂不设定」，不会自动生成</b>，之后可随时点「编辑档案」补充。「创建配角」或推演后自动识别的角色仍会按描述与正文自动补全。人物卡片右上角的 × 可以快速删除人物，卡片上方的搜索框可以按姓名、身份、MBTI 等查找。<b>MBTI</b>只作为理解人物的思考辅助，不会写进剧本；选择「无」表示这个人物不以此作为性格锚点、无法被性格类型分类。</p>
       <p>③ 在<b>世界观设定</b>写下故事的时代、地点与规则，作为写戏的环境依据；名称或内容留空时也会自动补全。</p>
       <p>④ 人物与世界观都支持独立<b>分组</b>；<b>素材组</b>则把两类素材一起打包。编排场景时可分别一键调用，也可单独挑选。</p>
       <p>⑤ 人物窗口顶部的<b>人物分组</b>用于按分组筛选人物。点右侧「人物分组与关系」进入独立的<b>人物分组与关系</b>页，可在「按人物」与「按分组」之间切换：按人物查看并编辑两人的关系与关系词；按分组查看势力范围与成员之间的连线，并能新建分组、修改名称、说明、颜色与成员。</p>
@@ -2653,28 +2687,61 @@ const $$=s=>Array.from(document.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function compressImage(file,maxSize,quality,square){
   return new Promise((resolve,reject)=>{
-    if(!file||!/^image\//.test(file.type)){reject(new Error('请选择图片文件'));return}
-    if(file.size>8*1024*1024){reject(new Error('图片不能超过 8MB'));return}
+    const okType=file&&(/^image\//.test(file.type||'')||/\.(png|jpe?g|webp|gif|bmp|avif|heic|heif)$/i.test(file.name||''));
+    if(!okType){reject(new Error('请选择图片文件（JPG / PNG / WebP）'));return}
+    if(file.size>12*1024*1024){reject(new Error('图片不能超过 12MB'));return}
     const url=URL.createObjectURL(file),img=new Image();
     img.onload=()=>{
       try{
-        let w=img.naturalWidth,h=img.naturalHeight;
-        const scale=Math.min(1,maxSize/Math.max(w,h));w=Math.max(1,Math.round(w*scale));h=Math.max(1,Math.round(h*scale));
-        const canvas=document.createElement('canvas');canvas.width=square?maxSize:w;canvas.height=square?maxSize:h;
-        const ctx=canvas.getContext('2d');ctx.fillStyle='#e8ebe3';ctx.fillRect(0,0,canvas.width,canvas.height);
-        if(square){const side=Math.min(w,h),sx=(w-side)/2,sy=(h-side)/2;ctx.drawImage(img,sx,sy,side,side,0,0,maxSize,maxSize)}
-        else ctx.drawImage(img,0,0,w,h);
-        resolve(canvas.toDataURL('image/webp',quality));
+        const encode=(size,q)=>{
+          let w=img.naturalWidth||size,h=img.naturalHeight||size;
+          const scale=Math.min(1,size/Math.max(w,h));w=Math.max(1,Math.round(w*scale));h=Math.max(1,Math.round(h*scale));
+          const canvas=document.createElement('canvas');canvas.width=square?size:w;canvas.height=square?size:h;
+          const ctx=canvas.getContext('2d');ctx.fillStyle='#e8ebe3';ctx.fillRect(0,0,canvas.width,canvas.height);
+          if(square){const side=Math.min(w,h),sx=(w-side)/2,sy=(h-side)/2;ctx.drawImage(img,sx,sy,side,side,0,0,size,size)}
+          else ctx.drawImage(img,0,0,w,h);
+          let out=canvas.toDataURL('image/webp',q);
+          if(!/^data:image\/webp/i.test(out))out=canvas.toDataURL('image/jpeg',q);
+          return out;
+        };
+        let size=maxSize,q=quality,out=encode(size,q);
+        const maxLen=(square?1100000:1900000);
+        // 编码失败或体积过大（例如环境不支持 WebP 编码）时逐步降尺寸、降质量重试
+        for(let i=0;i<4&&(!/^data:image\/(webp|jpeg|png)/i.test(out)||out.length>maxLen);i++){
+          size=Math.max(96,Math.round(size*.78));q=Math.max(.5,q-.08);out=encode(size,q);
+        }
+        if(!/^data:image\/(webp|jpeg|png)/i.test(out))throw new Error('图片编码失败，请换一张图片试试');
+        resolve(out);
       }catch(e){reject(e)}finally{URL.revokeObjectURL(url)}
     };
-    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('图片读取失败'))};img.src=url;
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('图片读取失败：请换成 JPG 或 PNG 格式后再试'))};img.src=url;
   });
+}
+function bindFileOverlay(btn,input){
+  btn=typeof btn==='string'?document.querySelector(btn):btn;
+  input=typeof input==='string'?document.querySelector(input):input;
+  if(!btn||!input||btn.dataset.fileBound)return;
+  btn.dataset.fileBound='1';
+  const wrap=document.createElement('span');wrap.className='file-btn';
+  btn.parentNode.insertBefore(wrap,btn);wrap.appendChild(btn);
+  let inp=input;
+  if(input.dataset.fileMounted){
+    // 同一个 input 被多个按钮共用时，为后续按钮复制一个同配置的输入框并转发 change
+    inp=input.cloneNode(false);inp.removeAttribute('id');
+    inp.addEventListener('change',e=>{try{if(typeof input.onchange==='function')input.onchange.call(input,e)}finally{inp.value=''}});
+  }else{
+    input.dataset.fileMounted='1';inp=input;
+  }
+  const lab=btn.getAttribute('aria-label')||btn.textContent.trim()||'选择文件';
+  inp.removeAttribute('hidden');inp.classList.add('file-cover');inp.setAttribute('aria-label',lab);inp.title=lab;
+  wrap.insertBefore(inp,btn);
+  // 按钮只负责外观，真实点击由覆盖其上的原生文件输入框接收（Safari / WKWebView 下隐藏 input.click() 会失效）
+  btn.setAttribute('aria-hidden','true');btn.tabIndex=-1;btn.onclick=null;
 }
 const platform=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;
 const isMac=/mac|iphone|ipad|ipod/i.test(platform);
 document.documentElement.classList.add(isMac?'platform-mac':'platform-win');
 $('#platformLabel').textContent=isMac?'macOS 适配':'Windows 适配';
-$('#genShortcut').textContent=isMac?'⌘↵':'Ctrl↵';
 
 function blankProject(name,genre,mode){
   return {id:uid(),title:name||'未命名项目',genre:genre||'',mode:mode==='novel'?'novel':'script',logline:'',outline:'',characters:[],worlds:[],groups:[],characterGroups:[],worldGroups:[],worldbook:[],styleId:'',scenes:[],activeSceneId:null,
@@ -2721,7 +2788,7 @@ function relationsText(p,c){
   const chars=p.characters||[],seen=new Map();
   (c.links||[]).forEach(l=>{const o=chars.find(x=>x.id===l.to);if(o&&o.id!==c.id&&!seen.has(o.id))seen.set(o.id,l.label||'相关')});
   chars.forEach(o=>{if(o.id===c.id||seen.has(o.id))return;const l=(o.links||[]).find(x=>x.to===c.id);if(l)seen.set(o.id,l.label||'相关')});
-  const parts=Array.from(seen.keys()).map(id=>{const o=chars.find(x=>x.id===id);return o?`与${o.name}：${seen.get(id)}`:''}).filter(Boolean);
+  const parts=Array.from(seen.keys()).map(id=>{const o=chars.find(x=>x.id===id);return o?`与${o.name||'未命名人物'}：${seen.get(id)}`:''}).filter(Boolean);
   const note=String((c&&c.relations)||'').trim();
   if(parts.length&&note)return parts.join('；')+'。备注：'+note;
   return parts.join('；')||note;
@@ -2746,8 +2813,16 @@ const MBTI_TYPES={
   ESTP:['企业家','行动快、胆子大，擅长临场应变'],
   ESFP:['表演者','外向鲜活，善于把气氛带动起来']
 };
-function mbtiLabel(t){const k=String(t||'').toUpperCase();return MBTI_TYPES[k]?k+' · '+MBTI_TYPES[k][0]:k}
-function mbtiDesc(t){const k=String(t||'').toUpperCase();return MBTI_TYPES[k]?MBTI_TYPES[k][1]:''}
+function normMbti(v){
+  const raw=String(v==null?'':v).trim();
+  if(!raw)return '';
+  if(raw==='无'||/^(none|n\/a|na|no\s*mbti|无\s*mbti)$/i.test(raw))return '无';
+  const k=raw.toUpperCase();
+  return MBTI_TYPES[k]?k:'';
+}
+function isMbtiNone(t){return String(t||'').trim()==='无'}
+function mbtiLabel(t){const k=String(t||'').toUpperCase();if(k==='无')return '无 · 不作性格分类';return MBTI_TYPES[k]?k+' · '+MBTI_TYPES[k][0]:k}
+function mbtiDesc(t){const k=String(t||'').toUpperCase();if(k==='无')return '这个人物不以 MBTI 作为性格锚点，按具体经历与行为来写（无法被性格类型分类）';return MBTI_TYPES[k]?MBTI_TYPES[k][1]:''}
 function autoMbti(c){
   const t=[c&&c.personality,c&&c.speech,c&&c.bio,c&&c.identity,c&&c.motivation,c&&c.appearance].filter(Boolean).join(' ');
   const h=hashStr(t||'人物');
@@ -2837,7 +2912,6 @@ function autoFillCharacter(p,c,seedText){
     c.arc=role==='supporting'?pickBy(['从旁观与回避，走到愿意伸手帮一次忙；在这件事里找回了自己的位置。','从看轻对方、处处留心眼，到在关键时刻选择相信一次。','从只想守住自己的小日子，到愿意为在意的人冒一次险。'],h+15):pickBy(['从回避过去，到愿意把真相说出口，并为此承担后果。','从一味守住已有的东西，到学会放手，再重新开始。','从借别人的标准衡量自己，到找到真正想写、想过的生活。'],h+15);
     filled.push('人物弧光');
   }
-  if(empty('mbti')){c.mbti=autoMbti(c);filled.push('MBTI')}
   return filled;
 }
 function autoFillWorld(w,p){
@@ -2996,7 +3070,7 @@ function normalizeState(s){
     if(!p.worldbook)p.worldbook=[];
     if(!p.location)p.location='';
     if(!p.styleId)p.styleId='';
-    p.characters.forEach(c=>{if(c.role!=='supporting')c.role='lead';if(typeof c.mbti!=='string'||!c.mbti)c.mbti=autoMbti(c)});
+    p.characters.forEach(c=>{if(c.role!=='supporting')c.role='lead';c.mbti=normMbti(c.mbti)});
     ensureCharLinks(p);
     p.scenes.forEach(sc=>{
       if(!sc.pov)sc.pov='第三人称限知';if(!sc.cast)sc.cast=[];if(!sc.worldIds)sc.worldIds=[];
@@ -3031,7 +3105,20 @@ function applyModeUI(){
   $('#exportScript').textContent=novel?'导出全本':'导出全剧';
   const navScript=$('.nav-item[data-view="script"] .nav-label');
   if(navScript)navScript.textContent=novel?'小说输出':'剧本输出';
+  const ms=$('#modeSwitch');
+  if(ms){ms.classList.toggle('off',!p);ms.querySelectorAll('button').forEach(b=>{const on=b.dataset.mode===(novel?'novel':'script');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
 }
+function setProjectMode(mode){
+  const p=P();if(!p){toast('请先建立项目，再切换剧本 / 小说模式',true);return}
+  const next=mode==='novel'?'novel':'script';
+  if((p.mode==='novel')===(next==='novel'))return;
+  p.mode=next;save();
+  flushTypingVersion&&scriptScene()&&flushTypingVersion(scriptScene().s);
+  renderAll();
+  if($('#wsProjectList'))renderWorkspaceProjects();
+  toast('已切换为'+(next==='novel'?'小说模式':'剧本模式'));
+}
+$$('#modeSwitch button').forEach(b=>b.onclick=()=>setProjectMode(b.dataset.mode));
 
 /* ---------- Toast ---------- */
 let toastTimer;
@@ -3472,7 +3559,7 @@ function openProjectDetail(id){
 $('#pd_edit').onclick=()=>{const id=viewingProjId;close('projDetailModal');if(id)openProjectEdit(id)};
 $('#pd_enter').onclick=()=>{const id=viewingProjId;close('projDetailModal');if(id)enterProject(id)};
 $('#projPageNew').onclick=openNewProject;
-$('#projPageImport').onclick=()=>$('#projectFile').click();
+bindFileOverlay('#projPageImport','#projectFile');
 
 /* ---------- 项目 ---------- */
 function renderProjects(){
@@ -3598,9 +3685,9 @@ function renderChars(){
       el.innerHTML=`<div class="stripe" style="background:${esc(c.color)}"></div>
         <div class="char-head">
           <div class="avatar" style="background:${esc(c.color)}">${avatarInner(c)}</div>
-          <div style="min-width:0"><div class="char-name">${esc(c.name||'未命名')}</div><div class="char-ident">${esc(c.identity||'身份待补充')}${c.age?' · '+esc(c.age)+'岁':''}</div></div>
+          <div style="min-width:0"><div class="char-name">${esc(c.name||'未命名人物')}</div><div class="char-ident">${esc(c.identity||'暂不设定')}${c.age?' · '+esc(c.age)+'岁':''}</div></div>
         </div>
-        <div class="chips">${charRole(c)==='supporting'?'<span class="chip role">配角</span>':'<span class="chip">主角</span>'}${c.mbti?`<span class="chip">${esc(c.mbti)}</span>`:''}${c.auto?'<span class="chip auto">推演加入</span>':''}${c.bio?'<span class="chip k">小传已建立</span>':''}</div>
+        <div class="chips">${charRole(c)==='supporting'?'<span class="chip role">配角</span>':'<span class="chip">主角</span>'}${c.mbti?`<span class="chip">${esc(isMbtiNone(c.mbti)?'MBTI：无':c.mbti)}</span>`:''}${c.auto?'<span class="chip auto">推演加入</span>':''}${c.bio?'<span class="chip k">小传已建立</span>':''}</div>
         <button type="button" class="char-del" data-del="${esc(c.id)}" title="快速删除人物" aria-label="删除人物 ${esc(c.name||'')}">×</button>`;
       el.onclick=e=>{if(e.target.closest('.char-del'))return;selectedCharId=c.id;renderChars()};
       const del=el.querySelector('.char-del');del.onclick=e=>{e.stopPropagation();quickDeleteChar(c.id)};
@@ -3621,25 +3708,25 @@ if($('#charSearch')){
 }
 if($('#charSearchClear'))$('#charSearchClear').onclick=()=>{charSearch='';const s=$('#charSearch');if(s){s.value='';s.focus()}renderChars()};
 function characterDetailHTML(p,c){
-  const item=(label,value)=>`<div class="detail-item"><label>${esc(label)}</label><div>${esc(value||'待补充')}</div></div>`;
+  const item=(label,value)=>`<div class="detail-item"><label>${esc(label)}</label><div>${esc(value||'暂不设定')}</div></div>`;
   const rel=relationsText(p,c);
   const mbti=c.mbti?`${mbtiLabel(c.mbti)}${mbtiDesc(c.mbti)?'：'+mbtiDesc(c.mbti):''}`:'';
   return `<div class="detail-head">
       <div class="avatar" style="background:${esc(c.color)}">${avatarInner(c)}</div>
-      <div class="detail-title"><h2>${esc(c.name||'未命名人物')}</h2><p>${esc(c.identity||'身份待补充')}${c.age?' · '+esc(c.age)+'岁':''}${c.gender?' · '+esc(c.gender):''} · ${roleLabel(c)}${c.auto?' · 推演自动加入':''}</p></div>
+      <div class="detail-title"><h2>${esc(c.name||'未命名人物')}</h2><p>${esc(c.identity||'暂不设定')}${c.age?' · '+esc(c.age)+'岁':''}${c.gender?' · '+esc(c.gender):''} · ${roleLabel(c)}${c.auto?' · 推演自动加入':''}</p></div>
       <button class="btn" id="detailEditChar">编辑档案</button>
     </div>
-    <div class="detail-section"><h3>人物小传</h3><div class="detail-bio">${esc(c.bio||'还没有填写人物小传。点击「编辑档案」，写下这个人的身世、成长与关键经历。')}</div></div>
+    <div class="detail-section"><h3>人物小传</h3><div class="detail-bio">${esc(c.bio||'暂不设定。点击「编辑档案」，可随时补充这个人的身世、成长与关键经历。')}</div></div>
     <div class="detail-section detail-grid">
       ${item('性格内核',c.personality)}
-      ${item('MBTI · 思考理解辅助（不写入剧本）',mbti||'未设置')}
+      ${item('MBTI · 思考理解辅助（不写入剧本）',mbti||'暂不设定')}
       ${item('说话口吻与用词习惯',c.speech)}
       ${item('核心动机',c.motivation)}
       ${item('秘密 / 隐情',c.secret)}
       ${item('人物关系',rel)}
       ${item('人物弧光',c.arc)}
     </div>
-    <div class="detail-section"><h3>外貌与体态</h3><div class="detail-bio" style="font-family:var(--font-ui);font-size:15px;line-height:1.8">${esc(c.appearance||'待补充')}</div></div>`;
+    <div class="detail-section"><h3>外貌与体态</h3><div class="detail-bio" style="font-family:var(--font-ui);font-size:15px;line-height:1.8">${esc(c.appearance||'暂不设定')}</div></div>`;
 }
 const CF=['name','bio','age','gender','mbti','identity','appearance','personality','speech','motivation','secret','relations','arc'];
 let editingLinks=[];
@@ -3689,7 +3776,7 @@ function renderAvatarPreview(){
   box.innerHTML=editingAvatar?`<img src="${esc(editingAvatar)}" alt="头像预览">`:esc(($('#cf_name').value||'角').slice(0,1));
 }
 $('#cf_name').addEventListener('input',renderAvatarPreview);
-$('#uploadAvatar').onclick=()=>$('#avatarFile').click();
+bindFileOverlay('#uploadAvatar','#avatarFile');
 $('#avatarFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{editingAvatar=await compressImage(f,320,.86,true);renderAvatarPreview();toast('头像已载入，保存人物后生效')}
@@ -3700,8 +3787,8 @@ function renderColors(){
   const row=$('#colorRow');row.innerHTML='';
   COLORS.forEach(col=>{const d=document.createElement('div');d.className='color-opt'+(col.toLowerCase()===String(editingColor).toLowerCase()?' on':'');d.style.background=col;d.title=col;d.onclick=()=>{editingColor=col;renderColors()};row.appendChild(d)});
   const custom=$('#cf_customColor'),hex=$('#cf_colorHex');
-  if(/^#[0-9a-f]{6}$/i.test(editingColor||''))custom.value=editingColor;
-  hex.value=editingColor||'';
+  if(/^#[0-9a-f]{6}$/i.test(editingColor||'')){if(document.activeElement!==custom)custom.value=editingColor}
+  if(document.activeElement!==hex)hex.value=editingColor||'';
 }
 $('#cf_customColor').oninput=e=>{editingColor=e.target.value;renderColors()};
 $('#cf_colorHex').oninput=e=>{const v=e.target.value.trim();if(/^#[0-9a-f]{6}$/i.test(v)){editingColor=v;renderColors()}};
@@ -3725,11 +3812,10 @@ $('#saveChar').onclick=()=>{
     c=Object.assign({id:uid(),role:'lead',auto:false},data);p.characters.push(c);selectedCharId=c.id;
     p.characters.forEach(o=>{if(o.id!==c.id&&seen.has(o.id)&&Array.isArray(o.links))o.links=o.links.filter(l=>l.to!==c.id)});
   }
-  const filled=autoFillCharacter(p,c);
   if(p.characters.length===1&&!selectedCharId)selectedCharId=c.id;
   save();close('charModal');renderChars();renderProjects();renderProjectsPage();
-  if(!editingCharId)logActivity(`新建人物 · ${c.name}`);
-  toast(filled.length?`人物已保存，已自动补全：${filled.join('、')}`:'人物已保存');
+  if(!editingCharId)logActivity(`新建人物 · ${c.name||'未命名人物'}`);
+  toast('人物已保存（未填写的部分保持「暂不设定」）');
 };
 $('#delChar').onclick=()=>{
   const p=P();if(!p||!editingCharId)return;
@@ -4102,7 +4188,7 @@ $('#topAddSupport').onclick=openSupportModal;
 async function requestSupportCharacter(p,input){
   const system=`你是资深编剧，正在为项目设计一位有戏剧功能的配角。请参考项目梗概、大纲、已有角色和用户描述，写出完整、具体、能直接用于推演的人物设定。
 只输出一个合法 JSON 对象，不要 Markdown 或解释：
-{"name":"姓名","age":"年龄数字","gender":"男/女","identity":"身份背景","appearance":"外貌体态","bio":"人物小传（身世与关键经历）","personality":"性格内核","speech":"说话口吻与用词习惯","motivation":"核心动机","secret":"秘密或隐情","relations":"人物关系概述","arc":"人物弧光","mbti":"MBTI 四字母类型，如 ISFJ","relationTo":"与哪一位已有角色关系最紧密（填已有角色姓名，没有就留空）","relationLabel":"关系词，如旧友/同事/对手/母女"}
+{"name":"姓名","age":"年龄数字","gender":"男/女","identity":"身份背景","appearance":"外貌体态","bio":"人物小传（身世与关键经历）","personality":"性格内核","speech":"说话口吻与用词习惯","motivation":"核心动机","secret":"秘密或隐情","relations":"人物关系概述","arc":"人物弧光","mbti":"MBTI 四字母类型，如 ISFJ；若这个角色不适合被性格类型归类，填「无」","relationTo":"与哪一位已有角色关系最紧密（填已有角色姓名，没有就留空）","relationLabel":"关系词，如旧友/同事/对手/母女"}
 要求：配角要有明确的叙事功能，不要抢主角弧光；设定具体、可拍摄、贴合项目题材；关系必须与已有角色衔接。`;
   const user=`${projectBrief(p)}\n\n${input.target?`指定主要关系对象：${input.target.name}\n`:''}${input.name?`指定姓名：${input.name}\n`:''}用户描述：${input.brief||'（未指定，请自动设计一位能推动主线或补足世界的配角）'}`;
   return requestJSONChat(system,user,0.8);
@@ -4114,7 +4200,7 @@ function normalizeSupportData(p,o,input){
   if(!name||p.characters.some(c=>c.name===name))name=autoPersonName(p,(input.brief||'')+str(o.identity));
   const c={id:uid(),role:'supporting',auto:false,avatar:'',color:COLORS[(p.characters||[]).length%COLORS.length],
     name,age:str(o.age),gender:str(o.gender),identity:str(o.identity),appearance:str(o.appearance),bio:str(o.bio),
-    personality:str(o.personality),speech:str(o.speech),motivation:str(o.motivation),secret:str(o.secret),relations:str(o.relations),arc:str(o.arc),mbti:MBTI_TYPES[str(o.mbti).toUpperCase()]?str(o.mbti).toUpperCase():'',links:[]};
+    personality:str(o.personality),speech:str(o.speech),motivation:str(o.motivation),secret:str(o.secret),relations:str(o.relations),arc:str(o.arc),mbti:normMbti(o.mbti),links:[]};
   if(c.gender&&!/^(男|女)/.test(c.gender))c.gender='';
   autoFillCharacter(p,c,input.brief);
   const relName=str(o.relationTo),relLabel=(str(o.relationLabel)||'相关').slice(0,20);
@@ -4194,7 +4280,7 @@ async function autoExtractCharacters(p,s,script){
     try{
       const system=`你是剧本统筹。请从刚生成的${isNovel(p)?'小说章节':'剧本'}里，找出新出现、且不在「已有角色」名单中的配角。
 规则：只收有台词或推动动作的具名/有明确称呼的角色；旁白、环境中的泛称（如「路人」「众人」「店员」）、群众不算；不要重复列出已有角色；宁少勿滥。
-只输出 JSON：{"characters":[{"name":"姓名或称呼","age":"年龄或空","gender":"男/女或空","identity":"身份","appearance":"外貌体态","bio":"人物小传","personality":"性格内核","speech":"说话口吻","motivation":"核心动机","secret":"秘密或空","relations":"与已有角色的关系","arc":"人物弧光","mbti":"MBTI 四字母类型或空","relationTo":"已有角色姓名或空","relationLabel":"关系词"}]}
+只输出 JSON：{"characters":[{"name":"姓名或称呼","age":"年龄或空","gender":"男/女或空","identity":"身份","appearance":"外貌体态","bio":"人物小传","personality":"性格内核","speech":"说话口吻","motivation":"核心动机","secret":"秘密或空","relations":"与已有角色的关系","arc":"人物弧光","mbti":"MBTI 四字母类型、「无」或空","relationTo":"已有角色姓名或空","relationLabel":"关系词"}]}
 没有新角色就输出 {"characters":[]}。设定要基于文中表现合理补全，贴合项目题材，不要编造与正文冲突的信息。`;
       const user=`${projectBrief(p)}\n\n本${isNovel(p)?'章':'场'}已知出场：${(s.cast||[]).map(id=>(p.characters.find(c=>c.id===id)||{}).name).filter(Boolean).join('、')||'（无）'}\n\n【正文】\n${text.slice(0,7000)}`;
       const obj=await requestJSONChat(system,user,0.3);
@@ -4213,7 +4299,7 @@ async function autoExtractCharacters(p,s,script){
     if(p.characters.some(c=>c.name===name)||added.some(c=>c.name===name))continue;
     const c={id:uid(),role:'supporting',auto:true,avatar:'',color:COLORS[(p.characters.length)%COLORS.length],
       name,age:str(raw.age),gender:str(raw.gender),identity:str(raw.identity),appearance:str(raw.appearance),bio:str(raw.bio),
-      personality:str(raw.personality),speech:str(raw.speech),motivation:str(raw.motivation),secret:str(raw.secret),relations:str(raw.relations),arc:str(raw.arc),mbti:MBTI_TYPES[str(raw.mbti).toUpperCase()]?str(raw.mbti).toUpperCase():'',links:[]};
+      personality:str(raw.personality),speech:str(raw.speech),motivation:str(raw.motivation),secret:str(raw.secret),relations:str(raw.relations),arc:str(raw.arc),mbti:normMbti(raw.mbti),links:[]};
     if(c.gender&&!/^(男|女)/.test(c.gender))c.gender='';
     autoFillCharacter(p,c,`${s.heading||''} ${name} ${raw.identity||''}`);
     let target=p.characters.find(x=>x.name===str(raw.relationTo));
@@ -5049,7 +5135,6 @@ function toHollywoodFromDisplay(txt,s){
   return txt;
 }
 $('#genBtn').onclick=()=>generate();
-$('#topGen').onclick=()=>{if(!P()){toast('请先建立项目',true);return}go('script');generate()};
 $('#confirmBtn').onclick=()=>{
   const p=P();if(!p)return;
   const s=p.scenes.find(x=>x.id===p.activeSceneId);if(!s)return;
@@ -5384,7 +5469,7 @@ function styleAndRulesPrompt(p,scene){
   if(rules.length)out+=`\n\n【启用的世界书 / 规则】\n`+rules.map(r=>`【${r.name}】${r.keys?'（关键词：'+r.keys+'）':''}\n${r.content}`).join('\n\n');
   return out;
 }
-function systemPromptFor(p){return (isNovel(p)?NOVEL_SYSTEM_PROMPT:SCRIPT_SYSTEM_PROMPT)+literaryPrompt()+`\n\n【人物 MBTI 使用规则】\n人物设定中给出的 MBTI 只用于理解其性格、防御方式与行为动机，让人物的台词、选择与动作更贴合；严禁在任何正文、对白、旁白或提示中写出「MBTI」字样、型号字母或以此给人贴标签。`}
+function systemPromptFor(p){return (isNovel(p)?NOVEL_SYSTEM_PROMPT:SCRIPT_SYSTEM_PROMPT)+literaryPrompt()+`\n\n【人物 MBTI 使用规则】\n人物设定中给出的 MBTI 只用于理解其性格、防御方式与行为动机，让人物的台词、选择与动作更贴合；严禁在任何正文、对白、旁白或提示中写出「MBTI」字样、型号字母或以此给人贴标签。若某个人物的 MBTI 标为「无」，说明不以此作为性格锚点、无法被性格类型归类：不要替他套用任何类型框架或刻板印象，只按小传、经历与具体行为来写。`}
 
 function buildMessages(){
   const p=P();if(!p)throw new Error('请先建立项目');
@@ -5859,7 +5944,7 @@ function normalizeAnalysis(data){
   data=data&&typeof data==='object'?data:{};
   const arr=x=>Array.isArray(x)?x:[];
   const characters=arr(data.characters).map(c=>({
-    name:aStr(c.name),mbti:aStr(c.mbti).toUpperCase().slice(0,4),age:aStr(c.age),gender:aStr(c.gender),
+    name:aStr(c.name),mbti:normMbti(c.mbti),age:aStr(c.age),gender:aStr(c.gender),
     bio:aStr(c.bio),identity:aStr(c.identity),appearance:aStr(c.appearance),personality:aStr(c.personality),
     speech:aStr(c.speech),motivation:aStr(c.motivation),secret:aStr(c.secret),relations:aStr(c.relations),arc:aStr(c.arc),group:aStr(c.group)
   })).filter(c=>c.name);
@@ -5891,7 +5976,7 @@ const IMPORT_SYSTEM_PROMPT=`你是资深编剧与故事分析编辑。请阅读�
   "genre": "题材与类型",
   "logline": "一句话故事梗概",
   "outline": "按场次或章节整理的故事大纲",
-  "characters": [{"name":"姓名","mbti":"16型人格之一（如INTJ），仅作理解辅助，没有把握可留空","age":"年龄","gender":"男/女","bio":"人物小传","identity":"身份背景","appearance":"外貌体态","personality":"性格内核","speech":"说话口吻","motivation":"核心动机","secret":"秘密","relations":"人物关系","arc":"人物弧光","group":"建议人物分组"}],
+  "characters": [{"name":"姓名","mbti":"16型人格之一（如INTJ）或「无」（不适合被性格分类时），仅作理解辅助，没有把握可留空","age":"年龄","gender":"男/女","bio":"人物小传","identity":"身份背景","appearance":"外貌体态","personality":"性格内核","speech":"说话口吻","motivation":"核心动机","secret":"秘密","relations":"人物关系","arc":"人物弧光","group":"建议人物分组"}],
   "worlds": [{"name":"设定名称","cat":"时代背景/地点空间/社会规则/风俗习惯/技术设定/其他","keys":"关键词","detail":"具体设定内容","group":"建议世界观分组"}],
   "characterGroups": [{"name":"人物分组名","note":"用途说明","members":["人物姓名"]}],
   "worldGroups": [{"name":"世界观分组名","note":"用途说明","members":["设定名称"]}],
@@ -6086,7 +6171,7 @@ function buildProjectFromAnalysis(d,opt){
   p.logline=d.logline||'';p.outline=d.outline||'';p.sourceText=opt.text||'';
   p.characters=(d.characters||[]).map((c,i)=>Object.assign({id:uid(),role:'lead',auto:false,color:COLORS[i%COLORS.length],avatar:''},c));
   p.worlds=(d.worlds||[]).map((w,i)=>Object.assign({id:uid(),color:COLORS[(i+4)%COLORS.length]},w));
-  p.characters.forEach(c=>{if(c.mbti&&!MBTI_TYPES[String(c.mbti).toUpperCase()])c.mbti='';autoFillCharacter(p,c)});
+  p.characters.forEach(c=>{c.mbti=normMbti(c.mbti);autoFillCharacter(p,c)});
   p.worlds.forEach(w=>{if(!String(w.detail||'').trim())autoFillWorld(w,p)});
   p.characterGroups=buildImportedGroups(d.characterGroups||[],p.characters,'character');
   if(!p.characterGroups.length&&p.characters.length)p.characterGroups=[{id:uid(),name:'全部人物',note:'导入时自动归入',charIds:p.characters.map(c=>c.id)}];
@@ -6285,14 +6370,14 @@ if($('#inkPresets')){
 }
 /* 自定义配色的六项输入框与按钮由 buildCustomColorFields 统一绑定 */
 $('#topAppearance').onclick=()=>{renderAppearance();open('appearanceModal')};
-$('#uploadBg').onclick=()=>$('#bgFile').click();
+bindFileOverlay('#uploadBg','#bgFile');
 $('#bgFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{S.appearance.background=await compressImage(f,1600,.76,false);save();applyAppearance();renderAppearance();toast('工作区背景已更新')}
   catch(err){toast(err.message,true)}e.target.value='';
 };
 $('#removeBg').onclick=()=>{S.appearance.background='';save();applyAppearance();renderAppearance();toast('已移除工作区背景')};
-$('#uploadNavBg').onclick=()=>$('#navBgFile').click();
+bindFileOverlay('#uploadNavBg','#navBgFile');
 $('#navBgFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{S.appearance.sidebarImg=await compressImage(f,1100,.74,false);save();applyAppearance();renderAppearance();toast('导航栏背景已更新')}
@@ -6440,14 +6525,15 @@ function authorAvatarHTML(){
   return esc(n?n.slice(0,1):'作');
 }
 function renderBrandAvatar(){const mark=document.getElementById('brandMark');if(mark)mark.innerHTML=authorAvatarHTML()}
+function setFieldValue(el,v){if(el&&document.activeElement!==el&&el.value!==v)el.value=v}
 function renderProfile(){
   const p=S.profile||DEFAULTS.profile;
   if($('#profileName'))$('#profileName').textContent=p.name||'本地作者';
   if($('#profileAvatar'))$('#profileAvatar').innerHTML=authorAvatarHTML();
   $('#authorAvatarPreview').innerHTML=authorAvatarHTML();
-  $('#authorName').value=p.name||'';$('#authorBio').value=p.bio||'';$('#authorHabits').value=p.habits||'';
-  const callEl=$('#authorCallName');
-  if(callEl&&document.activeElement!==callEl)callEl.value=p.callName||'';
+  // 正在编辑的输入框不回写，避免每输入一个字就重置光标（删除中间字符时表现为光标乱跳）
+  setFieldValue($('#authorName'),p.name||'');setFieldValue($('#authorBio'),p.bio||'');setFieldValue($('#authorHabits'),p.habits||'');
+  setFieldValue($('#authorCallName'),p.callName||'');
   renderBrandAvatar();
   const sel=$('#authorDefaultStyle');sel.innerHTML='<option value="">不指定默认文风</option>'+(S.styles||[]).map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');sel.value=p.defaultStyleId||'';
 }
@@ -6460,7 +6546,7 @@ function saveProfileFields(){
 }
 ['authorName','authorBio','authorHabits','authorCallName'].forEach(id=>$('#'+id).addEventListener('input',saveProfileFields));
 $('#authorDefaultStyle').onchange=saveProfileFields;
-$('#uploadAuthorAvatar').onclick=()=>$('#authorAvatarFile').click();
+bindFileOverlay('#uploadAuthorAvatar','#authorAvatarFile');
 $('#authorAvatarFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{S.profile.avatar=await compressImage(f,320,.86,true);save();renderProfile();toast('作者头像已更新')}catch(err){toast(err.message,true)}e.target.value='';
@@ -6480,7 +6566,7 @@ function renderWorkspaceProjects(){
   });
 }
 $('#wsNewProject').onclick=()=>{close('workspaceModal');$('#addProject').click()};
-$('#wsImportProject').onclick=()=>$('#projectFile').click();
+bindFileOverlay('#wsImportProject','#projectFile');
 $('#projectFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
@@ -6514,6 +6600,111 @@ function startStyleEdit(id){
 $('#newStylePreset').onclick=()=>startStyleEdit(null);
 $('#saveStylePreset').onclick=saveStylePreset;
 $('#cancelStylePreset').onclick=()=>{$('#styleEditor').hidden=true};
+/* ---------- 文风预设：上传文字自动分析 ---------- */
+let styleAnalyzing=false;
+function setStyleMeta(msg,bad){const el=$('#styleSourceMeta');if(!el)return;el.textContent=msg;el.classList.toggle('bad',!!bad)}
+function localStyleAnalysis(text){
+  const t=String(text||'').replace(/\r/g,'');
+  const han=s=>((s.match(/[\u4e00-\u9fa5A-Za-z0-9]/g)||[]).length);
+  const total=han(t)||1;
+  const paras=t.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const sents=t.split(/[。！？!?…；;]+[”’」』"']?|\n+/).map(x=>x.trim()).filter(x=>han(x)>1);
+  const lens=sents.map(han).filter(n=>n>0);
+  const n=lens.length||1;
+  const avg=lens.length?Math.round(lens.reduce((a,b)=>a+b,0)/lens.length):0;
+  const shortRatio=lens.length?lens.filter(x=>x<=10).length/lens.length:0;
+  const longRatio=lens.length?lens.filter(x=>x>=28).length/lens.length:0;
+  const quoted=(t.match(/[“「『][^”」』]{1,200}[”」』]|"[^"\n]{1,200}"/g)||[]).join('');
+  const dialogPct=Math.min(90,Math.round(han(quoted)/total*100));
+  const firstPct=(t.match(/我/g)||[]).length/total*1000/10;
+  const exclam=(t.match(/[！!]/g)||[]).length/n;
+  const question=(t.match(/[？?]/g)||[]).length/n;
+  const paraAvg=paras.length?Math.round(total/paras.length):total;
+  const first=firstPct>=2.2;
+  const pov=first?'第一人称「我」的限知视角':'第三人称叙述视角';
+  const pace=shortRatio>=0.5?'短句为主、节奏利落':(longRatio>=0.38?'长句舒展、气息绵长':'长短句交错、节奏平稳');
+  const dialogWord=dialogPct>=25?'对白驱动':(dialogPct<=5?'以叙述描写为主':'叙述与对白并重');
+  let name;
+  if(dialogPct>=30&&shortRatio>=0.45)name='短句对白流';
+  else if(dialogPct>=30)name='对白推进型';
+  else if(shortRatio>=0.55)name='短句冷叙型';
+  else if(longRatio>=0.42)name='长句绵密型';
+  else if(first)name='第一人称私语体';
+  else name='均衡叙事型';
+  return {
+    name,
+    summary:`${pace}，${dialogWord}，${first?'第一人称叙述':'第三人称叙述'}`,
+    tone:`样本约 ${total} 字，平均句长约 ${avg} 字，${shortRatio>=0.5?'短句占比高，节奏偏快、停顿明显':'句子长度较均匀，叙述气息连贯'}；${pov}，段落平均约 ${paraAvg} 字，整体语气${exclam>=0.08?'情绪外露、感叹较多':'克制内敛'}。续写时优先延续这种语气与密度。`,
+    language:`以${pov}展开；平均句长约 ${avg} 字，${shortRatio>=0.5?'多用短句与断句，信息推进直接':'长短句交错，叙述有呼吸感'}；${question>=0.06?'常用问句推进':'以陈述句为主'}，${exclam>=0.08?'感叹与情绪表达较多':'少用感叹，情绪压在动作与细节里'}；修辞密度以样本为准，避免突然堆砌形容词与排比。`,
+    dialogue:dialogPct>=25?`对白约占样本的 ${dialogPct}%，对白推动明显；写新文本时保持口语节奏、话里有话，并让人物用词各有区分。`:(dialogPct<=5?`样本几乎没有直接引语（对白占比约 ${dialogPct}%），更依赖叙述、动作与环境传情；对白应少而精，出现时承担转折或揭示。`:`对白约占样本的 ${dialogPct}%，叙述与对白比例均衡；对白用于推进冲突，叙述负责氛围与留白。`),
+    habits:`样本共 ${paras.length} 段，段落平均约 ${paraAvg} 字；${pov}；${shortRatio>=0.5?'习惯用短句连续推进':'习惯用较完整的句子铺陈'}。新写内容保持相近的句长、分段与推进方式。`,
+    taboo:`避免偏离样本的${shortRatio>=0.5?'短句利落节奏，不要突然出现冗长从句与成串形容词':'绵密叙述节奏，不要写成碎片化短句'}；避免与样本不一致的人称与语气；不要加入无依据的心理解释、刻意金句和大段说明性独白。`
+  };
+}
+async function analyzeStyleFromText(text,filename){
+  const sample=String(text||'').replace(/\r/g,'').trim();
+  if(sample.length<80)throw new Error('文字太少（至少 80 字），无法判断文风');
+  const local=localStyleAnalysis(sample);
+  if(!apiReady())return {data:local,by:'local'};
+  const clip=sample.length>6000?sample.slice(0,6000):sample;
+  try{
+    const j=await requestJSONChat(
+      '你是资深文学编辑与剧本策划，擅长从一段文字中提炼可复用的文风规则。只输出 JSON 对象，不要解释，不要 Markdown 代码块。',
+      `请分析下面这段文字的写作风格，并严格返回如下字段的 JSON 对象：\n{"name":"12字以内的风格名称（不要书名号）","summary":"一句话风格，30字以内","tone":"整体文风：叙述气质、节奏、意象系统、审美方向，60-120字","language":"叙述与语言：人称、句式长短、修辞密度、留白方式，60-120字","dialogue":"对白风格：对白密度、潜台词、人物区分方式；若样本几乎没有对白，则说明其替代写法，50-100字","habits":"创作习惯：结构、视角、场景转换、修订偏好，50-100字","taboo":"禁用清单：这种文风最应避免的写法、桥段或套路，50-100字"}\n\n【样本文字${filename?'（来自《'+filename+'》）':''}，共 ${sample.length} 字${sample.length>6000?'，以下为前 6000 字节选':''}】\n"""\n${clip}\n"""`,
+      0.4);
+    const pick=k=>String(j[k]||'').trim();
+    return {data:{name:pick('name').slice(0,20)||local.name,summary:pick('summary')||local.summary,tone:pick('tone')||local.tone,language:pick('language')||local.language,dialogue:pick('dialogue')||local.dialogue,habits:pick('habits')||local.habits,taboo:pick('taboo')||local.taboo},by:'ai'};
+  }catch(err){
+    console.warn('文风模型分析失败，改用本地规则：',err);
+    return {data:local,by:'local-fallback',error:(err&&err.message)||'接口调用失败'};
+  }
+}
+async function runStyleAnalysis(text,filename,btn){
+  if(styleAnalyzing){toast('正在分析中，请稍候',true);return}
+  styleAnalyzing=true;
+  const oldTxt=btn?btn.textContent:'';
+  if(btn){btn.disabled=true;btn.textContent='正在分析…'}
+  setStyleMeta(apiReady()?'正在请模型分析文风，请稍候…':'正在用本地规则分析文字特征…');
+  try{
+    const {data,by,error}=await analyzeStyleFromText(text,filename);
+    editingStyleId=null;
+    $('#st_name').value=data.name||'';
+    $('#st_summary').value=data.summary||'';
+    ['tone','language','dialogue','habits','taboo'].forEach(k=>$('#st_'+k).value=data[k]||'');
+    $('#styleEditor').hidden=false;
+    try{$('#styleEditor').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+    let tip='';
+    if(by==='ai')tip='已由模型分析并填入下方预设，可自行修改后点「保存文风预设」。';
+    else if(by==='local-fallback')tip='模型分析未成功（'+error+'），已改用本地规则分析填入，可修改后保存。';
+    else tip='未配置 API，已用本地规则分析填入；在「API 设置」配置后可获得更细致的模型分析。';
+    setStyleMeta(tip,by==='local-fallback');
+    toast(by==='ai'?'文风分析完成，已填入预设':'已按本地规则分析填入，可修改后保存');
+  }catch(err){
+    setStyleMeta((err&&err.message)||'分析失败',true);toast((err&&err.message)||'分析失败',true);
+  }finally{
+    styleAnalyzing=false;
+    if(btn){btn.disabled=false;btn.textContent=oldTxt||'分析并填入'}
+  }
+}
+bindFileOverlay('#styleUploadBtn','#styleFile');
+$('#styleFile').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(styleAnalyzing){toast('正在分析中，请稍候',true);e.target.value='';return}
+  setStyleMeta('正在读取《'+f.name+'》…');
+  try{
+    const text=String(await extractTextFromFile(f)||'').trim();
+    if(text.length<80)throw new Error('文件里的文字太少（至少 80 字），无法判断文风');
+    $('#st_source').value=text.length>12000?text.slice(0,12000)+'\n……（仅展示前 12000 字，分析仍按全文进行）':text;
+    await runStyleAnalysis(text,f.name,$('#styleAnalyzeBtn'));
+  }catch(err){setStyleMeta((err&&err.message)||'读取失败',true);toast((err&&err.message)||'读取失败',true)}
+  e.target.value='';
+};
+$('#styleAnalyzeBtn').onclick=()=>{
+  const text=($('#st_source').value||'').trim();
+  if(!text){setStyleMeta('请先点「上传文字生成预设」选择文件，或把要分析的文字粘贴到上面的文本框里',true);return}
+  runStyleAnalysis(text,'',$('#styleAnalyzeBtn'));
+};
+$('#styleClearBtn').onclick=()=>{$('#st_source').value='';setStyleMeta('已清空。上传 TXT / Word / PDF，或粘贴一段有代表性的文字后点「分析并填入」。')};
 function saveStylePreset(){
   const p=P();
   const sum=$('#st_summary').value.trim(),tone=$('#st_tone').value.trim(),lang=$('#st_language').value.trim();
@@ -6585,13 +6776,80 @@ function saveRule(){
 function renderStorage(){
   const p=P(),raw=localStorage.getItem(KEY)||'';
   $('#storageStatus').textContent=(new Blob([raw]).size/1024).toFixed(1)+' KB · '+S.projects.length+' 个项目';
-  $('#defaultProjectPath').value=(S.storage&&S.storage.defaultProjectPath)||'';
-  $('#currentProjectPath').value=p?p.location||'':'';
+  const dp=$('#defaultProjectPath'),cp=$('#currentProjectPath');
+  dp.readOnly=true;cp.readOnly=true;
+  dp.value=(S.storage&&S.storage.defaultProjectPath)||'';
+  cp.value=p?p.location||'':'';
+  const lab=$('#currentProjectLabel');
+  if(lab)lab.textContent=p?'当前项目：'+p.title+'；点击输入框或「选择文件夹」选择路径':'先打开一个项目后可记录它的保存位置';
+  if($('#manualDefaultPath'))$('#manualDefaultPath').textContent='手动输入';
+  if($('#manualCurrentPath'))$('#manualCurrentPath').textContent='手动输入';
 }
-$('#defaultProjectPath').addEventListener('input',e=>{S.storage.defaultProjectPath=e.target.value;save()});
+/* ---------- 本地存储：点选本地路径 ---------- */
+function isMacAppShell(){return !!(window.webkit&&window.webkit.messageHandlers&&(window.webkit.messageHandlers.pickFolder||window.webkit.messageHandlers.printPage))}
+function nativePickFolder(cur){
+  return new Promise(resolve=>{
+    const h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.pickFolder;
+    if(!h){resolve(null);return}
+    let done=false;
+    window.__onFolderPicked=p=>{if(done)return;done=true;resolve(p||null)};
+    try{h.postMessage({path:cur||''})}catch(e){if(!done){done=true;resolve(null)}}
+  });
+}
+function pickFolderByInput(){
+  return new Promise(resolve=>{
+    let inp;
+    try{
+      inp=document.createElement('input');inp.type='file';inp.multiple=true;inp.setAttribute('webkitdirectory','');inp.setAttribute('aria-hidden','true');
+      inp.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+      document.body.appendChild(inp);inp.click();
+    }catch(e){resolve(null);return}
+    let settled=false;
+    const done=v=>{if(settled)return;settled=true;try{inp.remove()}catch(e){};resolve(v)};
+    inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];const rel=f&&(f.webkitRelativePath||'');done(rel?rel.split('/')[0]:(f?f.name:null))});
+    inp.addEventListener('cancel',()=>done(null));
+  });
+}
+async function chooseLocalFolder(cur){
+  if(isMacAppShell()&&window.webkit.messageHandlers.pickFolder){const p=await nativePickFolder(cur);return {path:p,kind:'native'}}
+  if(window.showDirectoryPicker){
+    try{const h=await window.showDirectoryPicker({mode:'read'});return {path:h&&h.name?h.name:'',kind:'name'}}
+    catch(e){if(e&&(e.name==='AbortError'||e.name==='NotAllowedError'||e.name==='SecurityError'))return {path:null,kind:'cancel'}}
+  }
+  if('webkitdirectory' in document.createElement('input'))return {path:await pickFolderByInput(),kind:'name'};
+  return {path:null,kind:'unsupported'};
+}
+async function pickPathFor(kind){
+  const isDef=kind==='default',inp=isDef?$('#defaultProjectPath'):$('#currentProjectPath');
+  if(!inp||!inp.readOnly)return;
+  if(!isDef&&!P()){toast('请先打开一个项目，再设置它的保存位置',true);return}
+  let res;
+  try{res=await chooseLocalFolder(inp.value||'')}catch(e){res={path:null,kind:'cancel'}}
+  if(!res||!res.path){if(res&&res.kind==='unsupported')toast('当前环境不支持文件夹选择，请点「手动输入」填写路径',true);return}
+  const msg=res.kind==='native'?'已选择文件夹：'+res.path:'已填入文件夹「'+res.path+'」；浏览器不提供完整路径，需要时可点「手动输入」补全';
+  if(isDef){S.storage=S.storage||{};S.storage.defaultProjectPath=res.path;inp.value=res.path;save();toast(msg)}
+  else{const p=P();if(!p)return;p.location=res.path;inp.value=res.path;save();renderWorkspaceProjects();toast(msg)}
+}
+function toggleManualPath(kind){
+  const isDef=kind==='default',inp=isDef?$('#defaultProjectPath'):$('#currentProjectPath'),b=isDef?$('#manualDefaultPath'):$('#manualCurrentPath');
+  if(inp.readOnly){
+    inp.readOnly=false;if(b)b.textContent='完成';try{inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}
+  }else{
+    inp.readOnly=true;if(b)b.textContent='手动输入';
+    if(isDef){S.storage=S.storage||{};S.storage.defaultProjectPath=inp.value.trim();save()}
+    else{const p=P();if(p){p.location=inp.value.trim();save();renderWorkspaceProjects()}}
+  }
+}
+$('#defaultProjectPath').addEventListener('input',e=>{S.storage=S.storage||{};S.storage.defaultProjectPath=e.target.value;save()});
 $('#currentProjectPath').addEventListener('input',e=>{const p=P();if(p){p.location=e.target.value;save();renderWorkspaceProjects()}});
+$('#pickDefaultPath').onclick=()=>pickPathFor('default');
+$('#pickCurrentPath').onclick=()=>pickPathFor('current');
+$('#defaultProjectPath').addEventListener('click',()=>{if($('#defaultProjectPath').readOnly)pickPathFor('default')});
+$('#currentProjectPath').addEventListener('click',()=>{if($('#currentProjectPath').readOnly)pickPathFor('current')});
+$('#manualDefaultPath').onclick=()=>toggleManualPath('default');
+$('#manualCurrentPath').onclick=()=>toggleManualPath('current');
 $('#exportWorkspace').onclick=()=>{downloadJSON({kind:'screenplay-workspace',version:1,exportedAt:new Date().toISOString(),state:S},'编剧创作台_完整备份_'+new Date().toISOString().slice(0,10)+'.json');toast('完整备份已导出')};
-$('#importWorkspace').onclick=()=>$('#workspaceFile').click();
+bindFileOverlay('#importWorkspace','#workspaceFile');
 $('#workspaceFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
@@ -6773,7 +7031,7 @@ function renderApPreview(){const el=$('#ap_avatarPreview');el.innerHTML=apAvatar
 $('#aiPersonaBtn').onclick=openPersonaModal;
 $('#ap_callView').onclick=()=>{close('aiPersonaModal');renderWorkspace();switchWorkspaceTab('profile');open('workspaceModal')};
 $('#ap_callView').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#ap_callView').click()}};
-$('#ap_upload').onclick=()=>$('#ap_file').click();
+bindFileOverlay('#ap_upload','#ap_file');
 $('#ap_file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{apAvatar=await compressImage(f,320,.86,true);renderApPreview();toast('头像已载入，保存后生效')}
