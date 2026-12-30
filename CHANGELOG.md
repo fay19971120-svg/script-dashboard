@@ -2,6 +2,24 @@
 
 单文件 Web 应用，源码入口为 `index.html`。本文件随 GitHub 备份同步更新，按版本记录每次上线/同步的变更。
 
+## [v1.3.0] - 2026-12-30
+
+**多格式导出（TXT / Word / PDF）与作品文件导入解析 · 线上部署版**
+
+### 新增 · 导出全剧
+- 「导出全剧」按钮改为下拉菜单（`#exportWrap` / `#exportMenu`），可选 **纯文本 `.txt`**、**Word 文档 `.docx`**、**PDF 文档 `.pdf`**，并附格式说明；点击外部或 Esc 关闭，≤720px 窄屏适配。
+- Word 导出为纯前端实现：`crc32` + `zipStoreBlob` 打包标准 OOXML（`[Content_Types].xml`、`_rels/.rels`、`word/document.xml`、`word/styles.xml`），默认宋体 12pt、1.5 倍行距，按块识别场景标题与段落，无需第三方依赖。
+- PDF 导出通过专用打印样式（`exportPrintCss` / `exportPdfHtml`）调起打印面板，由用户选择「存储为 PDF」；TXT 导出保留原有纯文本格式。
+
+### 新增 · 导入文件解析
+- 「导入作品」与「新建项目 → 导入文件」均扩展为支持 **`.txt` / `.md` / `.markdown` / `.text` / `.pdf` / `.doc` / `.docx`**，单文件上限 30MB。
+- PDF 由 pdf.js 按页提取文本（含密码保护与Worker加载处理）；`.docx` 由 mammoth 解析 HTML 后转纯文本；旧版 `.doc` 由内置 CFB 复合文档流解析（`cfbStreams` / `extractWordBinaryText` / `wordFieldCleanup`）；另支持 RTF、HTML 与多编码文本（`decodeTextBytes`、`normalizeExtractedText`）。
+- 提取失败时给出明确提示（文件过大、格式不支持、密码保护、损坏、扫描件无可提取文字），并引导手动粘贴文本。
+
+### 文案与校验
+- 帮助说明同步更新导出/导入格式。
+- `index.html` 共 502,382 字节 / 7,135 行，相对 v1.2.0 新增 610 行、删改 34 行；与线上部署版一致。
+
 ## [v1.2.0] - 2026-12-30
 
 **API 设置支持拉取模型列表 · 线上部署版**
