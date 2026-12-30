@@ -1416,6 +1416,7 @@ html[data-skin="custom"] .sidebar{border-right:1px solid rgba(255,255,255,.06)}
 .rel-list-row small{margin-left:auto;color:var(--ink-3);flex:none}
 .rel-list-empty{font-size:12px;color:var(--ink-3);padding:4px 2px}
 .chip.role{background:var(--accent-soft);color:var(--accent-deep)}
+.chip.extra{background:var(--surface-2);color:var(--ink-3);border-color:var(--line)}
 .chip.auto{background:var(--surface-3);color:var(--ink-2)}
 .support-status{font-size:12.5px;color:var(--ink-3);line-height:1.7;margin:0 0 12px}
 @media(max-width:960px){
@@ -1657,7 +1658,7 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
 }
 /* 导出格式菜单 */
 .export-wrap{position:relative;display:inline-flex}
-#exportScript::after{content:"▾";margin-left:5px;font-size:10px;opacity:.7}
+#exportScript::after,#exportChars::after,#exportScenes::after{content:"▾";margin-left:5px;font-size:10px;opacity:.7}
 .export-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:232px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.14);padding:6px;z-index:80;display:flex;flex-direction:column;gap:2px}
 .export-menu[hidden]{display:none}
 .export-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 12px;border:0;background:transparent;border-radius:8px;text-align:left;color:var(--ink);cursor:pointer;width:100%}
@@ -1666,6 +1667,7 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
 .export-menu button:hover{background:var(--accent-soft)}
 @media(max-width:720px){
   .export-menu{min-width:216px}
+  .head-actions{flex-wrap:wrap;gap:10px}
 }
 /* --- 文件上传：原生覆盖式（兼容 Safari / WKWebView） --- */
 .file-btn{position:relative;display:inline-flex;flex:none;max-width:100%}
@@ -1694,6 +1696,41 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
 .path-pick .inp{flex:1;min-width:0}
 .path-pick .inp[readonly]{cursor:pointer;background:var(--surface-2)}
 @media(max-width:720px){.path-pick{flex-wrap:wrap}.path-pick .inp{flex-basis:100%}}
+/* --- 剧本界面：生成 / 修改模式、版本号 --- */
+.ver-badge{display:inline-flex;align-items:center;gap:6px;flex:none;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:12.5px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.ver-badge.none{background:var(--surface-2);color:var(--ink-3);font-weight:500}
+.script-modebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.mode-seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--surface);flex:none}
+.mode-seg button{height:30px;padding:0 16px;border:0;border-radius:7px;background:transparent;font-size:13px;color:var(--ink-3);font-family:inherit;cursor:pointer;white-space:nowrap}
+.mode-seg button:hover{color:var(--ink)}
+.mode-seg button.on{background:var(--ink);color:#fff;font-weight:600}
+.mode-desc{font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.gen-bar.revising{grid-template-columns:1.1fr 1fr 1fr}
+.gen-bar.revising .gi:nth-child(3){grid-column:auto}
+.revise-panel{padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin:0 0 18px}
+.rv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.rv-title b{display:block;font-size:14px;color:var(--ink);margin-bottom:3px}
+.rv-title .hint{font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.rv-level{display:flex;align-items:center;gap:8px;flex:none}
+.rv-level label{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.rv-level select{width:auto;min-width:220px;padding:7px 10px;font-size:12.5px}
+#revInput{min-height:88px;font-size:13.5px;line-height:1.7;margin-bottom:10px}
+.rv-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rv-status{font-size:12.5px;color:var(--ink-3);line-height:1.6;flex:1;min-width:200px}
+.rv-status b{color:var(--accent-deep)}
+.rv-status.bad{color:var(--danger)}
+.rv-foot .au-actions{display:flex;gap:8px;flex-wrap:wrap}
+.rv-draft{color:#b25e00;font-weight:600}
+.ver-summary{font-size:12px;color:var(--ink-2);background:var(--surface-2);border-radius:8px;padding:8px 10px;line-height:1.6;margin-bottom:10px}
+.ver-summary b{color:var(--ink);font-weight:600}
+.ver-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--accent-deep);background:var(--accent-soft);border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.rv-sync-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.rv-sync-list li{padding:11px 13px;background:var(--surface-2);border-radius:9px;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.rv-sync-list li b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:3px}
+.rv-sync-list li.rv-sync-ver{background:var(--accent-soft);color:var(--ink-2);font-size:13px}
+.rv-sync-list li.rv-sync-ver b{display:inline;font-size:15px;color:var(--accent-deep);margin:0 2px}
+@media(max-width:1180px){.gen-bar.revising{grid-template-columns:1fr 1fr 1fr}.gen-bar.revising .gi:nth-child(3){grid-column:auto}}
+@media(max-width:720px){.gen-bar.revising{grid-template-columns:1fr}.rv-level{width:100%}.rv-level select{flex:1;min-width:0}.rv-foot .au-actions{width:100%}.rv-foot .au-actions .btn{flex:1}}
 </style>
 </head>
 <body data-ui>
@@ -1745,9 +1782,9 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5v14M16 5v14"/></svg>
         <span class="nav-label">场景编排</span>
       </button>
-      <button class="nav-item" data-view="script" title="剧本输出">
+      <button class="nav-item" data-view="script" title="剧本">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10v18l-5-3-5 3z"/><path d="M9 8h6M9 12h6"/></svg>
-        <span class="nav-label">剧本输出</span>
+        <span class="nav-label">剧本</span>
       </button>
       <div class="nav-sep">工具</div>
       <button class="nav-item" id="navAssistant" title="AI 助手">
@@ -1879,6 +1916,13 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
             </div>
             <div class="head-actions">
               <span class="page-stat" id="charSummary">0 位人物</span>
+              <span class="export-wrap" id="charExportWrap">
+                <button class="btn" id="exportChars" aria-haspopup="true" aria-expanded="false">导出人物表</button>
+                <div class="export-menu" id="charExportMenu" role="menu" hidden>
+                  <button type="button" data-cexp="docx" role="menuitem"><b>Word 文档</b><small>.docx · 影视人物表版式，含人物小传</small></button>
+                  <button type="button" data-cexp="xlsx" role="menuitem"><b>Excel 表格</b><small>.xlsx · 全字段明细与人物关系表</small></button>
+                </div>
+              </span>
               <button class="btn" id="openRelations">人物分组与关系</button>
               <button class="btn" id="topAddSupport">＋ 创建配角</button>
               <button class="btn accent" id="topAddChar">＋ 创建人物</button>
@@ -2016,7 +2060,7 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
 
       <!-- 场景编排 -->
       <section class="view" id="view-scenes">
-        <div class="vhead"><div class="row"><div class="grow"><h1>场景编排</h1><p>逐场设定情境与冲突，选定出场人物，然后开演。</p></div><div class="head-actions"><span class="page-stat" id="sceneSummary">0 场</span></div></div></div>
+        <div class="vhead"><div class="row"><div class="grow"><h1>场景编排</h1><p>逐场设定情境与冲突，选定出场人物，然后开演。</p></div><div class="head-actions"><span class="page-stat" id="sceneSummary">0 场</span><span class="export-wrap" id="sceneExportWrap"><button class="btn" id="exportScenes" aria-haspopup="true" aria-expanded="false">导出场景表</button><div class="export-menu" id="sceneExportMenu" role="menu" hidden><button type="button" data-sexp="docx" role="menuitem"><b>Word 文档</b><small>.docx · 影视分场表版式，含人物出场统计</small></button><button type="button" data-sexp="xlsx" role="menuitem"><b>Excel 表格</b><small>.xlsx · 分场明细与人物出场统计</small></button></div></span></div></div></div>
         <div class="scene-layout">
           <div>
             <div class="scene-list" id="sceneList"></div>
@@ -2026,9 +2070,9 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
         </div>
       </section>
 
-      <!-- 剧本输出 -->
+      <!-- 剧本 -->
       <section class="view" id="view-script">
-        <div class="vhead"><h1>剧本输出</h1><p>逐场生成、人工确认，再往下推演。确认后的场次会成为下一场的连贯依据。</p></div>
+        <div class="vhead"><div class="row"><div class="grow"><h1>剧本</h1><p>逐场生成、修改、定版，再往下推演。定版后的场次会成为下一场的连贯依据。</p></div><div class="ver-badge none" id="scriptVerBadge">v0.0.0 · 尚未定版</div></div></div>
         <div class="script-top">
           <div class="seg" id="fmtSeg">
             <button data-fmt="hw" class="on">好莱坞格式</button>
@@ -2058,6 +2102,24 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
           <button class="btn dark" id="confirmBtn">确认本场，进入下一场</button>
         </div>
         <div class="gen-hint" id="genHint">提示：只写摄影机能拍到的动作与台词，禁止不可拍摄的心理描写。生成后可直接在此修改；右侧可添加批注让 AI 按批注意见修改，也可以查看版本记录、随时撤回。确认后锁定为本场定稿。</div>
+        <div class="script-modebar">
+          <div class="seg mode-seg" id="scriptModeSeg" role="group" aria-label="剧本工作模式">
+            <button type="button" data-smode="gen" class="on" aria-pressed="true">生成模式</button>
+            <button type="button" data-smode="revise" aria-pressed="false">修改模式</button>
+          </div>
+          <span class="mode-desc" id="scriptModeDesc">按大纲与人物生成当前场次；生成后可直接修改正文，确认后进入下一场。</span>
+        </div>
+        <div class="revise-panel" id="revisePanel" style="display:none">
+          <div class="rv-head">
+            <div class="rv-title"><b>修改现有剧本</b><span class="hint">在现有正文上输入修改意见，AI 只改需要改的地方；确认「定版」后更新正文，并同步人物、大纲与场景编排。</span></div>
+            <div class="rv-level"><label for="revLevel">修改级别</label><select class="inp" id="revLevel"><option value="small">小修改 · 措辞与细节</option><option value="medium">较大修改 · 情节 / 对白 / 结构</option><option value="major">大修改 · 主线 / 人物 / 结局</option></select></div>
+          </div>
+          <textarea class="ta" id="revInput" placeholder="写下修改意见，例如：把结尾改得更克制，删掉林夏的独白；让老周多说一句暗示……"></textarea>
+          <div class="rv-foot">
+            <span class="rv-status" id="revStatus"></span>
+            <div class="au-actions"><button type="button" class="btn sm" id="revCancel">撤回未定版修改</button><button type="button" class="btn sm accent" id="revApply">按意见修改</button><button type="button" class="btn sm dark" id="revFinalize">定版</button></div>
+          </div>
+        </div>
         <div class="script-body">
           <div class="script-paper">
             <div class="ph" id="scriptPh">
@@ -2082,6 +2144,7 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
               <div class="notes-foot"><button class="btn sm" id="notesApplyAll">按待处理批注修改剧本</button></div>
             </div>
             <div class="script-pane" data-spanel="versions">
+              <div class="ver-summary" id="verSummary"></div>
               <div class="ver-foot" style="margin-top:0;justify-content:flex-start"><button class="btn sm" id="verSnapshot">保存当前为新版本</button></div>
               <div class="ver-list" id="versionsList"></div>
             </div>
@@ -2117,8 +2180,9 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
         <div class="field"><label>年龄</label><input class="inp" id="cf_age" placeholder="年龄"></div>
         <div class="field"><label>性别</label><input class="inp" id="cf_gender" placeholder="性别"></div>
       </div>
-      <div class="grid2">
+      <div class="grid3">
         <div class="field"><label>身份背景</label><input class="inp" id="cf_identity" placeholder="职业、家庭、社会关系等"></div>
+        <div class="field"><label>人物定位 <span class="hint">主角 / 配角 / 群演</span></label><select class="inp" id="cf_role"><option value="lead">主角</option><option value="supporting">配角</option><option value="extra">群演</option></select></div>
         <div class="field"><label>MBTI <span class="hint">只用于理解人物，不会写进剧本；选「无」表示不以此作为性格锚点</span></label><select class="inp" id="cf_mbti"><option value="">暂不设定</option><option value="无">无 · 不作性格分类</option><option value="INTJ">INTJ · 建筑师</option><option value="INTP">INTP · 逻辑学家</option><option value="ENTJ">ENTJ · 指挥官</option><option value="ENTP">ENTP · 辩论家</option><option value="INFJ">INFJ · 提倡者</option><option value="INFP">INFP · 调停者</option><option value="ENFJ">ENFJ · 主人公</option><option value="ENFP">ENFP · 竞选者</option><option value="ISTJ">ISTJ · 物流师</option><option value="ISFJ">ISFJ · 守卫者</option><option value="ESTJ">ESTJ · 总经理</option><option value="ESFJ">ESFJ · 执政官</option><option value="ISTP">ISTP · 鉴赏家</option><option value="ISFP">ISFP · 探险家</option><option value="ESTP">ESTP · 企业家</option><option value="ESFP">ESFP · 表演者</option></select></div>
       </div>
       <div class="field"><label>外貌与体态 <span class="hint">可拍摄的外形特征</span></label><input class="inp" id="cf_appearance" placeholder="写下可拍摄的外形特征"></div>
@@ -2476,7 +2540,7 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
     <div class="modal-body" style="font-size:13.5px;line-height:1.85;color:var(--ink-2)">
       <p><b style="color:var(--ink)">准备素材：</b></p>
       <p>① 点击顶部<b>导入作品</b>，上传或粘贴剧本、小说、文本（支持 .txt / .md / .pdf / .doc / .docx），可用 API 一键分析并创建人物、世界观、大纲与推荐分组。新建项目时也可以直接导入文件或粘贴文本，创建后会自动分析并填入人物、素材与场次；没有配置 API 时用本地规则拆分。</p>
-      <p>② 在<b>人物窗口</b>点「创建人物」：所有字段都不是必填，<b>没有填写的部分会保持「暂不设定」，不会自动生成</b>，之后可随时点「编辑档案」补充。「创建配角」或推演后自动识别的角色仍会按描述与正文自动补全。人物卡片右上角的 × 可以快速删除人物，卡片上方的搜索框可以按姓名、身份、MBTI 等查找。<b>MBTI</b>只作为理解人物的思考辅助，不会写进剧本；选择「无」表示这个人物不以此作为性格锚点、无法被性格类型分类。</p>
+      <p>② 在<b>人物窗口</b>点「创建人物」：所有字段都不是必填，<b>没有填写的部分会保持「暂不设定」，不会自动生成</b>，之后可随时点「编辑档案」补充。「创建配角」或推演后自动识别的角色仍会按描述与正文自动补全。人物定位可在编辑面板里自选「主角 / 配角 / 群演」，卡片上会标出定位，人物窗口顶部也会统计各类人数。人物卡片右上角的 × 可以快速删除人物，卡片上方的搜索框可以按姓名、身份、MBTI 等查找。<b>MBTI</b>只作为理解人物的思考辅助，不会写进剧本；选择「无」表示这个人物不以此作为性格锚点、无法被性格类型分类。</p>
       <p>③ 在<b>世界观设定</b>写下故事的时代、地点与规则，作为写戏的环境依据；名称或内容留空时也会自动补全。</p>
       <p>④ 人物与世界观都支持独立<b>分组</b>；<b>素材组</b>则把两类素材一起打包。编排场景时可分别一键调用，也可单独挑选。</p>
       <p>⑤ 人物窗口顶部的<b>人物分组</b>用于按分组筛选人物。点右侧「人物分组与关系」进入独立的<b>人物分组与关系</b>页，可在「按人物」与「按分组」之间切换：按人物查看并编辑两人的关系与关系词；按分组查看势力范围与成员之间的连线，并能新建分组、修改名称、说明、颜色与成员。</p>
@@ -2487,9 +2551,10 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
       <p style="margin-top:14px"><b style="color:var(--ink)">四步走完一场戏：</b></p>
       <p>1️⃣ 在<b>故事大纲</b>写下梗概与分场，给剧情定方向。</p>
       <p>2️⃣ 在<b>场景编排</b>新增场次：可点素材组整组带入，也可单独勾选人物与设定；再写清目标、冲突与节拍。</p>
-      <p>3️⃣ 到<b>剧本输出</b>点「生成／重写本场」，人工修改后「确认本场」，再推进下一场。生成后可以直接修改正文；右侧可以添加<b>批注</b>（先在正文中选中一句或一段再添加，就能只针对该处提意见），再按批注让 AI 修改；「版本」记录每一步改动，可以随时<b>撤回、重做</b>或点回某个版本；输出前点「<b>校对</b>」，会逐条列出错别字、病句与标点问题，由你决定是否采纳。剧本生成后会自动识别本场新出现的配角并加入人物窗口，可随时修改。</p>
+      <p>3️⃣ 到<b>剧本</b>界面，在「生成模式」点「生成／重写本场」，人工修改后「确认本场」，再推进下一场；也可以切到「<b>修改模式</b>」：在现有剧本上写下修改意见、选择修改级别（小修改 / 较大修改 / 大修改），AI 会在原文基础上改出修改稿，确认「<b>定版</b>」后更新正文，并同步修改人物、大纲、场景编排等资料。每次定版会按修改级别递增版本号（小修改 0.0.1→0.0.2，较大修改 0.1.0→0.2.1，大修改 1.1.0→2.0.1），并统计累计修改版数。生成后可以直接修改正文；右侧可以添加<b>批注</b>（先在正文中选中一句或一段再添加，就能只针对该处提意见），再按批注让 AI 修改；「版本」记录每一步改动，可以随时<b>撤回、重做</b>或点回某个版本；输出前点「<b>校对</b>」，会逐条列出错别字、病句与标点问题，由你决定是否采纳。剧本生成后会自动识别本场新出现的配角并加入人物窗口，可随时修改。</p>
       <p style="margin-top:16px"><b style="color:var(--ink)">可拍摄铁律</b>：引擎被要求只写镜头和麦克风能记录的内容——台词、动作、表情、走位、环境与声音。凡「他感觉到」「她想起」「他陷入回忆」一类不可拍摄的表达，都会被禁止。</p>
       <p><b style="color:var(--ink)">格式</b>：前期用好莱坞标准格式与客户沟通；定稿后可切「国内剧本格式」查看与导出。导出全剧时可选纯文本（.txt）、Word 文档（.docx）或 PDF。</p>
+      <p style="margin-top:12px"><b style="color:var(--ink)">人物表与场景表</b>：「人物窗口」右上角可导出人物表（Word / Excel，含人物小传与人物关系表）；「场景编排」右上角可导出场景表（Word / Excel，含分场信息与人物出场统计）。小说模式下对应为章节表。</p>
       <p><b style="color:var(--ink)">Bug 反馈</b>：进入「本地作者管理」的「Bug 反馈」页，可以把使用中遇到的问题统一记下来（类型、严重程度、所在页面、状态），按状态、类型或关键词筛选，点「复制全部」即可把清单发给维护的人。</p>
       <p style="margin-top:16px;color:var(--ink-3)">数据保存在本机浏览器（localStorage）。清理浏览器数据会一并清除作品，重要稿件请及时「导出全剧」备份。</p>
     </div>
@@ -2653,6 +2718,14 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
   </div>
 </div>
 
+<div class="overlay" id="revSyncModal">
+  <div class="modal wide">
+    <div class="modal-head"><h2>定版同步完成</h2><button class="x" data-close="revSyncModal">&times;</button></div>
+    <div class="modal-body" id="revSyncBody"></div>
+    <div class="modal-foot"><button class="btn accent" data-close="revSyncModal">知道了</button></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -2745,7 +2818,7 @@ $('#platformLabel').textContent=isMac?'macOS 适配':'Windows 适配';
 
 function blankProject(name,genre,mode){
   return {id:uid(),title:name||'未命名项目',genre:genre||'',mode:mode==='novel'?'novel':'script',logline:'',outline:'',characters:[],worlds:[],groups:[],characterGroups:[],worldGroups:[],worldbook:[],styleId:'',scenes:[],activeSceneId:null,
-    scriptFmt:'hw',sourceText:'',location:'',createdAt:Date.now()};
+    scriptFmt:'hw',sourceText:'',location:'',createdAt:Date.now(),scriptVersion:'0.0.0',revisionCount:0,revisions:[]};
 }
 /* ---------- 人物关系：结构化连线 ---------- */
 function inferLinksFromText(p,c){
@@ -2793,8 +2866,11 @@ function relationsText(p,c){
   if(parts.length&&note)return parts.join('；')+'。备注：'+note;
   return parts.join('；')||note;
 }
-function charRole(c){return c&&c.role==='supporting'?'supporting':'lead'}
-function roleLabel(c){return charRole(c)==='supporting'?'配角':'主角'}
+function normRole(v){const r=String(v==null?'':v).trim().toLowerCase();if(r==='supporting'||r==='配角')return 'supporting';if(r==='extra'||r==='群演')return 'extra';return 'lead'}
+function charRole(c){return normRole(c&&c.role)}
+function roleLabel(c){const r=charRole(c);return r==='extra'?'群演':(r==='supporting'?'配角':'主角')}
+function roleChipHTML(c){const r=charRole(c);return r==='extra'?'<span class="chip extra">群演</span>':(r==='supporting'?'<span class="chip role">配角</span>':'<span class="chip">主角</span>')}
+function roleSuffix(c){return charRole(c)==='lead'?'':'（'+roleLabel(c)+'）'}
 const MBTI_TYPES={
   INTJ:['建筑师','重远见与秩序，习惯先在脑中搭好全局再行动'],
   INTP:['逻辑学家','重逻辑与原理，喜欢拆解问题、保留怀疑'],
@@ -3070,7 +3146,10 @@ function normalizeState(s){
     if(!p.worldbook)p.worldbook=[];
     if(!p.location)p.location='';
     if(!p.styleId)p.styleId='';
-    p.characters.forEach(c=>{if(c.role!=='supporting')c.role='lead';c.mbti=normMbti(c.mbti)});
+    if(typeof p.scriptVersion!=='string'||!/^\d+\.\d+\.\d+$/.test(p.scriptVersion))p.scriptVersion='0.0.0';
+    if(typeof p.revisionCount!=='number'||p.revisionCount<0||!isFinite(p.revisionCount))p.revisionCount=0;
+    if(!Array.isArray(p.revisions))p.revisions=[];
+    p.characters.forEach(c=>{c.role=normRole(c.role);c.mbti=normMbti(c.mbti)});
     ensureCharLinks(p);
     p.scenes.forEach(sc=>{
       if(!sc.pov)sc.pov='第三人称限知';if(!sc.cast)sc.cast=[];if(!sc.worldIds)sc.worldIds=[];
@@ -3097,14 +3176,16 @@ function applyModeUI(){
   $('#crumbMode').textContent=modeLabel(p);
   $('#view-scenes').querySelector('.vhead h1').textContent=novel?'章节编排':'场景编排';
   $('#view-scenes').querySelector('.vhead p').textContent=novel?'逐章设定视角、场景与推进节点，再生成小说正文。':'逐场设定情境与冲突，选定出场人物，然后开演。';
-  $('#view-script').querySelector('.vhead h1').textContent=novel?'小说输出':'剧本输出';
-  $('#view-script').querySelector('.vhead p').textContent=novel?'逐章生成、人工确认，再往下推进。确认后的章节会成为下一章的连贯依据。':'逐场生成、人工确认，再往下推演。确认后的场次会成为下一场的连贯依据。';
+  $('#view-script').querySelector('.vhead h1').textContent=novel?'小说':'剧本';
+  $('#view-script').querySelector('.vhead p').textContent=novel?'逐章生成、修改、定版，再往下推进。定版后的章节会成为下一章的连贯依据。':'逐场生成、修改、定版，再往下推演。定版后的场次会成为下一场的连贯依据。';
   $('#scriptText').placeholder=novel?'在此生成并校订小说正文……':'';
   $('#confirmBtn').textContent=novel?'确认本章，进入下一章':'确认本场，进入下一场';
   $('#copyScript').textContent=novel?'复制本章':'复制本场';
   $('#exportScript').textContent=novel?'导出全本':'导出全剧';
+  const exportScenesBtn=$('#exportScenes');
+  if(exportScenesBtn)exportScenesBtn.textContent=novel?'导出章节表':'导出场景表';
   const navScript=$('.nav-item[data-view="script"] .nav-label');
-  if(navScript)navScript.textContent=novel?'小说输出':'剧本输出';
+  if(navScript)navScript.textContent=novel?'小说':'剧本';
   const ms=$('#modeSwitch');
   if(ms){ms.classList.toggle('off',!p);ms.querySelectorAll('button').forEach(b=>{const on=b.dataset.mode===(novel?'novel':'script');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
 }
@@ -3128,7 +3209,7 @@ function toast(msg,err){
 }
 
 /* ---------- 导航 ---------- */
-const VIEW_NAMES={home:'首页',projects:'我的项目',characters:'人物窗口',relations:'人物分组与关系',worlds:'世界观设定',groups:'素材组',outline:'故事大纲',scenes:'场景编排',script:'剧本输出'};
+const VIEW_NAMES={home:'首页',projects:'我的项目',characters:'人物窗口',relations:'人物分组与关系',worlds:'世界观设定',groups:'素材组',outline:'故事大纲',scenes:'场景编排',script:'剧本'};
 $$('.nav-item[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));
 let currentView='home';
 function go(view){
@@ -3343,7 +3424,7 @@ function renderHomeQuick(){
     {view:'groups',title:'素材组',desc:p?`${(p.groups||[]).length} 个素材组`:'打包素材，一键调用',ic:I.groups},
     {view:'outline',title:'故事大纲',desc:p&&(p.logline||p.outline)?'梗概与分场已填写':'写下梗概与分场',ic:I.outline},
     {view:'scenes',title:novel?'章节编排':'场景编排',desc:p?`${p.scenes.length} ${novel?'章':'场'}`:'逐场设定冲突与节拍',ic:I.scenes},
-    {view:'script',title:novel?'小说输出':'剧本输出',desc:p?`${p.scenes.filter(s=>s.status==='confirmed').length} ${novel?'章':'场'}已确认`:'逐场生成与人工确认',ic:I.script},
+    {view:'script',title:novel?'小说':'剧本',desc:p?`${p.scenes.filter(s=>s.status==='confirmed').length} ${novel?'章':'场'}已确认`:'逐场生成、修改与定版',ic:I.script},
     {action:'assistant',title:'AI 助手',desc:'问剧情 · 查资料 · 建人物',ic:I.ai},
     {action:'import',title:'导入作品',desc:'一键分析人物与世界观',ic:I.import}
   ];
@@ -3674,8 +3755,8 @@ function renderChars(){
     visible=visible.filter(c=>[c.name,c.identity,c.mbti,mbtiLabel(c.mbti),c.personality,c.speech,c.motivation,c.secret,c.bio,c.relations,c.arc,roleLabel(c)].filter(Boolean).join(' ').toLowerCase().includes(q));
   }
   if(!visible.some(c=>c.id===selectedCharId))selectedCharId=visible[0]?visible[0].id:null;
-  const nLead=p.characters.filter(c=>charRole(c)!=='supporting').length,nSup=p.characters.length-nLead;
-  $('#charSummary').textContent=p.characters.length+' 位人物'+(nSup?`（主角 ${nLead} · 配角 ${nSup}）`:'')+' · '+p.characters.filter(c=>c.bio).length+' 份小传';
+  const nLead=p.characters.filter(c=>charRole(c)==='lead').length,nSup=p.characters.filter(c=>charRole(c)==='supporting').length,nExtra=p.characters.filter(c=>charRole(c)==='extra').length;
+  $('#charSummary').textContent=p.characters.length+' 位人物'+((nSup||nExtra)?`（主角 ${nLead} · 配角 ${nSup} · 群演 ${nExtra}）`:'')+' · '+p.characters.filter(c=>c.bio).length+' 份小传';
   $('#charIndexCount').textContent=visible.length;
   if(!visible.length){
     grid.innerHTML=`<div class="char-empty">${q?'没有找到匹配「'+esc(charSearch.trim())+'」的人物，换个关键词试试。':'这个分组里还没有人物。'}</div>`;
@@ -3687,7 +3768,7 @@ function renderChars(){
           <div class="avatar" style="background:${esc(c.color)}">${avatarInner(c)}</div>
           <div style="min-width:0"><div class="char-name">${esc(c.name||'未命名人物')}</div><div class="char-ident">${esc(c.identity||'暂不设定')}${c.age?' · '+esc(c.age)+'岁':''}</div></div>
         </div>
-        <div class="chips">${charRole(c)==='supporting'?'<span class="chip role">配角</span>':'<span class="chip">主角</span>'}${c.mbti?`<span class="chip">${esc(isMbtiNone(c.mbti)?'MBTI：无':c.mbti)}</span>`:''}${c.auto?'<span class="chip auto">推演加入</span>':''}${c.bio?'<span class="chip k">小传已建立</span>':''}</div>
+        <div class="chips">${roleChipHTML(c)}${c.mbti?`<span class="chip">${esc(isMbtiNone(c.mbti)?'MBTI：无':c.mbti)}</span>`:''}${c.auto?'<span class="chip auto">推演加入</span>':''}${c.bio?'<span class="chip k">小传已建立</span>':''}</div>
         <button type="button" class="char-del" data-del="${esc(c.id)}" title="快速删除人物" aria-label="删除人物 ${esc(c.name||'')}">×</button>`;
       el.onclick=e=>{if(e.target.closest('.char-del'))return;selectedCharId=c.id;renderChars()};
       const del=el.querySelector('.char-del');del.onclick=e=>{e.stopPropagation();quickDeleteChar(c.id)};
@@ -3738,7 +3819,7 @@ function renderLinkRows(){
   if(!editingLinks.length){box.innerHTML='<div class="link-empty">还没有添加关系。点下方「添加关系」选择对象并填写关系词。</div>';return}
   editingLinks.forEach((lk,idx)=>{
     const row=document.createElement('div');row.className='link-row';
-    const opts=others.map(o=>`<option value="${esc(o.id)}" ${o.id===lk.to?'selected':''}>${esc(o.name||'未命名')}${charRole(o)==='supporting'?'（配角）':''}</option>`).join('');
+    const opts=others.map(o=>`<option value="${esc(o.id)}" ${o.id===lk.to?'selected':''}>${esc(o.name||'未命名')}${roleSuffix(o)}</option>`).join('');
     row.innerHTML=`<select class="inp" data-k="to">${opts}</select><input class="inp" data-k="label" maxlength="20" placeholder="关系说明" value="${esc(lk.label||'')}"><button type="button" class="btn sm ghost" data-del="1" title="移除这条关系">移除</button>`;
     row.querySelector('[data-k="to"]').onchange=e=>{lk.to=e.target.value};
     row.querySelector('[data-k="label"]').oninput=e=>{lk.label=e.target.value};
@@ -3758,8 +3839,9 @@ function editChar(id){
   const p=P();if(!p){toast('请先建立项目',true);return}
   editingCharId=id;
   const c=id?p.characters.find(x=>x.id===id):null;
-  $('#charModalTitle').textContent=c?'编辑人物 · '+c.name:'新建人物';
+  $('#charModalTitle').textContent=c?'编辑人物 · '+(c.name||'未命名人物'):'新建人物';
   CF.forEach(f=>{const el=$('#cf_'+f);if(el)el.value=c?(c[f]||''):''});
+  if($('#cf_role'))$('#cf_role').value=c?charRole(c):'lead';
   if(c){
     const map=new Map();
     (c.links||[]).forEach(l=>{if(l.to!==c.id&&p.characters.some(o=>o.id===l.to))map.set(l.to,l.label||'相关')});
@@ -3795,7 +3877,7 @@ $('#cf_colorHex').oninput=e=>{const v=e.target.value.trim();if(/^#[0-9a-f]{6}$/i
 $('#saveChar').onclick=()=>{
   const p=P();if(!p)return;
   const data={};CF.forEach(f=>{const el=$('#cf_'+f);if(el)data[f]=el.value.trim()});
-  data.color=editingColor;data.avatar=editingAvatar;
+  data.color=editingColor;data.avatar=editingAvatar;data.role=normRole($('#cf_role')?$('#cf_role').value:'lead');
   const links=[],seen=new Set();
   editingLinks.forEach(l=>{
     if(!l||!l.to||l.to===editingCharId||seen.has(l.to))return;
@@ -3979,7 +4061,7 @@ function renderRel2Graph(p){
     if(c.avatar)g.appendChild(r2Svg('image',{href:c.avatar,x:pt.x-pt.r,y:pt.y-pt.r,width:pt.r*2,height:pt.r*2,preserveAspectRatio:'xMidYMid slice','clip-path':`url(#${pt.clip})`}));
     else{const ini=r2Svg('text',{class:'r2-node-initial',x:pt.x,y:pt.y+8,'font-size':24});ini.textContent=(c.name||'？').slice(0,1);g.appendChild(ini)}
     const nm=r2Svg('text',{class:'r2-node-name',x:pt.x,y:pt.y+pt.r+17});nm.textContent=c.name||'未命名';g.appendChild(nm);
-    const sb=r2Svg('text',{class:'r2-node-sub',x:pt.x,y:pt.y+pt.r+31});sb.textContent=(charRole(c)==='supporting'?'配角 · ':'')+String(c.identity||'主角').slice(0,7);g.appendChild(sb);
+    const sb=r2Svg('text',{class:'r2-node-sub',x:pt.x,y:pt.y+pt.r+31});sb.textContent=(charRole(c)==='lead'?'':roleLabel(c)+' · ')+String(c.identity||(charRole(c)==='lead'?'主角':'')).slice(0,7);g.appendChild(sb);
     g.addEventListener('click',ev=>{ev.stopPropagation();relState.charId=c.id;relState.draft=null;renderRelationsPage()});
     gNodes.appendChild(g);
   });
@@ -4075,7 +4157,7 @@ function renderRel2Editor(p){
   }
   const to=draft&&draft.to?draft.to:others[0].id;
   const existing=!!relLabelBetween(p,center.id,to);
-  const opts=others.map(c=>`<option value="${esc(c.id)}"${c.id===to?' selected':''}>${esc(c.name||'未命名')}${charRole(c)==='supporting'?'（配角）':''}</option>`).join('');
+  const opts=others.map(c=>`<option value="${esc(c.id)}"${c.id===to?' selected':''}>${esc(c.name||'未命名')}${roleSuffix(c)}</option>`).join('');
   box.innerHTML=`<h3>编辑人物关系</h3>
     <p class="re-sub">正在为「${esc(center.name||'未命名')}」编辑关系。保存后会同步写回双方档案与 AI 推演。</p>
     <div class="field"><label for="rg_to">关系对象</label><select class="inp" id="rg_to">${opts}</select></div>
@@ -4176,7 +4258,7 @@ function openSupportModal(){
   $('#sp_brief').value='';$('#sp_name').value='';
   const sel=$('#sp_relation');
   sel.innerHTML='<option value="">自动参考主线人物</option>'+p.characters.map(c=>`<option value="${esc(c.id)}">${esc(c.name||'未命名')}（${roleLabel(c)}）</option>`).join('');
-  const lead=p.characters.find(c=>charRole(c)!=='supporting')||p.characters[0];
+  const lead=p.characters.find(c=>charRole(c)==='lead')||p.characters[0];
   if(lead)sel.value=lead.id;
   const btn=$('#sp_generate');btn.disabled=false;btn.textContent='自动生成配角';
   $('#sp_status').textContent=apiReady()
@@ -4195,7 +4277,7 @@ async function requestSupportCharacter(p,input){
 }
 function normalizeSupportData(p,o,input){
   const str=v=>String(v==null?'':v).trim();
-  const target=input.target||(p.characters||[]).find(c=>charRole(c)!=='supporting')||null;
+  const target=input.target||(p.characters||[]).find(c=>charRole(c)==='lead')||null;
   let name=str(o.name)||str(input.name);
   if(!name||p.characters.some(c=>c.name===name))name=autoPersonName(p,(input.brief||'')+str(o.identity));
   const c={id:uid(),role:'supporting',auto:false,avatar:'',color:COLORS[(p.characters||[]).length%COLORS.length],
@@ -4210,7 +4292,7 @@ function normalizeSupportData(p,o,input){
 }
 function buildSupportLocally(p,input){
   const brief=input.brief||'',nameIn=input.name||'';
-  const target=input.target||(p.characters||[]).find(c=>charRole(c)!=='supporting')||(p.characters||[])[0]||null;
+  const target=input.target||(p.characters||[]).find(c=>charRole(c)==='lead')||(p.characters||[])[0]||null;
   const h=hashStr(brief+nameIn+((p.characters||[]).length));
   const fields={id:uid(),role:'supporting',auto:false,avatar:'',color:COLORS[(p.characters||[]).length%COLORS.length],name:nameIn,age:'',gender:'',identity:'',appearance:'',bio:'',personality:'',speech:'',motivation:'',secret:'',relations:'',arc:'',links:[]};
   if(brief){
@@ -4303,7 +4385,7 @@ async function autoExtractCharacters(p,s,script){
     if(c.gender&&!/^(男|女)/.test(c.gender))c.gender='';
     autoFillCharacter(p,c,`${s.heading||''} ${name} ${raw.identity||''}`);
     let target=p.characters.find(x=>x.name===str(raw.relationTo));
-    if(!target)target=(s.cast||[]).map(id=>p.characters.find(x=>x.id===id)).find(Boolean)||p.characters.find(x=>charRole(x)!=='supporting')||null;
+    if(!target)target=(s.cast||[]).map(id=>p.characters.find(x=>x.id===id)).find(Boolean)||p.characters.find(x=>charRole(x)==='lead')||null;
     if(target)c.links.push({to:target.id,label:(str(raw.relationLabel)||'本场登场').slice(0,20)});
     p.characters.push(c);added.push(c);
     if(!s.cast)s.cast=[];
@@ -4635,9 +4717,9 @@ $('#addScene').onclick=()=>{
 /* ---------- 剧本输出 ---------- */
 function renderScriptView(){
   const p=P();
-  if(!p){$('#genSceneName').textContent='—';$('#genCast').textContent='—';$('#genWorlds').textContent='—';$('#scriptText').value='';$('#scriptPh').style.display='flex';renderScriptSide();return}
+  if(!p){$('#genSceneName').textContent='—';$('#genCast').textContent='—';$('#genWorlds').textContent='—';$('#scriptText').value='';$('#scriptPh').style.display='flex';renderScriptSide();applyScriptModeUI(null,null);renderReviseState(null,null);return}
   const s=p.scenes.find(x=>x.id===p.activeSceneId);
-  if(!s){$('#genSceneName').textContent='暂无场次';$('#genCast').textContent='—';$('#genWorlds').textContent='—';$('#scriptText').value='';$('#scriptPh').style.display='flex';renderScriptSide();return}
+  if(!s){$('#genSceneName').textContent='暂无场次';$('#genCast').textContent='—';$('#genWorlds').textContent='—';$('#scriptText').value='';$('#scriptPh').style.display='flex';renderScriptSide();applyScriptModeUI(p,null);renderReviseState(p,null);return}
   scriptFmt=p.scriptFmt||'hw';
   $$('#fmtSeg button').forEach(b=>b.classList.toggle('on',b.dataset.fmt===scriptFmt));
   $('#genSceneName').textContent=(isNovel(p)?'第 ':'第 ')+s.no+(isNovel(p)?' 章 · ':' 场 · ')+(s.heading||'未命名');
@@ -4653,14 +4735,20 @@ function renderScriptView(){
   const unit=isNovel(p)?'章':'场';
   $('#confirmBtn').textContent=s.status==='confirmed'?'本'+unit+'已确认 · 点此重写':'确认本'+unit+'，进入下一'+unit;
   $('#genHint').textContent=isNovel(p)
-    ?'提示：正文会按确认过的前文保持连贯。生成后可直接修改；右侧可添加批注让 AI 按批注意见修改，也可以查看版本记录、随时撤回或重做；输出前可以用「校对」检查错别字与病句。确认后锁定为本章定稿。'
-    :'提示：只写摄影机能拍到的动作与台词，禁止不可拍摄的心理描写。生成后可直接在此修改；右侧可添加批注让 AI 按批注意见修改，也可以查看版本记录、随时撤回或重做；输出前可以用「校对」检查错别字与病句。确认后锁定为本场定稿。';
+    ?'提示：正文会按确认过的前文保持连贯。生成后可直接修改，或切到「修改模式」输入意见让 AI 改稿并定版；右侧可添加批注、查看版本记录、随时撤回或重做；输出前可以用「校对」检查错别字与病句。确认后锁定为本章定稿。'
+    :'提示：只写摄影机能拍到的动作与台词，禁止不可拍摄的心理描写。生成后可直接修改，或切到「修改模式」输入意见让 AI 改稿并定版；右侧可添加批注、查看版本记录、随时撤回或重做；输出前可以用「校对」检查错别字与病句。确认后锁定为本场定稿。';
   renderScriptSide();
   updateNoteQuoteHint();
+  applyScriptModeUI(p,s);
+  renderReviseState(p,s);
 }
 
-/* ---------- 剧本输出：版本、撤回与重做 ---------- */
+/* ---------- 剧本：版本、撤回与重做 ---------- */
 let scriptFmt='hw',lastScriptLen=0,scriptTypingTimer=null,notesBusy=false,proofState=null,sideTab='notes';
+let scriptMode='gen',revising=false,finalizing=false;
+const REV_LEVELS={small:'小修改',medium:'较大修改',major:'大修改'};
+function parseScriptVersion(v){const m=/^(\d+)\.(\d+)\.(\d+)$/.exec(String(v||''));return m?[Number(m[1]),Number(m[2]),Number(m[3])]:[0,0,0]}
+function bumpScriptVersion(cur,level){let a=parseScriptVersion(cur);if(level==='major'){a[0]++;a[1]=0;a[2]=0}else if(level==='medium'){a[1]++;a[2]=0}else{a[2]++}return a.join('.')}
 let noteSel={start:0,end:0,text:''};
 
 function scriptScene(){
@@ -4670,11 +4758,12 @@ function scriptScene(){
 }
 function fmtDT(ts){const d=new Date(ts||Date.now());return pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+' '+pad2(d.getHours())+':'+pad2(d.getMinutes())}
 function scriptUnit(p){return isNovel(p)?'章':'场'}
-function pushVersion(s,text,label){
+function pushVersion(s,text,label,meta){
   if(!Array.isArray(s.versions))s.versions=[];
   const cur=(typeof s.verIdx==='number'&&s.verIdx>=0&&s.verIdx<s.versions.length)?s.verIdx+1:s.versions.length;
   if(s.versions.length>cur)s.versions=s.versions.slice(0,cur);
-  s.versions.push({id:uid(),ts:Date.now(),label:label||'修改',text:String(text==null?'':text)});
+  const rec=Object.assign({},meta&&typeof meta==='object'?meta:{},{id:uid(),ts:Date.now(),label:label||'修改',text:String(text==null?'':text)});
+  s.versions.push(rec);
   if(s.versions.length>80)s.versions=s.versions.slice(-80);
   s.verIdx=s.versions.length-1;
 }
@@ -4722,8 +4811,10 @@ function renderScriptSide(){
   refreshUndoRedo(box?box.s:null);
 }
 function renderScriptVersions(){
-  const box=scriptScene();const s=box?box.s:null;
+  const box=scriptScene();const s=box?box.s:null;const p=box?box.p:P();
   const vers=(s&&Array.isArray(s.versions))?s.versions:[];
+  const vs=$('#verSummary');
+  if(vs)vs.innerHTML=p?`当前版本 <b>v${esc(p.scriptVersion||'0.0.0')}</b> · 累计修改 <b>${Number(p.revisionCount)||0}</b> 版`:'当前版本 <b>v0.0.0</b> · 累计修改 <b>0</b> 版';
   const vc=$('#verCount');if(vc)vc.textContent=String(vers.length);
   const list=$('#versionsList');if(!list)return;
   if(!s){list.innerHTML='<div class="notes-empty">还没有选择场次。</div>';return}
@@ -4732,7 +4823,9 @@ function renderScriptVersions(){
   list.innerHTML=vers.map((v,i)=>({v,i})).reverse().map(({v,i})=>{
     const cur=i===idx;const len=String(v.text||'').length;
     const tip=cur?'当前版本':(i>idx?'':'点此撤回这一步');
-    return `<button type="button" class="ver-item${cur?' on':''}${i>idx?' future':''}" data-vidx="${i}"><b>${esc(v.label||'修改')}${cur?' · 当前':''}</b><small>${fmtDT(v.ts)} · ${len} 字${tip?' · '+tip:''}</small></button>`;
+    const tag=v.ver?`<span class="ver-tag">v${esc(v.ver)}</span>`:'';
+    const op=v.opinion?` · ${esc(String(v.opinion).slice(0,16))}${String(v.opinion).length>16?'…':''}`:'';
+    return `<button type="button" class="ver-item${cur?' on':''}${i>idx?' future':''}" data-vidx="${i}"><b>${tag}${esc(v.label||'修改')}${cur?' · 当前':''}</b><small>${fmtDT(v.ts)} · ${len} 字${tip?' · '+tip:''}${op}</small></button>`;
   }).join('');
   list.querySelectorAll('.ver-item').forEach(b=>b.onclick=()=>jumpVersion(Number(b.dataset.vidx)));
 }
@@ -4742,7 +4835,7 @@ function jumpVersion(idx){
   const vers=s.versions||[];
   if(idx<0||idx>=vers.length||idx===s.verIdx)return;
   const back=idx<s.verIdx;
-  s.verIdx=idx;s.script=vers[idx].text||'';
+  s.verIdx=idx;s.script=vers[idx].text||'';s.revDraft=null;
   if(!String(s.script).trim())s.status='draft';
   save();renderScriptView();
   if(!back&&vers.length>idx+1)toast('已切换到该版本，再点「重做」可继续向后恢复');
@@ -4757,7 +4850,7 @@ function stepVersion(dir){
   if(ni<0){toast('已经是最早的版本');return}
   if(ni>=s.versions.length){toast('没有可重做的修改');return}
   const v=s.versions[ni];
-  s.verIdx=ni;s.script=v.text||'';
+  s.verIdx=ni;s.script=v.text||'';s.revDraft=null;
   if(!String(s.script).trim())s.status='draft';
   save();renderScriptView();
   toast((dir<0?'已撤回：':'已重做：')+(v.label||'修改'));
@@ -5058,6 +5151,277 @@ $('#proofApplySel').onclick=()=>{
   toast(n?`已应用 ${n} 处修改，可在版本里查看或撤回`:'没有可应用的修改');
 };
 
+/* ---------- 剧本：生成模式 / 修改模式 ---------- */
+function setElShown(el,on){if(!el)return;el.hidden=!on;el.style.display=on?'':'none'}
+function applyScriptModeUI(p,s){
+  const mode=scriptMode==='revise'?'revise':'gen';
+  const seg=$('#scriptModeSeg');
+  if(seg)seg.querySelectorAll('button').forEach(b=>{const on=b.dataset.smode===mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+  const genBar=document.querySelector('.gen-bar');
+  if(genBar)genBar.classList.toggle('revising',mode==='revise');
+  setElShown($('#genBtn'),mode!=='revise');
+  setElShown($('#confirmBtn'),mode!=='revise');
+  setElShown($('#genHint'),mode!=='revise');
+  setElShown($('#revisePanel'),mode==='revise');
+  const desc=$('#scriptModeDesc');
+  if(desc)desc.textContent=mode==='revise'
+    ?'在现有剧本上输入修改意见；确认「定版」后会更新正文，并同步人物、大纲与场景编排。'
+    :(isNovel(p)?'按大纲与人物生成当前章节；生成后可直接修改正文，确认后进入下一章。':'按大纲与人物生成当前场次；生成后可直接修改正文，确认后进入下一场。');
+  const badge=$('#scriptVerBadge');
+  if(badge){
+    if(p){
+      const ver=p.scriptVersion||'0.0.0',cnt=Number(p.revisionCount)||0;
+      badge.textContent=cnt?`v${ver} · 累计修改 ${cnt} 版`:'v0.0.0 · 尚未定版';
+      badge.classList.toggle('none',!cnt);
+    }else{badge.textContent='v0.0.0 · 尚未定版';badge.classList.add('none')}
+  }
+  const gt=$('#genBtnTxt');if(gt&&!generating)gt.textContent=isNovel(p)?'生成／重写本章':'生成／重写本场';
+}
+function setScriptMode(mode){
+  scriptMode=mode==='revise'?'revise':'gen';
+  const box=scriptScene();const p=box?box.p:P(),s=box?box.s:null;
+  applyScriptModeUI(p,s);renderReviseState(p,s);
+}
+let revSceneKey='';
+function renderReviseState(p,s){
+  const st=$('#revStatus');if(!st)return;
+  const inp=$('#revInput'),lvl=$('#revLevel'),btnA=$('#revApply'),btnF=$('#revFinalize'),btnC=$('#revCancel');
+  const key=(p&&s)?(p.id+'|'+s.id):'';
+  if(inp&&key&&key!==revSceneKey){revSceneKey=key;inp.value=(s.revDraft&&s.revDraft.opinion)||'';if(lvl)lvl.value=(s.revDraft&&REV_LEVELS[s.revDraft.level])?s.revDraft.level:'small'}
+  const busy=revising||finalizing;
+  const hasText=!!(s&&String(s.script||'').trim());
+  if(btnA)btnA.disabled=busy||!hasText;
+  if(btnF)btnF.disabled=busy||!hasText;
+  if(btnC)btnC.disabled=busy||!(s&&s.revDraft);
+  st.classList.remove('bad');
+  if(!p||!s){st.textContent='请先选择或新建场次。';return}
+  if(finalizing){st.textContent='正在同步人物、大纲与场景编排…';return}
+  if(revising){st.textContent='正在按修改意见修改现有剧本…';return}
+  if(!hasText){st.textContent='本场还没有正文。修改模式用于修改现有剧本，请先切回生成模式生成，或直接在正文里写下内容。';st.classList.add('bad');return}
+  if(s.revDraft){
+    if(inp&&!inp.value.trim())inp.value=s.revDraft.opinion||'';
+    if(lvl&&REV_LEVELS[s.revDraft.level])lvl.value=s.revDraft.level;
+    const lv=s.revDraft.level||'small';
+    st.innerHTML=`<span class="rv-draft">修改稿待定版</span> · ${esc(REV_LEVELS[lv]||'小修改')} · 定版后为 <b>v${esc(bumpScriptVersion(p.scriptVersion,lv))}</b> · 定版后会同步人物、大纲与场景编排`;
+  }else{
+    const ver=p.scriptVersion||'0.0.0',cnt=Number(p.revisionCount)||0;
+    const lv=lvl&&REV_LEVELS[lvl.value]?lvl.value:'small';
+    st.innerHTML=(cnt?`当前版本 <b>v${esc(ver)}</b> · 累计修改 ${cnt} 版`:'尚未定版')+` · 按当前级别定版后为 <b>v${esc(bumpScriptVersion(ver,lv))}</b>`;
+  }
+}
+function stripAiFence(s){return String(s||'').replace(/^\s*```[a-zA-Z]*\s*\n?/,'').replace(/\n?```\s*$/,'').trim()}
+
+async function runRevision(){
+  if(revising){toast('正在修改中，请稍候');return}
+  if(finalizing){toast('正在定版同步中，请稍候');return}
+  const box=scriptScene();if(!box){toast('请先选择场次',true);return}
+  const p=box.p,s=box.s;
+  if(!String(s.script||'').trim()){toast('本场还没有正文。修改模式用于修改现有剧本，请先切回生成模式生成或直接写入正文',true);return}
+  const opinion=($('#revInput').value||'').trim();
+  if(!opinion){toast('请先写下修改意见',true);return}
+  if(!apiReady()){toast('修改模式需要先在「API 设置」配置接口与模型',true);return}
+  const level=($('#revLevel')&&REV_LEVELS[$('#revLevel').value])?$('#revLevel').value:'small';
+  const lvLabel=REV_LEVELS[level];
+  const lvDesc={small:'只做局部润色：措辞、细节、动作或台词的小幅调整，不改情节走向。',medium:'可调整情节推进、对白、节奏与段落结构，但不推翻本场核心走向。',major:'可重构关键情节、人物动机、场景走向或结局，允许较大幅度改写。'}[level];
+  revising=true;renderReviseState(p,s);
+  const btn=$('#revApply');const oldTxt=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='正在修改…'}
+  try{
+    const novel=isNovel(p);
+    const sys=`你是资深${novel?'小说':'剧本'}修改编辑。用户会给出项目背景、一份现有的${novel?'小说章节':'剧本'}正文以及修改意见，请直接在现有正文的基础上完成修改。
+修改级别：${lvLabel}——${lvDesc}
+要求：
+1. 只输出修改后的完整正文，不要解释、不要总结、不要标题、不要 Markdown 代码围栏。
+2. 尽量保留原文的格式、段落、${novel?'章节':'场景'}标题与人物名格式；未涉及的部分保持原样，不要无故重写全文。
+3. 修改意见要求删减、增补、替换、调整顺序或重写的地方，要在对应位置落实，并保证上下文连贯。
+4. 保持与前文设定、人物口吻和项目风格一致。${novel?'':'\n5. 剧本只写摄影机能拍到的动作、表情、走位、环境与声音，不写不可拍摄的心理描写。'}`;
+    const usr=`${projectBrief(p)}\n\n【当前${novel?'章':'场'}】第 ${s.no} ${novel?'章':'场'} ${s.heading||''}\n【修改级别】${lvLabel}\n【修改意见】\n${opinion}\n\n【现有正文】\n${s.script}`;
+    const out=await callAI([{role:'system',content:sys},{role:'user',content:usr}],()=>{});
+    const newText=stripAiFence(out);
+    if(!newText){toast('模型没有返回修改后的正文',true);return}
+    if(newText===String(s.script||'')){toast('修改后的正文与原文一致，未做改动',true);return}
+    const baseText=s.revDraft&&s.revDraft.baseText!=null?s.revDraft.baseText:String(s.script||'');
+    applyScriptChange(s,newText,'按意见修改（待定版）');
+    s.revDraft={opinion,level,baseText,ts:Date.now(),text:newText};
+    save();
+    renderScriptView();
+    logActivity(`按意见修改（待定版 · 第 ${s.no} ${scriptUnit(p)}）`,{act:false});
+    toast('已按意见生成修改稿，确认无误后点「定版」');
+  }catch(e){toast('修改失败：'+(e&&e.message||e),true)}
+  finally{revising=false;if(btn)btn.textContent=oldTxt||'按意见修改';renderReviseState(p,s)}
+}
+
+function localCastSync(p,s,newText){
+  const ids=new Set(s.cast||[]);
+  (p.characters||[]).forEach(c=>{if(c&&c.name&&newText.includes(c.name))ids.add(c.id)});
+  const arr=Array.from(ids);
+  if(arr.length!==(s.cast||[]).length){s.cast=arr;return true}
+  return false;
+}
+async function syncProjectAfterRevision(p,s,oldText,newText,opinion,level){
+  const res={via:'local',charsAdded:[],charsUpdated:[],sceneFields:[],worldsAdded:[],outline:false,logline:false,cast:false,summary:'',note:''};
+  const localOnly=()=>{
+    res.cast=localCastSync(p,s,newText);
+    res.summary='已同步本场出场人物'+(res.cast?'':'（无变化）');
+    res.note='未配置 API 或模型同步失败，只做了基础同步（出场人物）；配置 API 后定版可自动同步人物档案、大纲与场景编排。';
+    return res;
+  };
+  if(!apiReady())return localOnly();
+  const novel=isNovel(p),unit=novel?'章':'场';
+  const sys=`你是严谨的剧本统筹。项目里刚有一${novel?'章':'场'}${novel?'小说章节':'剧本'}完成了定版修改，请对比修改前后的正文，结合项目现有资料，判断哪些项目资料需要跟着同步更新。
+只输出一个合法 JSON 对象，不要解释，不要 Markdown 代码围栏：
+{"logline":"若故事梗概需要跟着调整，给出完整新版；无需调整填空字符串","outline":"若故事大纲需要调整，给出完整新版大纲（保留原有结构与顺序，只改与本次修改相关的部分）；无需调整填空字符串","scene":{"heading":"本${unit}标题（需调整才填，否则空字符串）","intExt":"INT 或 EXT（需调整才填）","time":"时间（需调整才填）","location":"地点（需调整才填）","goal":"本${unit}目标（需调整才填）","conflict":"冲突（需调整才填）","beats":"关键节拍（需调整才填）"},"cast":["修改后本${unit}实际出场或推动动作的人物姓名；没有变化就填空数组"],"characters":[{"name":"人物姓名","isNew":false,"role":"lead/supporting/extra（仅新人物填）","age":"","gender":"","identity":"","appearance":"","bio":"","personality":"","speech":"","motivation":"","secret":"","relations":"","arc":"","mbti":""}],"worlds":[{"name":"设定名称","cat":"时代背景/地点空间/社会规则/风俗习惯/技术设定/其他","keys":"关键词","detail":"具体设定内容"}],"summary":"一句话说明本次同步了哪些内容"}
+规则：
+1. characters 只列出因本次修改而新增、或档案确实需要改动的角色。已有角色只填需要更新的字段，未变化的字段一律留空字符串，不要重写或编造；新人物 isNew 填 true 并尽量补全设定；不确定就留空。
+2. cast 只填修改后正文里真实出场、有台词或动作的人物姓名；没有变化可填空数组。
+3. scene 各字段只在确实需要调整时填写，否则留空字符串。
+4. worlds 只列本次正文新增、且项目里还没有的场景或设定，没有就空数组。
+5. 没有需要同步的内容时，数组填空、字符串留空，不要为了填满而修改。`;
+  const user=`${projectBrief(p)}\n\n【当前${unit}】第 ${s.no} ${unit} ${s.heading||''}\n【修改级别】${REV_LEVELS[level]||'小修改'}\n【修改意见】${opinion||'（未填写，请按修改前后正文差异判断）'}\n\n【修改前正文】\n${(oldText||'（无旧稿，视为首次定版）').slice(0,6000)}\n\n【定版后正文】\n${newText.slice(0,9000)}`;
+  let obj;
+  try{obj=await requestJSONChat(sys,user,0.3)}
+  catch(e){
+    const out=localOnly();
+    out.note='模型同步失败（'+(e&&e.message||'接口异常')+'），只做了基础同步（出场人物），其余请手动核对。';
+    return out;
+  }
+  if(!obj||typeof obj!=='object')obj={};
+  res.via='ai';
+  const str=v=>String(v==null?'':v).trim();
+  const newLog=str(obj.logline);
+  if(newLog&&newLog!==p.logline){p.logline=newLog;res.logline=true}
+  const newOut=str(obj.outline);
+  if(newOut&&newOut!==p.outline){p.outline=newOut;res.outline=true}
+  if(!Array.isArray(p.worlds))p.worlds=[];
+  const worlds=Array.isArray(obj.worlds)?obj.worlds:[];
+  worlds.forEach(w=>{
+    const nm=str(w&&w.name);if(!nm)return;
+    if(p.worlds.some(x=>x&&x.name===nm))return;
+    p.worlds.push({id:uid(),name:nm,cat:str(w.cat)||'其他',keys:str(w.keys)||nm,detail:str(w.detail),color:COLORS[(p.worlds.length+4)%COLORS.length]});
+    res.worldsAdded.push(nm);
+  });
+  if(!Array.isArray(p.characters))p.characters=[];
+  const fields=[['age','年龄'],['gender','性别'],['identity','身份背景'],['appearance','外貌体态'],['bio','人物小传'],['personality','性格内核'],['speech','说话口吻'],['motivation','核心动机'],['secret','秘密'],['relations','人物关系'],['arc','人物弧光']];
+  const chars=Array.isArray(obj.characters)?obj.characters:[];
+  chars.forEach(it=>{
+    if(!it||typeof it!=='object')return;
+    const nm=str(it.name);if(!nm)return;
+    const exist=p.characters.find(c=>c&&c.name===nm);
+    if(exist){
+      const changed=[];
+      fields.forEach(([k,label])=>{const v=str(it[k]);if(v&&v!==String(exist[k]||'')){exist[k]=v;changed.push(label)}});
+      if(str(it.mbti)){const mb=normMbti(it.mbti);if(mb&&mb!==(exist.mbti||'')){exist.mbti=mb;changed.push('MBTI')}}
+      if(changed.length)res.charsUpdated.push({name:nm,fields:changed});
+    }else{
+      const nc={id:uid(),role:normRole(it.role||'supporting'),auto:false,avatar:'',color:COLORS[p.characters.length%COLORS.length],
+        name:nm,age:str(it.age),gender:str(it.gender),identity:str(it.identity),appearance:str(it.appearance),bio:str(it.bio),
+        personality:str(it.personality),speech:str(it.speech),motivation:str(it.motivation),secret:str(it.secret),relations:str(it.relations),arc:str(it.arc),mbti:normMbti(it.mbti),links:[]};
+      if(nc.gender&&!/^(男|女)/.test(nc.gender))nc.gender='';
+      p.characters.push(nc);
+      res.charsAdded.push({name:nm,role:nc.role});
+    }
+  });
+  if(Array.isArray(obj.cast)&&obj.cast.length){
+    const ids=[];
+    obj.cast.forEach(n=>{const nm=str(n);const c=p.characters.find(x=>x&&x.name===nm);if(c&&!ids.includes(c.id))ids.push(c.id)});
+    if(ids.length){
+      const same=ids.length===(s.cast||[]).length&&ids.every(id=>(s.cast||[]).includes(id));
+      if(!same){s.cast=ids;res.cast=true}
+    }
+  }else if(localCastSync(p,s,newText)){res.cast=true}
+  const sc=(obj.scene&&typeof obj.scene==='object')?obj.scene:{};
+  [['heading','标题'],['intExt','内外景'],['time','时间'],['location','地点'],['goal','目标'],['conflict','冲突'],['beats','节拍']].forEach(([k,label])=>{
+    let v=str(sc[k]);if(!v)return;
+    if(k==='intExt')v=/^ext\b|外/i.test(v)?'EXT':'INT';
+    if(v!==String(s[k]||'')){s[k]=v;res.sceneFields.push(label)}
+  });
+  try{ensureCharLinks(p)}catch(e){}
+  res.summary=str(obj.summary);
+  if(!res.summary){
+    const parts=[];
+    if(res.charsAdded.length)parts.push('新增人物 '+res.charsAdded.map(x=>x.name).join('、'));
+    if(res.charsUpdated.length)parts.push('更新人物 '+res.charsUpdated.map(x=>x.name).join('、'));
+    if(res.outline)parts.push('大纲');
+    if(res.logline)parts.push('梗概');
+    if(res.sceneFields.length)parts.push('场景编排（'+res.sceneFields.join('、')+'）');
+    if(res.cast)parts.push('出场人物');
+    if(res.worldsAdded.length)parts.push('新增设定 '+res.worldsAdded.join('、'));
+    res.summary=parts.length?'已同步：'+parts.join('；'):'本次定版未引起人物、大纲与场景编排的变动';
+  }
+  return res;
+}
+function showRevSyncModal(res,p,ver){
+  const body=$('#revSyncBody');if(!body)return;
+  const li=(t,html)=>`<li><b>${esc(t)}</b>${html}</li>`;
+  const items=[`<li class="rv-sync-ver">定版版本 <b>v${esc(ver)}</b> · 累计修改 <b>${Number(p.revisionCount)||0}</b> 版${res.via==='ai'?' · 已由模型同步':' · 基础同步'}</li>`];
+  if(res.charsAdded.length)items.push(li('新增人物',res.charsAdded.map(x=>`${esc(x.name)}（${esc(x.role==='extra'?'群演':(x.role==='supporting'?'配角':'主角'))}）`).join('、')));
+  if(res.charsUpdated.length)items.push(li('更新人物',res.charsUpdated.map(x=>`${esc(x.name)}：${esc(x.fields.join('、'))}`).join('<br>')));
+  if(res.outline)items.push(li('故事大纲','已按定版后的剧情同步更新。'));
+  if(res.logline)items.push(li('故事梗概','已按定版后的剧情同步更新。'));
+  if(res.sceneFields.length)items.push(li('场景编排','已更新本场的：'+esc(res.sceneFields.join('、'))+'。'));
+  if(res.cast)items.push(li('出场人物','已按定版正文同步本场出场人物。'));
+  if(res.worldsAdded.length)items.push(li('新增世界观设定',esc(res.worldsAdded.join('、'))));
+  if(res.summary)items.push(li('同步说明',esc(res.summary)));
+  if(res.note)items.push(li('提示',esc(res.note)));
+  body.innerHTML=`<ul class="rv-sync-list">${items.join('')}</ul>`;
+  open('revSyncModal');
+}
+
+async function finalizeRevision(){
+  if(finalizing){toast('正在定版同步中，请稍候');return}
+  if(revising){toast('正在修改中，请稍候');return}
+  const box=scriptScene();if(!box){toast('请先选择场次',true);return}
+  const p=box.p,s=box.s;
+  clearTimeout(scriptTypingTimer);
+  flushTypingVersion(s);
+  const text=String(s.script||'');
+  if(!text.trim()){toast('本场还没有正文，无法定版',true);return}
+  const level=($('#revLevel')&&REV_LEVELS[$('#revLevel').value])?$('#revLevel').value:'small';
+  const prevFinal=[...((s.versions)||[])].reverse().find(v=>v&&v.final);
+  if(prevFinal&&prevFinal.text===text&&s.status==='confirmed'&&!s.revDraft){toast('当前内容已是定版（v'+(prevFinal.ver||p.scriptVersion||'0.0.0')+'），无需重复定版');return}
+  const opinion=($('#revInput').value||(s.revDraft&&s.revDraft.opinion)||'').trim();
+  const oldText=s.revDraft&&s.revDraft.baseText!=null?s.revDraft.baseText:(prevFinal?prevFinal.text:'');
+  const newVer=bumpScriptVersion(p.scriptVersion,level);
+  p.scriptVersion=newVer;p.revisionCount=(Number(p.revisionCount)||0)+1;
+  if(!Array.isArray(p.revisions))p.revisions=[];
+  let cur=s.versions&&s.versions[s.verIdx];
+  if(!cur||String(cur.text||'')!==text){pushVersion(s,text,'定版');cur=s.versions[s.verIdx]}
+  cur.ver=newVer;cur.level=level;cur.final=true;cur.opinion=opinion;cur.label=`定版 · ${REV_LEVELS[level]}`;cur.ts=Date.now();
+  s.status='confirmed';s.revDraft=null;
+  if($('#revInput'))$('#revInput').value='';
+  p.revisions.push({id:uid(),ver:newVer,level,sceneId:s.id,sceneNo:s.no,ts:Date.now(),opinion});
+  save();
+  finalizing=true;
+  renderScriptView();renderScenes();renderProjects();
+  toast(`已定版 v${newVer}（累计修改 ${p.revisionCount} 版）`);
+  logActivity(`定版 v${newVer} · ${REV_LEVELS[level]}（第 ${s.no} ${scriptUnit(p)}）`);
+  try{
+    const result=await syncProjectAfterRevision(p,s,oldText,text,opinion,level);
+    const rec=[...p.revisions].reverse().find(r=>r.ver===newVer);if(rec)rec.summary=result.summary||'';
+    finalizing=false;
+    save();renderAll();renderScriptView();
+    showRevSyncModal(result,p,newVer);
+    toast(result.note?`已定版 v${newVer}，已做基础同步`:`已定版 v${newVer}，人物、大纲与场景编排已同步`);
+  }catch(e){
+    finalizing=false;renderScriptView();
+    toast('已定版，但同步出错：'+(e&&e.message||e),true);
+  }
+}
+
+$('#scriptModeSeg').onclick=e=>{const b=e.target.closest('button[data-smode]');if(!b)return;setScriptMode(b.dataset.smode)};
+$('#revLevel').onchange=()=>{const box=scriptScene();renderReviseState(box?box.p:P(),box?box.s:null)};
+$('#revApply').onclick=()=>runRevision();
+$('#revFinalize').onclick=()=>finalizeRevision();
+$('#revCancel').onclick=()=>{
+  if(revising||finalizing){toast('正在处理中，请稍候');return}
+  const box=scriptScene();if(!box)return;const s=box.s;
+  if(!s.revDraft){toast('当前没有待定版的修改稿');return}
+  const base=s.revDraft.baseText!=null?s.revDraft.baseText:'';
+  s.revDraft=null;
+  if($('#revInput'))$('#revInput').value='';
+  applyScriptChange(s,base,'撤回未定版修改');
+  save();renderScriptView();
+  toast('已撤回未定版修改');
+};
 $('#fmtSeg').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   flushTypingVersion(scriptScene()?scriptScene().s:null);
@@ -5290,7 +5654,7 @@ function crc32(u8){
   for(let i=0;i<u8.length;i++)c=_crcTable[(c^u8[i])&0xFF]^(c>>>8);
   return (c^0xFFFFFFFF)>>>0;
 }
-function zipStoreBlob(files){
+function zipStoreBlob(files,mime){
   const enc=new TextEncoder(),parts=[],central=[];let offset=0;
   const now=new Date();
   const dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((Math.floor(now.getSeconds()/2))&31);
@@ -5314,7 +5678,7 @@ function zipStoreBlob(files){
   const eocd=new Uint8Array(22),ev=new DataView(eocd.buffer);
   ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);
   ev.setUint32(12,cdSize,true);ev.setUint32(16,offset,true);ev.setUint16(20,0,true);
-  return new Blob([...parts,...central,eocd],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  return new Blob([...parts,...central,eocd],{type:mime||'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
 }
 function xmlEscape(s){return String(s==null?'':s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function docxRun(text,opt){
@@ -5322,8 +5686,8 @@ function docxRun(text,opt){
   const pr=[];
   if(opt.font)pr.push(`<w:rFonts w:ascii="${opt.font}" w:hAnsi="${opt.font}" w:eastAsia="${opt.font}"/>`);
   if(opt.bold)pr.push('<w:b/><w:bCs/>');
-  if(opt.size)pr.push(`<w:sz w:val="${opt.size}"/><w:szCs w:val="${opt.size}"/>`);
   if(opt.color)pr.push(`<w:color w:val="${opt.color}"/>`);
+  if(opt.size)pr.push(`<w:sz w:val="${opt.size}"/><w:szCs w:val="${opt.size}"/>`);
   const rpr=pr.length?`<w:rPr>${pr.join('')}</w:rPr>`:'';
   const inner=String(text).split('\n').map(l=>`<w:t xml:space="preserve">${xmlEscape(l)}</w:t>`).join('<w:br/>');
   return `<w:r>${rpr}${inner}</w:r>`;
@@ -5389,6 +5753,7 @@ function closeExportMenu(){
 }
 $('#exportScript').onclick=e=>{
   e.stopPropagation();
+  closeAuxExportMenus();
   const p=P();if(!p||!p.scenes.length){toast(isNovel(p)?'没有可导出的小说':'没有可导出的剧本',true);return}
   const m=$('#exportMenu');const show=m.hidden;m.hidden=!show;$('#exportScript').setAttribute('aria-expanded',String(show));
 };
@@ -5399,8 +5764,518 @@ $('#exportMenu').addEventListener('click',e=>{
   else if(kind==='docx')exportScriptDocx();
   else if(kind==='pdf')exportScriptPdf();
 });
-document.addEventListener('click',e=>{if(!e.target.closest('#exportWrap'))closeExportMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExportMenu()});
+document.addEventListener('click',e=>{if(!e.target.closest('.export-wrap')){closeExportMenu();closeAuxExportMenus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeExportMenu();closeAuxExportMenus()}});
+
+/* ---------- 导出人物表 / 场景表：Word(.docx) / Excel(.xlsx) ---------- */
+function roleOrderNum(c){const r=charRole(c);return r==='lead'?0:(r==='supporting'?1:2)}
+function charAgeText(age){
+  const s=String(age==null?'':age).trim();if(!s)return '';
+  return /^\d+(\s*[-~～至]\s*\d+)?$/.test(s)?s+'岁':s;
+}
+function charMbtiText(c){
+  if(!c||!c.mbti)return '';
+  return isMbtiNone(c.mbti)?'无（不作性格分类）':String(c.mbti).toUpperCase();
+}
+function exportCharsData(){
+  const p=P();if(!p)return null;
+  if(ensureCharLinks(p))save();
+  const novel=isNovel(p);
+  const scenes=(p.scenes||[]).slice().sort((a,b)=>(a.no||0)-(b.no||0));
+  const list=(p.characters||[]).map((c,i)=>({c,i})).sort((a,b)=>(roleOrderNum(a.c)-roleOrderNum(b.c))||(a.i-b.i)).map(x=>x.c);
+  const sceneNos=c=>scenes.filter(s=>(s.cast||[]).includes(c.id)).map(s=>s.no);
+  return {p,novel,list,scenes,sceneNos,unit:novel?'章':'场'};
+}
+function exportScenesData(){
+  const p=P();if(!p)return null;
+  if(ensureCharLinks(p))save();
+  const novel=isNovel(p);
+  const scenes=(p.scenes||[]).slice().sort((a,b)=>(a.no||0)-(b.no||0));
+  const charName=id=>{const c=(p.characters||[]).find(x=>x.id===id);return c?(c.name||'未命名人物'):''};
+  const worldName=id=>{const w=(p.worlds||[]).find(x=>x.id===id);return w?w.name:''};
+  const rows=scenes.map(s=>{
+    const script=String(s.script||'');
+    return {
+      no:s.no==null?'':s.no,
+      heading:s.heading||(novel?'未命名章节':'未命名场景'),
+      ie:novel?(s.pov||'—'):(s.intExt==='EXT'?'外景':'内景'),
+      time:s.time||'—',
+      location:s.location||'—',
+      cast:(s.cast||[]).map(charName).filter(Boolean),
+      worlds:(s.worldIds||[]).map(worldName).filter(Boolean),
+      goal:s.goal||'',
+      conflict:s.conflict||'',
+      beats:s.beats||'',
+      words:script.replace(/\s+/g,'').length,
+      hasScript:!!script.trim(),
+      status:s.status==='confirmed'?'已确认':'草稿'
+    };
+  });
+  const chars=(p.characters||[]).map((c,i)=>({c,i})).sort((a,b)=>(roleOrderNum(a.c)-roleOrderNum(b.c))||(a.i-b.i)).map(x=>x.c);
+  const charStats=chars.map(c=>({c,no:scenes.filter(s=>(s.cast||[]).includes(c.id)).map(s=>s.no)})).sort((a,b)=>(b.no.length-a.no.length)||(roleOrderNum(a.c)-roleOrderNum(b.c)));
+  return {p,novel,scenes,rows,chars,charStats,unit:novel?'章':'场'};
+}
+/* --- Word 表格辅助 --- */
+function docxCellXml(text,width,opt){
+  opt=opt||{};
+  const size=opt.size||18,font=opt.font||'宋体',color=opt.color||'222222';
+  const shade=opt.shade?`<w:shd w:val="clear" w:color="auto" w:fill="${opt.shade}"/>`:'';
+  const jc=opt.align?`<w:jc w:val="${opt.align}"/>`:'';
+  const paras=String(text==null?'':text).split('\n').map(line=>{
+    const run=docxRun(line,{size,font,bold:!!opt.bold,color});
+    return `<w:p><w:pPr><w:spacing w:before="30" w:after="30" w:line="250" w:lineRule="auto"/>${jc}<w:rPr>${opt.bold?'<w:b/>':''}<w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:eastAsia="${font}"/><w:color w:val="${color}"/><w:sz w:val="${size}"/></w:rPr></w:pPr>${run}</w:p>`;
+  }).join('');
+  return `<w:tc><w:tcPr><w:tcW w:w="${width}" w:type="dxa"/>${shade}<w:tcMar><w:top w:w="60" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>${paras}</w:tc>`;
+}
+function docxTableXml(cols,rows,opt){
+  opt=opt||{};
+  const total=cols.reduce((a,c)=>a+c.w,0);
+  const grid=cols.map(c=>`<w:gridCol w:w="${c.w}"/>`).join('');
+  const bColor='A9A294';
+  const tblPr=`<w:tblPr><w:tblW w:w="${total}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders><w:top w:val="single" w:sz="8" w:space="0" w:color="${bColor}"/><w:left w:val="single" w:sz="8" w:space="0" w:color="${bColor}"/><w:bottom w:val="single" w:sz="8" w:space="0" w:color="${bColor}"/><w:right w:val="single" w:sz="8" w:space="0" w:color="${bColor}"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="CFC8BA"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="CFC8BA"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr>`;
+  const head=`<w:tr><w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>${cols.map(c=>docxCellXml(c.title,c.w,{bold:true,size:opt.headSize||18,font:'黑体',color:'2B2B2B',align:c.align||'center',shade:'E7E2D6'})).join('')}</w:tr>`;
+  const body=rows.map((r,ri)=>{
+    const cells=cols.map((c,ci)=>{
+      const v=r[ci]==null?'':r[ci];
+      return docxCellXml(v,c.w,{size:opt.size||18,font:opt.font||'宋体',align:c.align||'left',shade:ri%2===1?'F7F5EF':''});
+    }).join('');
+    return `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr>`;
+  }).join('');
+  return `<w:tbl>${tblPr}<w:tblGrid>${grid}</w:tblGrid>${head}${body}</w:tbl>`;
+}
+function docxPackage(documentXml){
+  const files=[
+    {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'},
+    {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+    {name:'word/_rels/document.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:'word/document.xml',data:documentXml},
+    {name:'word/styles.xml',data:buildDocxStyles()}
+  ];
+  return zipStoreBlob(files);
+}
+function docxLandscapeSect(){
+  return '<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="1021" w:right="964" w:bottom="1021" w:left="964" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="425"/></w:sectPr>';
+}
+function docxDocXml(bodyXml){
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+bodyXml+docxLandscapeSect()+'</w:body></w:document>';
+}
+/* --- 人物表 Word --- */
+function buildCharsDocxBody(d){
+  const {p,list,sceneNos,unit}=d;
+  const paras=[];
+  const title=p.title||'未命名项目';
+  const nLead=list.filter(c=>charRole(c)==='lead').length,nSup=list.filter(c=>charRole(c)==='supporting').length,nExtra=list.filter(c=>charRole(c)==='extra').length;
+  const meta=[p.genre||'','人物表',fmtDate(Date.now())].filter(Boolean).join(' · ');
+  const stats=`共 ${list.length} 位人物 · 主角 ${nLead} · 配角 ${nSup} · 群演 ${nExtra} · 已建小传 ${list.filter(c=>c.bio).length} 份`;
+  paras.push(docxPara(docxRun('《'+title+'》人物表',{bold:true,size:36,font:'黑体'}),{align:'center',after:60,line:300}));
+  paras.push(docxPara(docxRun(meta,{size:20,color:'666666',font:'宋体'}),{align:'center',after:40}));
+  paras.push(docxPara(docxRun(stats,{size:20,color:'444444',font:'宋体'}),{align:'center',after:140}));
+  const cols=[
+    {w:560,title:'序号',align:'center'},
+    {w:1500,title:'角色',align:'center'},
+    {w:760,title:'定位',align:'center'},
+    {w:640,title:'性别',align:'center'},
+    {w:640,title:'年龄',align:'center'},
+    {w:2000,title:'身份 / 职业',align:'left'},
+    {w:3000,title:'性格内核（含 MBTI）',align:'left'},
+    {w:2900,title:'人物关系',align:'left'},
+    {w:2100,title:'出场'+unit+'次',align:'left'}
+  ];
+  const rows=list.map((c,i)=>{
+    const nos=sceneNos(c);
+    const mbti=charMbtiText(c);
+    const pers=[c.personality||'',mbti?'MBTI：'+mbti:''].filter(Boolean).join('\n')||'—';
+    return [String(i+1),c.name||'未命名人物',roleLabel(c),c.gender||'—',charAgeText(c.age)||'—',c.identity||'—',pers,relationsText(p,c)||'—',nos.length?nos.map(n=>'第'+n+unit).join('、'):'—'];
+  });
+  paras.push(docxTableXml(cols,rows));
+  paras.push(docxPara('',{after:40}));
+  paras.push(docxPara(docxRun('人物小传',{bold:true,size:28,font:'黑体'}),{before:160,after:100}));
+  list.forEach((c,i)=>{
+    paras.push(docxPara(docxRun((i+1)+'. 【'+roleLabel(c)+'】'+(c.name||'未命名人物'),{bold:true,size:24,font:'黑体'}),{before:140,after:40,line:300}));
+    const mbti=charMbtiText(c);
+    const info=[c.gender||'',charAgeText(c.age),c.identity||'',mbti?'MBTI：'+mbti:''].filter(Boolean).join(' · ');
+    if(info)paras.push(docxPara(docxRun(info,{size:20,color:'666666',font:'宋体'}),{after:50,line:280}));
+    const lines=[['人物小传',c.bio],['外貌与体态',c.appearance],['说话口吻与用词',c.speech],['核心动机',c.motivation],['秘密 / 隐情',c.secret],['人物弧光',c.arc],['人物关系',relationsText(p,c)]].filter(x=>String(x[1]||'').trim());
+    if(!lines.length)paras.push(docxPara(docxRun('暂不设定',{size:21,color:'888888',font:'宋体'}),{after:50,line:300}));
+    else lines.forEach(x=>{
+      paras.push(docxPara(docxRun(x[0]+'：',{bold:true,size:21,font:'黑体',color:'333333'})+docxRun(x[1],{size:21,font:'宋体',color:'222222'}),{after:40,line:300}));
+    });
+  });
+  return paras.join('');
+}
+function exportCharsDocx(){
+  const d=exportCharsData();
+  if(!d||!d.list.length){toast('还没有可导出的人物',true);return}
+  try{
+    triggerDownload(docxPackage(docxDocXml(buildCharsDocxBody(d))),(d.p.title||'未命名项目')+'_人物表.docx');
+    toast('已导出人物表（Word 文档）');
+  }catch(e){toast('导出人物表失败：'+e.message,true)}
+}
+/* --- 场景表 Word --- */
+function buildScenesDocxBody(d){
+  const {p,novel,rows,charStats,unit}=d;
+  const paras=[];
+  const title=p.title||'未命名项目',tableName=novel?'章节表':'场景表';
+  const totalWords=rows.reduce((a,r)=>a+r.words,0);
+  const confirmed=rows.filter(r=>r.status==='已确认').length,draft=rows.length-confirmed;
+  const inCnt=rows.filter(r=>r.ie==='内景').length,extCnt=rows.filter(r=>r.ie==='外景').length;
+  const meta=[p.genre||'',tableName,fmtDate(Date.now())].filter(Boolean).join(' · ');
+  const stats=novel
+    ?`共 ${rows.length} 章 · 已确认 ${confirmed} · 草稿 ${draft} · 正文合计 ${totalWords} 字`
+    :`共 ${rows.length} 场 · 已确认 ${confirmed} · 草稿 ${draft} · 内景 ${inCnt} / 外景 ${extCnt} · 正文合计 ${totalWords} 字`;
+  paras.push(docxPara(docxRun('《'+title+'》'+tableName,{bold:true,size:36,font:'黑体'}),{align:'center',after:60,line:300}));
+  paras.push(docxPara(docxRun(meta,{size:20,color:'666666',font:'宋体'}),{align:'center',after:40}));
+  paras.push(docxPara(docxRun(stats,{size:20,color:'444444',font:'宋体'}),{align:'center',after:140}));
+  const cols=novel?[
+    {w:560,title:'章节',align:'center'},
+    {w:1900,title:'章节标题',align:'left'},
+    {w:1000,title:'叙事视角',align:'center'},
+    {w:600,title:'时间',align:'center'},
+    {w:1350,title:'地点',align:'left'},
+    {w:1550,title:'出场人物',align:'left'},
+    {w:2200,title:'本章目标',align:'left'},
+    {w:2050,title:'冲突 / 阻碍',align:'left'},
+    {w:2450,title:'关键节拍',align:'left'},
+    {w:580,title:'字数',align:'center'},
+    {w:640,title:'状态',align:'center'}
+  ]:[
+    {w:560,title:'场次',align:'center'},
+    {w:2100,title:'场景标题',align:'left'},
+    {w:680,title:'内 / 外景',align:'center'},
+    {w:600,title:'时间',align:'center'},
+    {w:1350,title:'地点',align:'left'},
+    {w:1550,title:'出场人物',align:'left'},
+    {w:2200,title:'本场目标',align:'left'},
+    {w:2050,title:'冲突 / 阻碍',align:'left'},
+    {w:2450,title:'关键节拍',align:'left'},
+    {w:580,title:'字数',align:'center'},
+    {w:640,title:'状态',align:'center'}
+  ];
+  const trows=rows.map(r=>[String(r.no),r.heading,r.ie,r.time,r.location,r.cast.join('、')||'—',r.goal||'—',r.conflict||'—',r.beats||'—',String(r.words),r.status]);
+  paras.push(docxTableXml(cols,trows));
+  if(charStats.length){
+    paras.push(docxPara('',{after:40}));
+    paras.push(docxPara(docxRun('人物出场统计',{bold:true,size:26,font:'黑体'}),{before:160,after:90}));
+    const ccols=[
+      {w:2800,title:'角色',align:'left'},
+      {w:1400,title:'定位',align:'center'},
+      {w:7800,title:'出场'+unit+'次',align:'left'},
+      {w:1400,title:'出场次数',align:'center'}
+    ];
+    const crows=charStats.map(x=>[x.c.name||'未命名人物',roleLabel(x.c),x.no.length?x.no.map(n=>'第'+n+unit).join('、'):'—',String(x.no.length)]);
+    paras.push(docxTableXml(ccols,crows));
+  }
+  return paras.join('');
+}
+function exportScenesDocx(){
+  const d=exportScenesData();
+  if(!d||!d.rows.length){toast(isNovel(P())?'还没有可导出的章节':'还没有可导出的场次',true);return}
+  try{
+    const name=d.novel?'章节表':'场景表';
+    triggerDownload(docxPackage(docxDocXml(buildScenesDocxBody(d))),(d.p.title||'未命名项目')+'_'+name+'.docx');
+    toast('已导出'+name+'（Word 文档）');
+  }catch(e){toast('导出'+(d.novel?'章节表':'场景表')+'失败：'+e.message,true)}
+}
+/* --- Excel(.xlsx) 辅助 --- */
+function xlsxColLetter(n){let s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+function xlsxStylesXml(){
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+    +'<fonts count="5">'
+    +'<font><sz val="10"/><color rgb="FF222222"/><name val="微软雅黑"/><family val="2"/><charset val="134"/></font>'
+    +'<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="微软雅黑"/><family val="2"/><charset val="134"/></font>'
+    +'<font><b/><sz val="14"/><color rgb="FF1F241F"/><name val="微软雅黑"/><family val="2"/><charset val="134"/></font>'
+    +'<font><sz val="10"/><color rgb="FF6B6B6B"/><name val="微软雅黑"/><family val="2"/><charset val="134"/></font>'
+    +'<font><b/><sz val="10"/><color rgb="FF1F241F"/><name val="微软雅黑"/><family val="2"/><charset val="134"/></font>'
+    +'</fonts>'
+    +'<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
+    +'<fill><patternFill patternType="solid"><fgColor rgb="FF4A5546"/><bgColor indexed="64"/></patternFill></fill>'
+    +'<fill><patternFill patternType="solid"><fgColor rgb="FFF7F5EF"/><bgColor indexed="64"/></patternFill></fill>'
+    +'<fill><patternFill patternType="solid"><fgColor rgb="FFEDE9DF"/><bgColor indexed="64"/></patternFill></fill></fills>'
+    +'<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'
+    +'<border><left style="thin"><color rgb="FFD5CFC2"/></left><right style="thin"><color rgb="FFD5CFC2"/></right><top style="thin"><color rgb="FFD5CFC2"/></top><bottom style="thin"><color rgb="FFD5CFC2"/></bottom><diagonal/></border></borders>'
+    +'<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+    +'<cellXfs count="10">'
+    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+    +'<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
+    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'
+    +'<xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'
+    +'<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>'
+    +'<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>'
+    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top" wrapText="1"/></xf>'
+    +'<xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top" wrapText="1"/></xf>'
+    +'<xf numFmtId="0" fontId="4" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>'
+    +'<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>'
+    +'</cellXfs>'
+    +'<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
+    +'</styleSheet>';
+}
+function xlsxCell(ref,val,style){
+  if(val==null||val==='')return `<c r="${ref}" s="${style}"/>`;
+  if(typeof val==='number'&&isFinite(val))return `<c r="${ref}" s="${style}"><v>${val}</v></c>`;
+  return `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(String(val))}</t></is></c>`;
+}
+function xlsxRowHeight(cells,cols){
+  let maxLines=1;
+  cells.forEach((c,i)=>{
+    if(c==null)return;
+    const v=typeof c==='object'?c.v:c;if(v==null||v==='')return;
+    const w=(cols[i]&&cols[i].w)||10;
+    const cpl=Math.max(3,Math.floor(w/2.05));
+    const lines=String(v).split('\n').reduce((a,seg)=>a+Math.max(1,Math.ceil(seg.length/cpl)),0);
+    if(lines>maxLines)maxLines=lines;
+  });
+  return Math.min(409,Math.max(20,maxLines*14+6));
+}
+function xlsxSheetXml(o){
+  const cols=o.cols||[],rows=o.rows||[];
+  const colsXml=cols.map((c,i)=>`<col min="${i+1}" max="${i+1}" width="${c.w}" customWidth="1"/>`).join('');
+  const rowXml=rows.map((r,ri)=>{
+    const cells=r.cells||r,rn=ri+1;
+    const ht=r.h!=null?r.h:xlsxRowHeight(cells,cols);
+    return `<row r="${rn}" ht="${Math.round(ht*10)/10}" customHeight="1">`+cells.map((c,ci)=>{
+      if(c==null)return '';
+      const cell=typeof c==='object'?c:{v:c,s:2};
+      return xlsxCell(xlsxColLetter(ci+1)+rn,cell.v,cell.s==null?2:cell.s);
+    }).join('')+'</row>';
+  }).join('');
+  const merges=(o.merges||[]).map(m=>`<mergeCell ref="${m}"/>`).join('');
+  const freeze=o.freezeRow
+    ?`<pane ySplit="${o.freezeRow}" topLeftCell="A${o.freezeRow+1}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A${o.freezeRow+1}" sqref="A${o.freezeRow+1}"/>`
+    :'<selection activeCell="A1" sqref="A1"/>';
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+    +`<sheetViews><sheetView${o.tabSelected?' tabSelected="1"':''} workbookViewId="0">${freeze}</sheetView></sheetViews>`
+    +'<sheetFormatPr defaultRowHeight="18"/>'
+    +`<cols>${colsXml}</cols>`
+    +`<sheetData>${rowXml}</sheetData>`
+    +(o.autoFilter?`<autoFilter ref="${o.autoFilter}"/>`:'')
+    +(merges?`<mergeCells count="${(o.merges||[]).length}">${merges}</mergeCells>`:'')
+    +'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>'
+    +'<pageSetup orientation="landscape" paperSize="9" fitToWidth="1" fitToHeight="0"/>'
+    +'</worksheet>';
+}
+function buildXlsxBlob(sheets){
+  const sheetTags=sheets.map((s,i)=>`<sheet name="${xmlEscape(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('');
+  const wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheetTags+'</sheets></workbook>';
+  const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+  const root='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  const files=[
+    {name:'[Content_Types].xml',data:ct},
+    {name:'_rels/.rels',data:root},
+    {name:'xl/workbook.xml',data:wb},
+    {name:'xl/_rels/workbook.xml.rels',data:rels},
+    {name:'xl/styles.xml',data:xlsxStylesXml()}
+  ];
+  sheets.forEach((s,i)=>files.push({name:`xl/worksheets/sheet${i+1}.xml`,data:s.xml}));
+  return zipStoreBlob(files,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+}
+function xlsxHeadRow(headers){return {cells:headers.map(h=>({v:h,s:1})),h:30}}
+function xlsxDataRow(vals,centerIdx,ri){
+  return {cells:vals.map((v,i)=>{
+    const center=centerIdx&&centerIdx.indexOf(i)>=0;
+    return {v:v==null?'':v,s:center?(ri%2===1?7:6):(ri%2===1?3:2)};
+  })};
+}
+/* --- 人物表 Excel --- */
+function buildCharsSheet(d){
+  const {p,list,sceneNos,unit}=d;
+  const headers=['序号','角色','定位','性别','年龄','身份 / 职业','性格内核','MBTI','外貌与体态','说话口吻与用词','核心动机','秘密 / 隐情','人物关系','人物弧光','人物小传','出场'+unit+'次','出场次数'];
+  const cols=[{w:6},{w:13},{w:8},{w:7},{w:7},{w:20},{w:32},{w:12},{w:28},{w:28},{w:26},{w:26},{w:36},{w:28},{w:56},{w:26},{w:9}];
+  const n=headers.length,lastCol=xlsxColLetter(n);
+  const nLead=list.filter(c=>charRole(c)==='lead').length,nSup=list.filter(c=>charRole(c)==='supporting').length,nExtra=list.filter(c=>charRole(c)==='extra').length;
+  const meta=[p.genre||'',`共 ${list.length} 位人物（主角 ${nLead} · 配角 ${nSup} · 群演 ${nExtra}）`,`已建小传 ${list.filter(c=>c.bio).length} 份`,'导出日期 '+fmtDate(Date.now())].filter(Boolean).join(' · ');
+  const rows=[
+    {cells:[{v:'《'+(p.title||'未命名项目')+'》人物表',s:4}],h:30},
+    {cells:[{v:meta,s:5}],h:22},
+    xlsxHeadRow(headers)
+  ];
+  list.forEach((c,i)=>{
+    const nos=sceneNos(c);
+    const vals=[i+1,c.name||'未命名人物',roleLabel(c),c.gender||'',charAgeText(c.age),c.identity||'',c.personality||'',charMbtiText(c),c.appearance||'',c.speech||'',c.motivation||'',c.secret||'',relationsText(p,c)||'',c.arc||'',c.bio||'',nos.map(x=>'第'+x+unit).join('、'),nos.length];
+    rows.push(xlsxDataRow(vals,[0,2,3,4,7,16],i));
+  });
+  return xlsxSheetXml({cols,rows,merges:[`A1:${lastCol}1`,`A2:${lastCol}2`],freezeRow:3,autoFilter:`A3:${lastCol}${rows.length}`,tabSelected:true});
+}
+function buildCharRelSheet(d){
+  const {p,list}=d;
+  const headers=['序号','人物','定位','关系对象','对象定位','关系说明','关系方向'];
+  const cols=[{w:6},{w:14},{w:8},{w:14},{w:8},{w:28},{w:10}];
+  const order=new Set(list.map(c=>c.id));
+  const seen=new Set(),out=[];
+  list.forEach(c=>{
+    (c.links||[]).forEach(l=>{
+      if(!l||!l.to||l.to===c.id||!order.has(l.to))return;
+      const key=[c.id,l.to].sort().join('|');if(seen.has(key))return;seen.add(key);
+      const o=(p.characters||[]).find(x=>x.id===l.to);if(!o)return;
+      const rev=(o.links||[]).find(x=>x.to===c.id);
+      const label=l.label||'相关';
+      const extra=rev&&rev.label&&rev.label!==label?'（对方记为：'+rev.label+'）':'';
+      out.push([out.length+1,c.name||'未命名人物',roleLabel(c),o.name||'未命名人物',roleLabel(o),label+extra,rev?'双向':'单向']);
+    });
+  });
+  const rows=[
+    {cells:[{v:'人物关系表',s:4}],h:28},
+    {cells:[{v:`共 ${out.length} 组关系 · 导出日期 ${fmtDate(Date.now())}`,s:5}],h:20},
+    xlsxHeadRow(headers)
+  ];
+  out.forEach((vals,i)=>rows.push(xlsxDataRow(vals,[0,2,4,6],i)));
+  if(!out.length)rows.push({cells:[{v:'暂无人物关系（可在「人物分组与关系」或人物档案里添加）',s:9}],h:24});
+  return xlsxSheetXml({cols,rows,merges:['A1:G1','A2:G2'],freezeRow:3,autoFilter:out.length?`A3:G${rows.length}`:''});
+}
+function buildCharStatSheet(d){
+  const {p,novel,list}=d;
+  const scenes=p.scenes||[];
+  const nLead=list.filter(c=>charRole(c)==='lead').length,nSup=list.filter(c=>charRole(c)==='supporting').length,nExtra=list.filter(c=>charRole(c)==='extra').length;
+  const links=new Set();list.forEach(c=>(c.links||[]).forEach(l=>{if(l&&l.to&&l.to!==c.id)links.add([c.id,l.to].sort().join('|'))}));
+  const vals=[
+    ['项目名称',p.title||'未命名项目'],
+    ['项目类型',novel?'小说':'剧本'],
+    ['题材',p.genre||'—'],
+    ['人物总数',list.length],
+    ['主角',nLead],
+    ['配角',nSup],
+    ['群演',nExtra],
+    ['已建小传',list.filter(c=>c.bio).length],
+    ['人物关系',links.size+' 组'],
+    [novel?'章节总数':'场次总数',scenes.length],
+    [novel?'已确认章节':'已确认场次',scenes.filter(s=>s.status==='confirmed').length],
+    ['正文总字数',scenes.reduce((a,s)=>a+String(s.script||'').replace(/\s+/g,'').length,0)],
+    ['导出时间',fmtDate(Date.now())+' '+fmtHM(Date.now())]
+  ];
+  const rows=[xlsxHeadRow(['项目','内容'])];
+  vals.forEach(v=>rows.push({cells:[{v:v[0],s:8},{v:v[1],s:9}],h:22}));
+  return xlsxSheetXml({cols:[{w:18},{w:56}],rows,freezeRow:1});
+}
+function exportCharsXlsx(){
+  const d=exportCharsData();
+  if(!d||!d.list.length){toast('还没有可导出的人物',true);return}
+  try{
+    const blob=buildXlsxBlob([
+      {name:'人物表',xml:buildCharsSheet(d)},
+      {name:'人物关系',xml:buildCharRelSheet(d)},
+      {name:'概览',xml:buildCharStatSheet(d)}
+    ]);
+    triggerDownload(blob,(d.p.title||'未命名项目')+'_人物表.xlsx');
+    toast('已导出人物表（Excel 表格）');
+  }catch(e){toast('导出人物表失败：'+e.message,true)}
+}
+/* --- 场景表 Excel --- */
+function buildScenesSheet(d){
+  const {p,novel,rows:data}=d;
+  const headers=novel
+    ?['章节','章节标题','叙事视角','时间','地点','出场人物','本章目标','冲突 / 阻碍','关键节拍','世界观设定','正文字数','状态']
+    :['场次','场景标题','内 / 外景','时间','地点','出场人物','本场目标','冲突 / 阻碍','关键节拍','场景设定','正文字数','状态'];
+  const cols=[{w:6},{w:24},{w:10},{w:8},{w:16},{w:18},{w:32},{w:28},{w:36},{w:20},{w:9},{w:8}];
+  const lastCol=xlsxColLetter(headers.length);
+  const totalWords=data.reduce((a,r)=>a+r.words,0);
+  const confirmed=data.filter(r=>r.status==='已确认').length,draft=data.length-confirmed;
+  const inCnt=data.filter(r=>r.ie==='内景').length,extCnt=data.filter(r=>r.ie==='外景').length;
+  const meta=novel
+    ?`共 ${data.length} 章（已确认 ${confirmed} · 草稿 ${draft}） · 正文合计 ${totalWords} 字 · 导出日期 ${fmtDate(Date.now())}`
+    :`共 ${data.length} 场（已确认 ${confirmed} · 草稿 ${draft}） · 内景 ${inCnt} / 外景 ${extCnt} · 正文合计 ${totalWords} 字 · 导出日期 ${fmtDate(Date.now())}`;
+  const rows=[
+    {cells:[{v:'《'+(p.title||'未命名项目')+'》'+(novel?'章节表':'场景表'),s:4}],h:30},
+    {cells:[{v:meta,s:5}],h:22},
+    xlsxHeadRow(headers)
+  ];
+  data.forEach((r,i)=>{
+    const vals=[r.no,r.heading,r.ie,r.time,r.location,r.cast.join('、'),r.goal,r.conflict,r.beats,r.worlds.join('、'),r.words,r.status];
+    rows.push(xlsxDataRow(vals,[0,2,3,10,11],i));
+  });
+  return xlsxSheetXml({cols,rows,merges:[`A1:${lastCol}1`,`A2:${lastCol}2`],freezeRow:3,autoFilter:`A3:${lastCol}${rows.length}`,tabSelected:true});
+}
+function buildSceneCastSheet(d){
+  const {charStats,unit}=d;
+  const headers=['角色','定位','出场'+unit+'次','出场次数'];
+  const cols=[{w:16},{w:9},{w:46},{w:10}];
+  const rows=[
+    {cells:[{v:'人物出场统计',s:4}],h:28},
+    {cells:[{v:'按出场次数从多到少排列 · 导出日期 '+fmtDate(Date.now()),s:5}],h:20},
+    xlsxHeadRow(headers)
+  ];
+  charStats.forEach((x,i)=>{
+    const vals=[x.c.name||'未命名人物',roleLabel(x.c),x.no.length?x.no.map(n=>'第'+n+unit).join('、'):'—',x.no.length];
+    rows.push(xlsxDataRow(vals,[1,3],i));
+  });
+  return xlsxSheetXml({cols,rows,merges:['A1:D1','A2:D2'],freezeRow:3,autoFilter:`A3:D${rows.length}`});
+}
+function buildSceneStatSheet(d){
+  const {p,novel,rows:data,chars}=d;
+  const totalWords=data.reduce((a,r)=>a+r.words,0);
+  const confirmed=data.filter(r=>r.status==='已确认').length,draft=data.length-confirmed;
+  const inCnt=data.filter(r=>r.ie==='内景').length,extCnt=data.filter(r=>r.ie==='外景').length;
+  const vals=[
+    ['项目名称',p.title||'未命名项目'],
+    ['项目类型',novel?'小说':'剧本'],
+    ['题材',p.genre||'—'],
+    [novel?'章节总数':'场次总数',data.length],
+    ['已确认',confirmed],
+    ['草稿',draft],
+    ['已有正文',data.filter(r=>r.hasScript).length],
+    ['正文总字数',totalWords]
+  ];
+  if(!novel){vals.push(['内景场次',inCnt]);vals.push(['外景场次',extCnt])}
+  vals.push(['人物总数',chars.length]);
+  vals.push(['主角',chars.filter(c=>charRole(c)==='lead').length]);
+  vals.push(['配角',chars.filter(c=>charRole(c)==='supporting').length]);
+  vals.push(['群演',chars.filter(c=>charRole(c)==='extra').length]);
+  vals.push(['导出时间',fmtDate(Date.now())+' '+fmtHM(Date.now())]);
+  const rows=[xlsxHeadRow(['项目','内容'])];
+  vals.forEach(v=>rows.push({cells:[{v:v[0],s:8},{v:v[1],s:9}],h:22}));
+  return xlsxSheetXml({cols:[{w:18},{w:56}],rows,freezeRow:1});
+}
+function exportScenesXlsx(){
+  const d=exportScenesData();
+  if(!d||!d.rows.length){toast(isNovel(P())?'还没有可导出的章节':'还没有可导出的场次',true);return}
+  try{
+    const name=d.novel?'章节表':'场景表';
+    const sheets=[{name,xml:buildScenesSheet(d)}];
+    if(d.charStats.length)sheets.push({name:'人物出场',xml:buildSceneCastSheet(d)});
+    sheets.push({name:'统计',xml:buildSceneStatSheet(d)});
+    triggerDownload(buildXlsxBlob(sheets),(d.p.title||'未命名项目')+'_'+name+'.xlsx');
+    toast('已导出'+name+'（Excel 表格）');
+  }catch(e){toast('导出'+name+'失败：'+e.message,true)}
+}
+/* --- 人物 / 场景导出菜单 --- */
+function closeAuxExportMenus(){
+  [['#charExportMenu','#exportChars'],['#sceneExportMenu','#exportScenes']].forEach(pair=>{
+    const el=$(pair[0]);if(el&&!el.hidden){el.hidden=true;const b=$(pair[1]);if(b)b.setAttribute('aria-expanded','false')}
+  });
+}
+function toggleAuxExportMenu(menuId,btnId,guard){
+  const m=$(menuId),b=$(btnId);if(!m)return;
+  const willOpen=m.hidden;
+  closeExportMenu();closeAuxExportMenus();
+  if(!willOpen)return;
+  if(guard&&!guard())return;
+  m.hidden=false;if(b)b.setAttribute('aria-expanded','true');
+}
+$('#exportChars').onclick=e=>{
+  e.stopPropagation();
+  toggleAuxExportMenu('#charExportMenu','#exportChars',()=>{
+    const p=P();if(!p){toast('请先建立项目',true);return false}
+    if(!(p.characters||[]).length){toast('还没有可导出的人物',true);return false}
+    return true;
+  });
+};
+$('#exportScenes').onclick=e=>{
+  e.stopPropagation();
+  toggleAuxExportMenu('#sceneExportMenu','#exportScenes',()=>{
+    const p=P();if(!p){toast('请先建立项目',true);return false}
+    if(!(p.scenes||[]).length){toast(isNovel(p)?'还没有可导出的章节':'还没有可导出的场次',true);return false}
+    return true;
+  });
+};
+$('#charExportMenu').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-cexp]');if(!b)return;
+  const kind=b.dataset.cexp;closeAuxExportMenus();
+  if(kind==='docx')exportCharsDocx();else if(kind==='xlsx')exportCharsXlsx();
+});
+$('#sceneExportMenu').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-sexp]');if(!b)return;
+  const kind=b.dataset.sexp;closeAuxExportMenus();
+  if(kind==='docx')exportScenesDocx();else if(kind==='xlsx')exportScenesXlsx();
+});
 
 /* ---------- 推演引擎 ---------- */
 const BASE_SYSTEM_PROMPT=`你是「编剧创作台」的创作引擎，一位兼具剧作与小说叙事能力的资深文学编辑。您必须同时遵守故事逻辑、人物真实性与语言品质。
@@ -5569,7 +6444,7 @@ async function generate(){
     const msgs=buildMessages();
     await callAI(msgs,d=>{acc+=d;ta.value=!isNovel(p)&&scriptFmt==='cn'?toChineseFormat(acc,p.characters.map(c=>c.name)):acc;ta.scrollTop=ta.scrollHeight});
     if(oldLen)flushTypingVersion(s);
-    s.script=acc;s.status='draft';pushVersion(s,acc,oldLen?'重新生成本场':'AI 生成');save();
+    s.script=acc;s.status='draft';s.revDraft=null;pushVersion(s,acc,oldLen?'重新生成本场':'AI 生成');save();
     ta.value=!isNovel(p)&&scriptFmt==='cn'?toChineseFormat(acc,p.characters.map(c=>c.name)):acc;
     lastScriptLen=ta.value.length;
     try{renderScriptVersions();refreshUndoRedo(s)}catch(e){}
@@ -6574,7 +7449,9 @@ $('#projectFile').onchange=async e=>{
     const p=blankProject(raw.title,raw.genre,raw.mode);Object.assign(p,raw);p.id=uid();p.title=raw.title||'导入项目';
     ['characters','worlds','groups','characterGroups','worldGroups','worldbook','scenes'].forEach(k=>{if(!Array.isArray(p[k]))p[k]=[]});
     p.scenes.forEach(s=>{if(!s.cast)s.cast=[];if(!s.worldIds)s.worldIds=[];if(!s.pov)s.pov='第三人称限知'});
-    p.characters.forEach(c=>{if(c.role!=='supporting')c.role='lead'});
+    p.characters.forEach(c=>{c.role=normRole(c.role)});
+    if(typeof p.scriptVersion!=='string'||!/^\d+\.\d+\.\d+$/.test(p.scriptVersion))p.scriptVersion='0.0.0';
+    if(typeof p.revisionCount!=='number'||p.revisionCount<0)p.revisionCount=0;if(!Array.isArray(p.revisions))p.revisions=[];
     ensureCharLinks(p);
     S.projects.push(p);S.activeId=p.id;save();renderAll();renderWorkspaceProjects();toast('项目已导入');
   }catch(err){toast('导入失败：'+err.message,true)}e.target.value='';
