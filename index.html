@@ -1639,6 +1639,21 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
   .bug-filters{grid-template-columns:1fr 1fr}
   .bug-filters #bugSearch{grid-column:1/-1}
 }
+/* API 设置 · 拉取模型 */
+.api-model-row{display:flex;gap:8px;align-items:center}
+.api-model-row .inp{flex:1;min-width:0}
+.api-model-row .btn{flex:none}
+.api-model-pick{margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.api-model-pick[hidden]{display:none}
+#apiModelSelect{width:100%;min-height:150px;padding:6px 8px;line-height:1.65;overflow-y:auto}
+#apiModelSelect option{padding:5px 8px;border-radius:5px;font-size:13px}
+.api-model-tip{margin-top:6px;min-height:16px;display:block}
+.api-model-tip.bad{color:var(--danger)}
+@media(max-width:720px){
+  .api-model-row{flex-wrap:wrap}
+  .api-model-row .inp{flex:1 1 180px}
+  .api-model-row .btn{flex:1 1 auto}
+}
 </style>
 </head>
 <body data-ui>
@@ -2352,10 +2367,19 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
       <div class="preset-row" id="presetRow"></div>
       <div class="field"><label>接口地址 Base URL</label><input class="inp" id="api_base" placeholder="接口地址"></div>
       <div class="field"><label>API Key</label><input class="inp" id="api_key" type="password" placeholder="接口密钥"></div>
-      <div class="grid2">
-        <div class="field"><label>模型名称</label><input class="inp" id="api_model" placeholder="模型名称"></div>
-        <div class="field"><label>创造性 temperature</label><input class="inp" id="api_temp" type="number" min="0" max="2" step="0.1" placeholder="默认 0.8"></div>
+      <div class="field">
+        <label>模型名称 <span class="hint">可直接输入，也可从接口拉取后点选</span></label>
+        <div class="api-model-row">
+          <input class="inp" id="api_model" placeholder="模型名称" autocomplete="off">
+          <button class="btn sm" id="fetchModels" type="button">拉取模型</button>
+        </div>
+        <div class="api-model-pick" id="modelPick" hidden>
+          <input class="inp" id="modelFilter" placeholder="输入关键词筛选模型" autocomplete="off">
+          <select class="inp" id="apiModelSelect" size="7" aria-label="可选模型"></select>
+        </div>
+        <div class="hint api-model-tip" id="apiModelTip"></div>
       </div>
+      <div class="field" style="max-width:240px"><label>创造性 temperature</label><input class="inp" id="api_temp" type="number" min="0" max="2" step="0.1" placeholder="默认 0.8"></div>
       <button class="btn sm" id="testApi">测试连接</button>
       <div id="apiTestResult" style="font-size:12px;margin-top:10px;color:var(--ink-3)"></div>
     </div>
@@ -6008,18 +6032,98 @@ if(brandHome){
 }
 
 /* ---------- API 设置 ---------- */
+let apiModelList=[];
+function apiModelsURL(base){
+  let b=String(base||'').trim().replace(/\/+$/,'');
+  b=b.replace(/\/chat\/completions$/i,'');
+  return b+'/models';
+}
+function setApiModelTip(msg,bad){const el=$('#apiModelTip');if(!el)return;el.textContent=msg||'';el.classList.toggle('bad',!!bad)}
+function resetApiModelPick(){
+  apiModelList=[];
+  if($('#modelPick'))$('#modelPick').hidden=true;
+  if($('#modelFilter'))$('#modelFilter').value='';
+  if($('#apiModelSelect'))$('#apiModelSelect').innerHTML='';
+  setApiModelTip('');
+}
+function renderApiModelOptions(){
+  const sel=$('#apiModelSelect');if(!sel)return;
+  const filter=($('#modelFilter').value||'').trim().toLowerCase();
+  const cur=($('#api_model').value||'').trim();
+  const list=filter?apiModelList.filter(m=>m.toLowerCase().includes(filter)):apiModelList;
+  sel.innerHTML='';
+  if(!list.length){const o=document.createElement('option');o.value='';o.textContent='没有匹配的模型';o.disabled=true;sel.appendChild(o);return}
+  let hit=false;
+  list.forEach(m=>{
+    const o=document.createElement('option');o.value=m;o.textContent=m;
+    if(m===cur){o.selected=true;hit=true}
+    sel.appendChild(o);
+  });
+  if(!hit&&!filter)sel.options[0].selected=true;
+}
 function renderApi(){
   $('#api_base').value=S.api.base||'';$('#api_key').value=S.api.key||'';
   $('#api_model').value=S.api.model||'';$('#api_temp').value=S.api.temp||'0.8';
+  resetApiModelPick();
   const row=$('#presetRow');row.innerHTML='';
   PRESETS.forEach(pr=>{const b=document.createElement('button');b.className='preset';b.textContent=pr.name;b.onclick=()=>{
-    $('#api_base').value=pr.base;$('#api_model').value=pr.model;toast('已填入 '+pr.name+' 的默认地址与模型');
+    $('#api_base').value=pr.base;$('#api_model').value=pr.model;resetApiModelPick();toast('已填入 '+pr.name+' 的默认地址与模型');
   };row.appendChild(b)});
   const on=!!(S.api.base&&S.api.key&&S.api.model);
   $('#apiDot').classList.toggle('on',on);
   $('#apiTitle').textContent=on?'API 已配置':'未配置 API';
   $('#apiSub').textContent=on?(S.api.model||'已就绪'):'点击设置模型接口';
 }
+$('#fetchModels').onclick=async()=>{
+  const btn=$('#fetchModels');
+  const base=$('#api_base').value.trim(),key=$('#api_key').value.trim();
+  if(!base){setApiModelTip('请先填写接口地址 Base URL',true);$('#api_base').focus();return}
+  if(!key){setApiModelTip('请先填写 API Key',true);$('#api_key').focus();return}
+  const old=btn.textContent;
+  btn.disabled=true;btn.textContent='拉取中…';
+  setApiModelTip('正在从接口获取模型列表…');
+  try{
+    const r=await fetch(apiModelsURL(base),{method:'GET',headers:{'Authorization':'Bearer '+key}});
+    if(!r.ok){const t=await r.text().catch(()=> '');throw new Error('接口返回 '+r.status+(t?'：'+t.replace(/\s+/g,' ').slice(0,110):''))}
+    let j=null;try{j=await r.json()}catch(e){throw new Error('接口返回的不是 JSON')}
+    const raw=Array.isArray(j)?j:(j&&Array.isArray(j.data)?j.data:(j&&Array.isArray(j.models)?j.models:null));
+    if(!raw)throw new Error('接口返回的格式无法识别');
+    const seen=new Set(),list=[];
+    raw.forEach(x=>{
+      let id='';
+      if(typeof x==='string')id=x;
+      else if(x&&typeof x==='object')id=String(x.id||x.name||x.model||'');
+      id=id.trim();
+      if(id&&!seen.has(id)){seen.add(id);list.push(id)}
+    });
+    if(!list.length)throw new Error('接口没有返回可用模型');
+    list.sort((a,b)=>a.localeCompare(b));
+    apiModelList=list;
+    const cur=$('#api_model').value.trim();
+    $('#modelPick').hidden=false;
+    $('#modelFilter').value='';
+    renderApiModelOptions();
+    if(!cur&&$('#apiModelSelect').value){
+      $('#api_model').value=$('#apiModelSelect').value;
+      setApiModelTip('已拉取 '+list.length+' 个模型，已默认选中列表第一项，可在下方点选其他模型');
+    }else if(!list.includes(cur)){
+      setApiModelTip('已拉取 '+list.length+' 个模型，当前填写的模型不在列表里，可在下方点选');
+    }else{
+      setApiModelTip('已拉取 '+list.length+' 个模型，当前模型已在列表中，可在下方点选其他模型');
+    }
+    toast('已拉取 '+list.length+' 个模型');
+  }catch(e){
+    setApiModelTip('拉取失败：'+e.message+'。可检查地址与密钥后重试，也可以直接手动输入模型名称。',true);
+  }finally{
+    btn.disabled=false;btn.textContent=old;
+  }
+};
+$('#api_model').addEventListener('input',()=>{if(!$('#modelPick').hidden)renderApiModelOptions()});
+$('#modelFilter').addEventListener('input',()=>renderApiModelOptions());
+$('#apiModelSelect').addEventListener('change',()=>{
+  const v=$('#apiModelSelect').value;
+  if(v){$('#api_model').value=v;setApiModelTip('已选择：'+v)}
+});
 $('#saveApi').onclick=()=>{
   S.api.base=$('#api_base').value.trim();S.api.key=$('#api_key').value.trim();
   S.api.model=$('#api_model').value.trim();S.api.temp=$('#api_temp').value.trim()||'0.8';
