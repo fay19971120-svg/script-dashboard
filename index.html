@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <title>编剧创作台 · 人物窗口</title>
 <style>
 :root{
@@ -1343,6 +1344,29 @@ html[data-skin="custom"] .sidebar{border-right:1px solid rgba(255,255,255,.06)}
 .custom-color .btn{white-space:nowrap;flex:none}
 .sidebar.has-bg{background-size:cover;background-position:center}
 
+/* 自定义主题：逐项配色 */
+.cc-grid{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.cc-row{display:grid;grid-template-columns:minmax(118px,auto) 36px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.cc-name{display:flex;flex-direction:column;gap:1px;line-height:1.35;min-width:0}
+.cc-name b{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.cc-name em{font-style:normal;font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-state{font-style:normal;font-size:10px;font-weight:600;line-height:1;padding:3px 6px;border-radius:999px;background:var(--surface-3);color:var(--ink-3);flex:none}
+.cc-row.manual .cc-state{background:var(--accent-soft);color:var(--accent-deep)}
+.cc-row .cc-pick{width:36px;height:30px;padding:0;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);cursor:pointer;flex:none}
+.cc-row .cc-pick.manual{border-color:var(--strong);box-shadow:0 0 0 2px var(--accent-soft)}
+.cc-row .cc-hex{width:100%;min-width:0;padding:6px 9px;font-size:12.5px}
+.cc-btns{display:flex;gap:6px;flex:none}
+.cc-btns .btn{padding:5px 10px;font-size:12px}
+.cc-presets{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.cc-presets>span{font-size:12px;color:var(--ink-3);flex:none}
+.cc-presets .ink-presets{margin-top:0}
+.cc-foot{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+@media(max-width:620px){
+  .cc-row{grid-template-columns:36px minmax(0,1fr) auto;row-gap:6px}
+  .cc-name{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:8px}
+  .cc-btns .btn{padding:5px 8px}
+}
+
 /* 人物编辑：关系行 */
 .link-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
 .link-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
@@ -2196,18 +2220,14 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
           </button>
           <button class="skin-card" data-skin="custom">
             <div class="skin-prev sp-custom"><div class="sp-side"><i class="on"></i><i></i><i></i><i></i></div><div class="sp-main"><i class="a"></i><div class="sp-row"><i class="b"></i><i class="b pink"></i><i class="b"></i></div></div></div>
-            <div class="skin-meta"><b>自定义 <em>新</em></b><span>自选字色与强调色 · 导航栏与工作区可传图</span></div>
+            <div class="skin-meta"><b>自定义 <em>新</em></b><span>字色、底色、卡片色与导航栏颜色都可自选</span></div>
           </button>
         </div>
       </div>
-      <div class="field" id="customPanel" hidden><label>自定义配色 <span class="hint">字色决定正文与标题，纸面、卡片与分隔线会按字色自动调和</span></label>
-        <div class="custom-color">
-          <input type="color" id="inkCustom" value="#1b2112" aria-label="自定义字色">
-          <input class="inp" id="inkHex" placeholder="#RRGGBB" maxlength="7" aria-label="字色色值">
-          <button class="btn sm" id="inkApply">应用字色</button>
-          <button class="btn sm ghost" id="inkReset">恢复默认</button>
-        </div>
-        <div class="ink-presets" id="inkPresets" aria-label="常用字色"></div>
+      <div class="field" id="customPanel" hidden><label>自定义配色 <span class="hint">每一项都可以单独选色；没改的项会按字色与强调色自动调和</span></label>
+        <div class="cc-grid" id="ccGrid"></div>
+        <div class="cc-presets"><span>常用字色</span><div class="ink-presets" id="inkPresets" aria-label="常用字色"></div></div>
+        <div class="cc-foot"><button class="btn sm ghost" id="ccResetAll">全部恢复自动</button><span class="hint">点每项右侧的「自动」可取消单独指定</span></div>
       </div>
       <div class="field"><label>强调色 <span class="hint">在皮肤基础上替换主色（按钮、导航高亮等），点「跟随皮肤」可还原</span></label>
         <div class="accent-row" id="accentRow"></div>
@@ -2384,7 +2404,7 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
       <p>④ 人物与世界观都支持独立<b>分组</b>；<b>素材组</b>则把两类素材一起打包。编排场景时可分别一键调用，也可单独挑选。</p>
       <p>⑤ 人物窗口顶部的<b>人物分组</b>用于按分组筛选人物。点右侧「人物分组与关系」进入独立的<b>人物分组与关系</b>页，可在「按人物」与「按分组」之间切换：按人物查看并编辑两人的关系与关系词；按分组查看势力范围与成员之间的连线，并能新建分组、修改名称、说明、颜色与成员。</p>
       <p>⑤ <b>首页</b>汇总了问候、写作手记、创作数据、创作日历（每天写下多少字、确认了哪一场都会留下记录）与项目卡片；下方「快速进入」可以一步跳到各模块。首页右上角的<b>写作手记</b>是你自己的摘抄本，不会自动生成——点它就能添加、修改或切换摘抄，也能写下出处。</p>
-      <p>⑥ 左侧<b>我的项目</b>是独立的项目管理页：每个项目会显示项目时长、总字数、人物、场数、设定与确认进度，可以查看详情、修改项目信息、进入创作，也能切换剧本/小说模式、复制、导出或删除。点击顶部<b>外观</b>或首页的「外观」，可在<b>简洁 / 护眼 / 活力 / 深夜 / 自定义</b>五套皮肤间切换：自定义主题可自选强调色与字色，导航栏和工作区还能分别上传背景图片。</p>
+      <p>⑥ 左侧<b>我的项目</b>是独立的项目管理页：每个项目会显示项目时长、总字数、人物、场数、设定与确认进度，可以查看详情、修改项目信息、进入创作，也能切换剧本/小说模式、复制、导出或删除。点击顶部<b>外观</b>或首页的「外观」，可在<b>简洁 / 护眼 / 活力 / 深夜 / 自定义</b>五套皮肤间切换：自定义主题几乎整套配色都能自选：正文文字、页面底色、卡片底色、导航栏底色、导航栏文字、导航高亮、强调色逐项可选，没改的项会按字色与强调色自动调和，也能一键全部恢复自动；导航栏和工作区还能分别上传背景图片。</p>
       <p>⑦ 打开左侧<b>AI 助手</b>（⌘J / Ctrl+J）可以询问剧情、检查逻辑、让助手创建人物与场次；开启<b>联网</b>后会先检索资料再回答。助手给出的新内容会先显示为卡片，点「应用到项目」才会写入。点助手左上角的头像，可以自定义它的<b>头像、名字、欢迎语、语气与快捷提问</b>；而首页对您的称呼和助手的称呼是同一个，统一在<b>本地作者管理</b>里设置。</p>
       <p>⑧ 点击左上角<b>编剧创作台</b>（头像或标题）即可进入<b>本地作者管理</b>；侧边栏顶部的箭头可以<b>收起</b>侧边栏，只保留图标，为写作区腾出更多空间。</p>
       <p style="margin-top:14px"><b style="color:var(--ink)">四步走完一场戏：</b></p>
@@ -2874,7 +2894,7 @@ function projectBrief(p){
 }
 
 function defaultState(){
-  return {projects:[],activeId:null,api:{base:'',key:'',model:'',temp:'0.8',preset:''},appearance:{skin:'plain',accent:'',ink:'',background:'',sidebarImg:''},
+  return {projects:[],activeId:null,api:{base:'',key:'',model:'',temp:'0.8',preset:''},appearance:{skin:'plain',accent:'',ink:'',bg:'',surface:'',sidebar:'',sidebarInk:'',navActive:'',background:'',sidebarImg:''},
     excerpts:[],bugs:[],
     profile:{name:'本地作者',callName:'陛下',bio:'',avatar:'',defaultStyleId:'',habits:''},
     styles:[{id:uid(),name:'克制现实主义',summary:'精准、含蓄，以动作与细节承载情绪',tone:'保持生活质感，语言干净，不滥用抒情与形容词；让情绪藏在环境、动作和停顿里。',language:'长短句交错，叙述克制，关键处使用具体意象；避免连续比喻和抽象判断。',dialogue:'对白简洁，保留潜台词；不同人物在用词、句长与回避方式上有区分。',habits:'先落实动作与冲突，再补充氛围；每场保留一个可感知的细节。',taboo:'禁止无来源的心理解释、刻意金句、重复抒情和巧合推动剧情。'}],
@@ -2897,6 +2917,7 @@ function normalizeState(s){
   if(!SKINS[a.skin])a.skin='plain';
   if(typeof a.accent!=='string')a.accent='';
   if(typeof a.ink!=='string')a.ink='';
+  ['bg','surface','sidebar','sidebarInk','navActive'].forEach(k=>{if(typeof a[k]!=='string')a[k]=''});
   if(typeof a.background!=='string')a.background='';
   if(typeof a.sidebarImg!=='string')a.sidebarImg='';
   if(!s.profile)s.profile=d.profile;
@@ -5504,20 +5525,29 @@ function contrastInk(hex){const [r,g,b]=hexRgb(hex).map(v=>{v/=255;return v<=.03
 function skinKey(){const a=S.appearance||{};return SKINS[a.skin]?a.skin:'plain'}
 const INK_PRESETS=['#1b2112','#1d2a20','#17212b','#2b1d17','#3b2438','#2f3a3a','#4a3620','#243447'];
 const CUSTOM_PROPS=['--bg','--surface','--surface-2','--surface-3','--ink','--ink-2','--ink-3','--line','--line-2','--strong','--accent','--accent-hover','--accent-ink','--accent-soft','--accent-deep','--bar-fill','--sidebar','--sidebar-2','--sidebar-ink','--sidebar-muted','--sidebar-dim','--sidebar-hover','--sidebar-field','--sidebar-field-ink','--brand-bg','--brand-ink','--nav-active-bg','--nav-active-ink','--nav-active-soft','--sidebar-link','--topbar-bg'];
-function customPalette(ink,accent){
-  const sidebar=mixHex(ink,'#0b0d0b',.62);
-  const surface=mixHex('#ffffff',ink,.015);
+function hexOk(v){return /^#[0-9a-f]{6}$/i.test(v||'')}
+function customPalette(ink,accent,ov){
+  ov=ov||{};
+  const bgCh=hexOk(ov.bg),sfCh=hexOk(ov.surface);
+  const bg=bgCh?ov.bg:mixHex('#ffffff',ink,.06);
+  const surface=sfCh?ov.surface:(bgCh?mixHex(bg,'#ffffff',.66):mixHex('#ffffff',ink,.015));
+  const sidebar=hexOk(ov.sidebar)?ov.sidebar:mixHex(ink,'#0b0d0b',.62);
+  const sideInk=hexOk(ov.sidebarInk)?ov.sidebarInk:mixHex('#ffffff',ink,.06);
+  const navOn=hexOk(ov.navActive)?ov.navActive:accent;
+  const brand=(hexOk(ov.navActive)&&!hexOk(ov.accent))?navOn:accent;
   return {
-    '--bg':mixHex('#ffffff',ink,.06),'--surface':surface,'--surface-2':mixHex('#ffffff',ink,.06),'--surface-3':mixHex('#ffffff',ink,.11),
+    '--bg':bg,'--surface':surface,
+    '--surface-2':(bgCh||sfCh)?mixHex(surface,bg,.6):mixHex('#ffffff',ink,.06),
+    '--surface-3':bgCh?mixHex(bg,ink,.1):mixHex('#ffffff',ink,.11),
     '--ink':ink,'--ink-2':mixHex(ink,'#ffffff',.26),'--ink-3':mixHex(ink,'#ffffff',.46),
-    '--line':mixHex('#ffffff',ink,.16),'--line-2':mixHex('#ffffff',ink,.3),
+    '--line':bgCh?mixHex(bg,ink,.17):mixHex('#ffffff',ink,.16),'--line-2':bgCh?mixHex(bg,ink,.3):mixHex('#ffffff',ink,.3),
     '--strong':mixHex(accent,ink,.45),'--accent':accent,'--accent-hover':shadeHex(accent,.12),'--accent-ink':contrastInk(accent),
-    '--accent-soft':mixHex('#ffffff',accent,.28),'--accent-deep':mixHex(accent,ink,.62),'--bar-fill':accent,
-    '--sidebar':sidebar,'--sidebar-2':mixHex(sidebar,'#ffffff',.07),'--sidebar-ink':mixHex('#ffffff',ink,.06),
-    '--sidebar-muted':mixHex(sidebar,'#ffffff',.64),'--sidebar-dim':mixHex(sidebar,'#ffffff',.42),'--sidebar-hover':mixHex(sidebar,'#ffffff',.09),
-    '--sidebar-field':mixHex(sidebar,'#ffffff',.08),'--sidebar-field-ink':mixHex('#ffffff',ink,.05),
-    '--brand-bg':accent,'--brand-ink':contrastInk(accent),'--nav-active-bg':accent,'--nav-active-ink':contrastInk(accent),
-    '--nav-active-soft':mixHex(sidebar,'#000000',.28),'--sidebar-link':accent,'--topbar-bg':surface
+    '--accent-soft':mixHex(bgCh?bg:'#ffffff',accent,.28),'--accent-deep':mixHex(accent,ink,.62),'--bar-fill':accent,
+    '--sidebar':sidebar,'--sidebar-2':mixHex(sidebar,'#ffffff',.07),'--sidebar-ink':sideInk,
+    '--sidebar-muted':mixHex(sideInk,sidebar,.36),'--sidebar-dim':mixHex(sideInk,sidebar,.58),'--sidebar-hover':mixHex(sidebar,'#ffffff',.09),
+    '--sidebar-field':mixHex(sidebar,'#ffffff',.08),'--sidebar-field-ink':sideInk,
+    '--brand-bg':brand,'--brand-ink':contrastInk(brand),'--nav-active-bg':navOn,'--nav-active-ink':contrastInk(navOn),
+    '--nav-active-soft':mixHex(sidebar,'#000000',.28),'--sidebar-link':brand,'--topbar-bg':surface
   };
 }
 function applyAppearance(){
@@ -5527,7 +5557,7 @@ function applyAppearance(){
   const accOk=/^#[0-9a-f]{6}$/i.test(a.accent||'');
   if(skin==='custom'){
     const ink=/^#[0-9a-f]{6}$/i.test(a.ink||'')?a.ink:'#1b2112';
-    const pal=customPalette(ink,accOk?a.accent:SKINS.custom.accent);
+    const pal=customPalette(ink,accOk?a.accent:SKINS.custom.accent,a);
     Object.keys(pal).forEach(k=>root.style.setProperty(k,pal[k]));
   }else{
     CUSTOM_PROPS.forEach(p=>root.style.removeProperty(p));
@@ -5553,10 +5583,8 @@ function renderAppearance(){
   const a=S.appearance||defaultState().appearance,skin=skinKey(),sk=SKINS[skin];
   $$('.skin-card').forEach(b=>b.classList.toggle('on',b.dataset.skin===skin));
   const cp=$('#customPanel');if(cp)cp.hidden=skin!=='custom';
-  const inkVal=/^#[0-9a-f]{6}$/i.test(a.ink||'')?a.ink:'#1b2112';
-  if($('#inkCustom'))$('#inkCustom').value=inkVal;
-  if($('#inkHex')&&document.activeElement!==$('#inkHex'))$('#inkHex').value=a.ink||'#1b2112';
   $$('#inkPresets .ink-opt').forEach(b=>b.classList.toggle('on',b.dataset.ink.toLowerCase()===String(a.ink||'').toLowerCase()));
+  renderCustomColors();
   const row=$('#accentRow');row.innerHTML='';
   const cur=a.accent||'';
   ACCENTS.forEach(col=>{const b=document.createElement('button');b.type='button';b.className='accent-opt'+(cur.toLowerCase()===col.toLowerCase()?' on':'');b.style.background=col;b.title=col;b.setAttribute('aria-label','强调色 '+col);b.onclick=()=>setAccent(col);row.appendChild(b)});
@@ -5579,9 +5607,67 @@ function setAccent(col){
   S.appearance.accent=col;save();applyAppearance();renderAppearance();
 }
 function setInk(col){
-  if(!/^#[0-9a-f]{6}$/i.test(col)){toast('请输入 #RRGGBB 格式的色值',true);return}
+  if(!hexOk(col)){toast('请输入 #RRGGBB 格式的色值',true);return}
   S.appearance.ink=col;save();applyAppearance();renderAppearance();
 }
+/* 自定义主题：逐项配色字段（键名、名称、说明、对应 CSS 变量、恢复按钮文字） */
+const CC_FIELDS=[
+  {key:'ink',label:'正文文字',sub:'标题与正文的墨色',varName:'--ink',autoLabel:'默认'},
+  {key:'bg',label:'页面底色',sub:'视图区与留白的底色',varName:'--bg',autoLabel:'自动'},
+  {key:'surface',label:'卡片底色',sub:'卡片、弹窗与顶栏',varName:'--surface',autoLabel:'自动'},
+  {key:'sidebar',label:'导航栏底色',sub:'左侧导航栏背景',varName:'--sidebar',autoLabel:'自动'},
+  {key:'sidebarInk',label:'导航栏文字',sub:'导航栏里的文字与图标',varName:'--sidebar-ink',autoLabel:'自动'},
+  {key:'navActive',label:'导航高亮',sub:'当前选中的导航项',varName:'--nav-active-bg',autoLabel:'自动'}
+];
+function ccFieldColor(f,a,pal){
+  if(f.key==='ink')return hexOk(a.ink)?a.ink:'#1b2112';
+  return hexOk(a[f.key])?a[f.key]:pal[f.varName];
+}
+function buildCustomColorFields(){
+  const grid=$('#ccGrid');if(!grid||grid.dataset.built)return;grid.dataset.built='1';
+  CC_FIELDS.forEach(f=>{
+    const row=document.createElement('div');row.className='cc-row';row.dataset.cc=f.key;
+    row.innerHTML='<span class="cc-name"><b>'+f.label+'<i class="cc-state"></i></b><em>'+f.sub+'</em></span>'
+      +'<input type="color" class="cc-pick" aria-label="'+f.label+'">'
+      +'<input class="inp cc-hex" maxlength="7" placeholder="#RRGGBB" aria-label="'+f.label+'色值">'
+      +'<span class="cc-btns"><button class="btn sm" type="button" data-act="apply">应用</button><button class="btn sm ghost" type="button" data-act="auto">'+f.autoLabel+'</button></span>';
+    grid.appendChild(row);
+    const pick=row.querySelector('.cc-pick'),hex=row.querySelector('.cc-hex');
+    pick.addEventListener('input',()=>setCustomColor(f.key,pick.value));
+    hex.addEventListener('input',()=>{const v=hex.value.trim();if(!hexOk(v))return;setCustomColor(f.key,v,true)});
+    hex.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();row.querySelector('[data-act="apply"]').click()}});
+    row.querySelector('[data-act="apply"]').onclick=()=>{const v=hex.value.trim();if(!hexOk(v)){toast('请输入 #RRGGBB 格式的色值',true);return}setCustomColor(f.key,v);toast(f.label+'已更新')};
+    row.querySelector('[data-act="auto"]').onclick=()=>resetCustomColor(f);
+  });
+}
+function setCustomColor(key,col,quiet){
+  if(!hexOk(col))return;
+  S.appearance[key]=col;save();applyAppearance();renderCustomColors();
+  if(!quiet&&key==='ink')toast('字色已更新');
+}
+function resetCustomColor(f){
+  S.appearance[f.key]='';save();applyAppearance();renderCustomColors();
+  toast(f.label+(f.key==='ink'?'已恢复默认':'已改为自动配色'));
+}
+function renderCustomColors(){
+  const a=S.appearance||defaultState().appearance;if(skinKey()!=='custom')return;
+  const ink=hexOk(a.ink)?a.ink:'#1b2112',accent=hexOk(a.accent)?a.accent:SKINS.custom.accent;
+  const pal=customPalette(ink,accent,a);
+  $$('#ccGrid .cc-row').forEach(row=>{
+    const f=CC_FIELDS.find(x=>x.key===row.dataset.cc);if(!f)return;
+    const eff=ccFieldColor(f,a,pal),manual=hexOk(a[f.key]);
+    const pick=row.querySelector('.cc-pick'),hex=row.querySelector('.cc-hex'),state=row.querySelector('.cc-state');
+    pick.value=eff;pick.classList.toggle('manual',!!manual);
+    if(document.activeElement!==hex)hex.value=eff;
+    row.classList.toggle('manual',!!manual);
+    if(state)state.textContent=manual?'已自选':(f.key==='ink'?'默认':'自动');
+  });
+}
+buildCustomColorFields();
+$('#ccResetAll').onclick=()=>{
+  CC_FIELDS.forEach(f=>{S.appearance[f.key]=''});
+  save();applyAppearance();renderAppearance();toast('已全部恢复自动配色');
+};
 $$('.skin-card').forEach(b=>b.onclick=()=>{
   S.appearance.skin=b.dataset.skin;save();applyAppearance();renderAppearance();
   toast('已切换「'+SKINS[b.dataset.skin].name+'」'+(b.dataset.skin==='custom'?'主题':'皮肤'));
@@ -5597,14 +5683,7 @@ $('#accentReset').onclick=()=>{S.appearance.accent='';save();applyAppearance();r
 if($('#inkPresets')){
   INK_PRESETS.forEach(col=>{const b=document.createElement('button');b.type='button';b.className='ink-opt';b.dataset.ink=col;b.style.background=col;b.title=col;b.setAttribute('aria-label','字色 '+col);b.onclick=()=>{setInk(col);toast('字色已更新')};$('#inkPresets').appendChild(b)});
 }
-$('#inkCustom').oninput=e=>setInk(e.target.value);
-$('#inkHex').oninput=e=>{
-  const v=e.target.value.trim();if(!/^#[0-9a-f]{6}$/i.test(v))return;
-  S.appearance.ink=v;save();applyAppearance();
-  $$('#inkPresets .ink-opt').forEach(b=>b.classList.toggle('on',b.dataset.ink.toLowerCase()===v.toLowerCase()));
-};
-$('#inkApply').onclick=()=>{const v=$('#inkHex').value.trim();if(!/^#[0-9a-f]{6}$/i.test(v)){toast('请输入 #RRGGBB 格式的色值',true);return}setInk(v);toast('字色已更新')};
-$('#inkReset').onclick=()=>{S.appearance.ink='';save();applyAppearance();renderAppearance();toast('字色已恢复默认')};
+/* 自定义配色的六项输入框与按钮由 buildCustomColorFields 统一绑定 */
 $('#topAppearance').onclick=()=>{renderAppearance();open('appearanceModal')};
 $('#uploadBg').onclick=()=>$('#bgFile').click();
 $('#bgFile').onchange=async e=>{
