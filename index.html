@@ -2688,7 +2688,7 @@ function mbtiDesc(t){const k=String(t||'').toUpperCase();return MBTI_TYPES[k]?MB
 function autoMbti(c){
   const t=[c&&c.personality,c&&c.speech,c&&c.bio,c&&c.identity,c&&c.motivation,c&&c.appearance].filter(Boolean).join(' ');
   const h=hashStr(t||'人物');
-  const e=/外向|开朗|热情|主动|直率|热烈|健谈|善交际|爱说|活泼|爽快|急性子|直接|表达欲/.test(t)?'E':(/内向|安静|沉默|寡言|内敛|含蓄|慢热|拘谨|独处|克制|体面|冷淡/.test(t)?'I':pickBy(['I','E'],h));
+  const e=/外向|开朗|热情|主动|直率|热烈|健谈|善交际|爱说|活泼|爽快|急性子|直接|表达欲|急躁|抢话|嗓门|脾气|直爽|豪爽|爱笑|话多|话密/.test(t)?'E':(/内向|安静|沉默|寡言|内敛|含蓄|慢热|拘谨|独处|克制|体面|冷淡|不爱说话|怕生|回避|隐忍|孤僻/.test(t)?'I':pickBy(['I','E'],h));
   const n=/理想|想象|远见|直觉|抽象|意义|全局|构想|创造|诗意|浪漫|可能性|好奇/.test(t)?'N':(/务实|细节|经验|具体|动手|执行|现实|记忆|规律|按部就班|实际|照看/.test(t)?'S':pickBy(['S','N'],h+3));
   const f=/感性|心软|共情|体贴|照顾|温柔|细腻|重感情|念旧|热心|善意|情绪/.test(t)?'F':(/理性|逻辑|冷静|判断|果断|原则|分析|效率|强势|讲理|克制|不肯示弱/.test(t)?'T':pickBy(['T','F'],h+5));
   const j=/计划|秩序|规矩|守时|掌控|安排|条理|谨慎|克制|体面|规律/.test(t)?'J':(/随性|即兴|灵活|自由|冲动|跳脱|散漫|临时|直接|热烈/.test(t)?'P':pickBy(['J','P'],h+7));
@@ -3829,7 +3829,7 @@ function renderRel2Graph(p){
     if(c.avatar)g.appendChild(r2Svg('image',{href:c.avatar,x:pt.x-pt.r,y:pt.y-pt.r,width:pt.r*2,height:pt.r*2,preserveAspectRatio:'xMidYMid slice','clip-path':`url(#${pt.clip})`}));
     else{const ini=r2Svg('text',{class:'r2-node-initial',x:pt.x,y:pt.y+8,'font-size':24});ini.textContent=(c.name||'？').slice(0,1);g.appendChild(ini)}
     const nm=r2Svg('text',{class:'r2-node-name',x:pt.x,y:pt.y+pt.r+17});nm.textContent=c.name||'未命名';g.appendChild(nm);
-    const sb=r2Svg('text',{class:'r2-node-sub',x:pt.x,y:pt.y+pt.r+31});sb.textContent=(charRole(c)==='supporting'?'配角 · ':'')+String(c.identity||'主角').slice(0,9);g.appendChild(sb);
+    const sb=r2Svg('text',{class:'r2-node-sub',x:pt.x,y:pt.y+pt.r+31});sb.textContent=(charRole(c)==='supporting'?'配角 · ':'')+String(c.identity||'主角').slice(0,7);g.appendChild(sb);
     g.addEventListener('click',ev=>{ev.stopPropagation();relState.charId=c.id;relState.draft=null;renderRelationsPage()});
     gNodes.appendChild(g);
   });
@@ -3839,7 +3839,7 @@ function renderRel2Graph(p){
   if(center.avatar)gC.appendChild(r2Svg('image',{href:center.avatar,x:cx-pos[center.id].r,y:cy-pos[center.id].r,width:pos[center.id].r*2,height:pos[center.id].r*2,preserveAspectRatio:'xMidYMid slice','clip-path':`url(#${pos[center.id].clip})`}));
   else{const ini=r2Svg('text',{class:'r2-node-initial',x:cx,y:cy+10,'font-size':32});ini.textContent=(center.name||'？').slice(0,1);gC.appendChild(ini)}
   const nm=r2Svg('text',{class:'r2-node-name center',x:cx,y:cy+pos[center.id].r+22});nm.textContent=center.name||'未命名人物';gC.appendChild(nm);
-  const sb=r2Svg('text',{class:'r2-node-sub',x:cx,y:cy+pos[center.id].r+38});sb.textContent=[center.mbti,roleLabel(center),String(center.identity||'').slice(0,10)].filter(Boolean).join(' · ');gC.appendChild(sb);
+  const sb=r2Svg('text',{class:'r2-node-sub',x:cx,y:cy+pos[center.id].r+38});sb.textContent=[center.mbti,roleLabel(center)].filter(Boolean).join(' · ');gC.appendChild(sb);
   gC.addEventListener('click',ev=>{ev.stopPropagation();if(relState.draft){relState.draft=null;renderRelationsPage()}});
   gNodes.appendChild(gC);svg.appendChild(gNodes);
   if(!rels.length){const t=r2Svg('text',{class:'r2-note',x:cx,y:H-22});t.textContent='还没有与 TA 直接相连的人物，在右侧选择对象添加第一条关系。';svg.appendChild(t)}
