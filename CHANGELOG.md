@@ -2,6 +2,35 @@
 
 单文件 Web 应用，源码入口为 `index.html`。本文件随 GitHub 备份同步更新，按版本记录每次上线/同步的变更。
 
+## [v1.6.0] - 2026-12-30
+
+**整本剧本生成/修改 / 云端登录同步 / 垃圾桶 / 批注片段替换 / 文案（宣传片 TVC）模式 · 线上部署版**
+
+### 新增 · 整本剧本工作流
+- 剧本视图改为「一次生成 / 修改完整剧本」：项目级新增 `scriptVersions`、`scriptVerIdx`、`scriptNotes`、`revDraft`，各场 `s.script` 仍为存储单元，由完整正文按分场标题精确锚点拆分回写（`fullScriptRaw` / `splitFullScript` / `applyFullText`）。
+- `generate()` 按约 2200 字预算分批（`buildFullBatches` / `buildFullMessages`），对用户是一次点击、流式写入同一正文区，批间以前文衔接；中断保留已完成部分，重新生成前确认，`autoExtractCharactersFull` 整本识别新配角。
+- 修改模式整本送 AI；定版按小/较大/大修改递增 `X.Y.Z` 版本号并标记全部场次 confirmed；`syncProjectAfterRevision` 整本对比回写各场标题/内外景/时间/地点/出场人物、人物档案、大纲、梗概与世界观，弹窗逐项汇总；无 API 时 `localCastSyncAll/One` 兜底。批注、校对、复制、确认、国内格式切换均改为整本操作，`cnScriptToHollywood` 切回好莱坞格式时还原标题与对白。
+
+### 新增 · 云端登录与同步
+- 引入 `workbuddy-cloud-sdk`，云端表 `studio_states` 按 `owner_id` 与 RLS 隔离；新增 `#authModal`（手机号验证码 / 微信 / WorkBuddy 登录）与顶栏 `#syncBtn`（登录同步 / 保存同步 / 已同步 / 同步中）。
+- `afterLoginSync` 按云端与本机数据状态决定上传、覆盖或比对 `rev` 后确认；`uploadCloud` 按 `owner_id` upsert；`saveAndSync` / `scheduleAutoSync(6s)` 与 ⌘/Ctrl+S 手动同步。
+
+### 新增 · 日历、垃圾桶与无项目切模式
+- 首页创作日历改由 `works` 数组驱动，摘要、活跃格点与当日详情可添加 / 改名 / 删除。
+- 新增 `S.trash` 垃圾桶（`#projTrashPanel`）：各入口删除项目改为移入垃圾桶，支持恢复、彻底删除与清空。
+- 无项目时也能切换 剧本 / 小说 / 文案 模式（写入 `S.ui.globalMode`），新建项目默认沿用当前模式。
+
+### 新增 · 批注片段替换
+- 带引用原文（quote）的批注新增「替换该片段」：`#noteReplaceModal`，`replaceQuoteInProject` 仅替换该片段并记版本、批注置 done、可撤回；AI 仅改写该片段，`aiNoteReplace` 失败时本地兜底。
+
+### 新增 · 文案（宣传片 / TVC）模式
+- 第三种项目模式 `copy`：TVC 分镜格式系统提示（`COPY_SYSTEM_PROMPT`，镜号｜分镜标题/时长/画面/旁白/字幕/音效/宣传点），宣传点设计视图与分组，分镜编辑器（`#shotEditor` 含镜号、时长、拍摄地点、分镜标题、出镜人物、宣传点、画面内容、旁白台词、字幕音效）。
+- 生成 / 修改定版 / 同步 / 导出全面适配：文案导出 txt/docx/pdf 走文案内容，分镜表 docx（`buildCopyScenesDocxBody`）与 xlsx（`buildCopyScenesSheet`）含分镜标题与宣传点。
+
+### 依赖与校验
+- 本仓库同步备份 `libs/` 三个静态解析库（`pdf.min.js`、`pdf.worker.min.js`、`mammoth.browser.min.js`），保证从仓库单独打开时 PDF / Word 导入解析可用；云端 SDK 由 CDN 加载。
+- `index.html` 共 673,100 字节 / 9,494 行，相对 v1.5.0 新增 1,718 行、删改 511 行；与线上部署版 sha256 一致。整本生成/修改/定版同步、垃圾桶、日历、批注替换、登录同步 UI 与 390px 移动端均测试通过。
+
 ## [v1.5.0] - 2026-12-30
 
 **人物定位自选 / 剧本修改模式与版本号 / 人物表与场景表导出 · 线上部署版**
