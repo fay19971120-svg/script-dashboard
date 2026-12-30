@@ -1654,6 +1654,18 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
   .api-model-row .inp{flex:1 1 180px}
   .api-model-row .btn{flex:1 1 auto}
 }
+/* 导出格式菜单 */
+.export-wrap{position:relative;display:inline-flex}
+#exportScript::after{content:"▾";margin-left:5px;font-size:10px;opacity:.7}
+.export-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:232px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.14);padding:6px;z-index:80;display:flex;flex-direction:column;gap:2px}
+.export-menu[hidden]{display:none}
+.export-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 12px;border:0;background:transparent;border-radius:8px;text-align:left;color:var(--ink);cursor:pointer;width:100%}
+.export-menu button b{font-size:13px;font-weight:600}
+.export-menu button small{font-size:11.5px;color:var(--ink-3);line-height:1.4}
+.export-menu button:hover{background:var(--accent-soft)}
+@media(max-width:720px){
+  .export-menu{min-width:216px}
+}
 </style>
 </head>
 <body data-ui>
@@ -2001,7 +2013,14 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
           <span class="spacer" style="flex:1"></span>
           <button class="btn sm" id="proofBtn" title="检查错别字、病句与标点，并选择是否修改">校对</button>
           <button class="btn sm" id="copyScript">复制本场</button>
-          <button class="btn sm" id="exportScript">导出全剧</button>
+          <span class="export-wrap" id="exportWrap">
+            <button class="btn sm" id="exportScript" aria-haspopup="true" aria-expanded="false">导出全剧</button>
+            <div class="export-menu" id="exportMenu" role="menu" hidden>
+              <button type="button" data-exp="txt" role="menuitem"><b>纯文本</b><small>.txt · 便于备份与粘贴</small></button>
+              <button type="button" data-exp="docx" role="menuitem"><b>Word 文档</b><small>.docx · 保留标题与段落格式</small></button>
+              <button type="button" data-exp="pdf" role="menuitem"><b>PDF 文档</b><small>.pdf · 在打印面板选择存储为 PDF</small></button>
+            </div>
+          </span>
         </div>
         <div class="gen-bar">
           <div class="gi"><label>当前场次</label><b id="genSceneName">—</b></div>
@@ -2171,11 +2190,11 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
     <div class="modal-body">
       <div class="note-box" style="margin-bottom:18px">
         <b>一键分析人物与世界观</b>
-        <p>上传或粘贴剧本、小说、故事文本。创作台会调用您配置的 API，识别作品名称、题材、梗概、人物小传、世界观与推荐分组，并创建一个新项目。</p>
+        <p>上传或粘贴剧本、小说、故事文本（支持 .txt / .md / .pdf / .doc / .docx）。创作台会调用您配置的 API，识别作品名称、题材、梗概、人物小传、世界观与推荐分组，并创建一个新项目。</p>
       </div>
       <label class="import-drop" for="importFile">
-        <input type="file" id="importFile" accept=".txt,.md,.text,text/plain,text/markdown">
-        <div><b>点击选择文本文件</b><small>支持 .txt / .md / .text，建议单次 6 万字以内</small></div>
+        <input type="file" id="importFile" accept=".txt,.md,.markdown,.text,.pdf,.doc,.docx,text/plain,text/markdown,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        <div><b>点击选择文件</b><small>支持 .txt / .md / .pdf / .doc / .docx，建议单次 6 万字以内</small></div>
       </label>
       <div class="import-meta" id="importFileMeta"></div>
       <div class="field"><label>作品文本 <span class="hint">也可以直接粘贴到这里</span></label><textarea class="ta big" id="importText" style="min-height:220px" placeholder="粘贴已有作品文本"></textarea></div>
@@ -2402,8 +2421,8 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
       <div class="field"><label>类型 / 题材 <span class="hint">选填</span></label><input class="inp" id="newProjGenre" placeholder="留空会参考名称与导入内容自动判断"></div>
       <div class="field" style="margin-bottom:0"><label>导入文件 <span class="hint">选填：上传或粘贴已有作品，创建时自动分析并填入人物、素材与场次</span></label>
         <label class="import-drop np-drop" for="newProjFile">
-          <input type="file" id="newProjFile" accept=".txt,.md,.text,text/plain,text/markdown">
-          <div><b>选择文本文件</b><small>支持 .txt / .md / .text，也可以直接粘贴到下方</small></div>
+          <input type="file" id="newProjFile" accept=".txt,.md,.markdown,.text,.pdf,.doc,.docx,text/plain,text/markdown,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <div><b>选择文件</b><small>支持 .txt / .md / .pdf / .doc / .docx，也可以直接粘贴到下方</small></div>
         </label>
         <div class="import-meta" id="newProjFileMeta"></div>
         <textarea class="ta" id="newProjText" placeholder="选填：把已有剧本、小说或故事文本粘贴到这里"></textarea>
@@ -2422,7 +2441,7 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
     <div class="modal-head"><h2>使用说明</h2><button class="x" data-close="helpModal">&times;</button></div>
     <div class="modal-body" style="font-size:13.5px;line-height:1.85;color:var(--ink-2)">
       <p><b style="color:var(--ink)">准备素材：</b></p>
-      <p>① 点击顶部<b>导入作品</b>，上传或粘贴剧本、小说、文本，可用 API 一键分析并创建人物、世界观、大纲与推荐分组。新建项目时也可以直接导入文件或粘贴文本，创建后会自动分析并填入人物、素材与场次；没有配置 API 时用本地规则拆分。</p>
+      <p>① 点击顶部<b>导入作品</b>，上传或粘贴剧本、小说、文本（支持 .txt / .md / .pdf / .doc / .docx），可用 API 一键分析并创建人物、世界观、大纲与推荐分组。新建项目时也可以直接导入文件或粘贴文本，创建后会自动分析并填入人物、素材与场次；没有配置 API 时用本地规则拆分。</p>
       <p>② 在<b>人物窗口</b>点「创建人物」或「创建配角」：所有字段都不是必填，没填的部分会参考已写内容与当前项目自动补全。配角也可以只写一句描述让 AI 生成，或在推演剧本后自动识别出场的新角色并加入。人物卡片右上角的 × 可以快速删除人物，卡片上方的搜索框可以按姓名、身份、MBTI 等查找。<b>MBTI</b>只作为理解人物的思考辅助，不会写进剧本。</p>
       <p>③ 在<b>世界观设定</b>写下故事的时代、地点与规则，作为写戏的环境依据；名称或内容留空时也会自动补全。</p>
       <p>④ 人物与世界观都支持独立<b>分组</b>；<b>素材组</b>则把两类素材一起打包。编排场景时可分别一键调用，也可单独挑选。</p>
@@ -2436,7 +2455,7 @@ html[data-skin="night"] .rel2-item:hover{background:rgba(255,255,255,.06)}
       <p>2️⃣ 在<b>场景编排</b>新增场次：可点素材组整组带入，也可单独勾选人物与设定；再写清目标、冲突与节拍。</p>
       <p>3️⃣ 到<b>剧本输出</b>点「生成／重写本场」，人工修改后「确认本场」，再推进下一场。生成后可以直接修改正文；右侧可以添加<b>批注</b>（先在正文中选中一句或一段再添加，就能只针对该处提意见），再按批注让 AI 修改；「版本」记录每一步改动，可以随时<b>撤回、重做</b>或点回某个版本；输出前点「<b>校对</b>」，会逐条列出错别字、病句与标点问题，由你决定是否采纳。剧本生成后会自动识别本场新出现的配角并加入人物窗口，可随时修改。</p>
       <p style="margin-top:16px"><b style="color:var(--ink)">可拍摄铁律</b>：引擎被要求只写镜头和麦克风能记录的内容——台词、动作、表情、走位、环境与声音。凡「他感觉到」「她想起」「他陷入回忆」一类不可拍摄的表达，都会被禁止。</p>
-      <p><b style="color:var(--ink)">格式</b>：前期用好莱坞标准格式与客户沟通；定稿后可切「国内剧本格式」查看与导出。</p>
+      <p><b style="color:var(--ink)">格式</b>：前期用好莱坞标准格式与客户沟通；定稿后可切「国内剧本格式」查看与导出。导出全剧时可选纯文本（.txt）、Word 文档（.docx）或 PDF。</p>
       <p><b style="color:var(--ink)">Bug 反馈</b>：进入「本地作者管理」的「Bug 反馈」页，可以把使用中遇到的问题统一记下来（类型、严重程度、所在页面、状态），按状态、类型或关键词筛选，点「复制全部」即可把清单发给维护的人。</p>
       <p style="margin-top:16px;color:var(--ink-3)">数据保存在本机浏览器（localStorage）。清理浏览器数据会一并清除作品，重要稿件请及时「导出全剧」备份。</p>
     </div>
@@ -5046,20 +5065,257 @@ $('#copyScript').onclick=async()=>{
   const t=$('#scriptText').value;if(!t.trim()){toast('没有可复制的内容',true);return}
   try{await navigator.clipboard.writeText(t);toast(isNovel(P())?'已复制本章小说':'已复制本场剧本')}catch(e){toast('复制失败，请手动选择',true)}
 };
-$('#exportScript').onclick=()=>{
-  const p=P();if(!p||!p.scenes.length){toast(isNovel(p)?'没有可导出的小说':'没有可导出的剧本',true);return}
-  const names=p.characters.map(c=>c.name),novel=isNovel(p),unit=novel?'章':'场';
+/* ---------- 导出剧本 / 小说：TXT / Word(.docx) / PDF ---------- */
+function currentExportDoc(){
+  const p=P();if(!p||!p.scenes.length)return null;
+  const novel=isNovel(p),names=p.characters.map(c=>c.name),unit=novel?'章':'场';
+  const scenes=p.scenes.map((s,i)=>{
+    const raw=s.script||'';
+    const shown=!novel&&scriptFmt==='cn'?toChineseFormat(raw,names):raw;
+    return {no:s.no||i+1,heading:s.heading||'',text:shown,empty:!raw.trim()};
+  });
+  return {p,novel,unit,scenes};
+}
+function exportBaseName(p){
+  const novel=isNovel(p);
+  return (p.title||(novel?'小说':'剧本'))+'_'+(novel?'小说':(scriptFmt==='cn'?'国内格式':'好莱坞格式'));
+}
+function triggerDownload(blob,filename){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function exportScriptTxt(){
+  const d=currentExportDoc();
+  if(!d){toast(isNovel(P())?'没有可导出的小说':'没有可导出的剧本',true);return}
+  const {p,novel,unit,scenes}=d;
   const parts=[`《${p.title}》 ${novel?'小说':'剧本'}`,p.genre?'题材：'+p.genre:'', '', '【故事梗概】',p.logline||'（未填写）',''];
-  p.scenes.forEach(s=>{
-    const raw=s.script||('（本'+unit+'暂无正文）');
+  scenes.forEach(s=>{
     parts.push('—'.repeat(20));
-    parts.push(!novel&&scriptFmt==='cn'?toChineseFormat(raw,names):raw);
+    parts.push(s.empty?'（本'+unit+'暂无正文）':s.text);
     parts.push('');
   });
   const blob=new Blob(['\ufeff'+parts.join('\n')],{type:'text/plain;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(p.title||(novel?'小说':'剧本'))+'_'+(novel?'小说':(scriptFmt==='cn'?'国内格式':'好莱坞格式'))+'.txt';
-  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast(novel?'已导出全本小说':'已导出全剧剧本');
+  triggerDownload(blob,exportBaseName(p)+'.txt');
+  toast(novel?'已导出全本小说':'已导出全剧剧本');
+}
+function exportEscHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function splitTextBlocks(text){
+  const out=[];let cur=[];
+  String(text||'').replace(/\r\n?/g,'\n').split('\n').forEach(line=>{
+    const t=line.replace(/\s+$/,'');
+    if(!t.trim()){if(cur.length){out.push(cur);cur=[]}}
+    else cur.push(t);
+  });
+  if(cur.length)out.push(cur);
+  return out;
+}
+function isSceneHeadLine(t){
+  const s=String(t||'').replace(/^#{1,6}\s*/,'').trim();
+  return /^(INT|EXT|INT\.?\/EXT|I\/E)[\.\s]/i.test(s)||/^(内景|外景|内外景|内\/外景)/.test(s)||/^第[一二三四五六七八九十百零〇0-9]{1,6}[场章]/.test(s);
+}
+function exportBodyHtml(d){
+  const {p,novel,unit,scenes}=d;
+  const title=exportEscHtml(p.title||(novel?'未命名小说':'未命名剧本'));
+  const meta=[novel?'小说':'剧本',p.genre?exportEscHtml(p.genre):'',new Date().toLocaleDateString('zh-CN')].filter(Boolean).join(' · ');
+  let html=`<header class="cover"><h1>《${title}》</h1><div class="meta">${meta}</div></header>`;
+  html+=`<section class="logline"><h2>故事梗概</h2><p>${exportEscHtml(p.logline||'（未填写）').replace(/\n/g,'<br>')}</p></section>`;
+  scenes.forEach(s=>{
+    html+=`<section class="scene"><div class="scene-no">第 ${s.no} ${unit}</div>`;
+    if(s.empty){html+='<p class="empty">（本'+unit+'暂无正文）</p>'}
+    else{
+      splitTextBlocks(s.text).forEach(lines=>{
+        if(lines.length===1&&isSceneHeadLine(lines[0]))html+=`<p class="scene-head">${exportEscHtml(lines[0])}</p>`;
+        else html+='<p>'+lines.map(l=>isSceneHeadLine(l)?`<strong>${exportEscHtml(l)}</strong>`:exportEscHtml(l)).join('<br>')+'</p>';
+      });
+    }
+    html+='</section>';
+  });
+  return html;
+}
+function exportPrintCss(){
+  return `@page{size:A4;margin:22mm 20mm 24mm}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;color:#1a1a1a;font-size:12pt;line-height:1.95;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cover{text-align:center;padding:8mm 0 10mm;border-bottom:1px solid #d9d6cf;margin-bottom:11mm}
+.cover h1{font-size:25pt;font-weight:700;letter-spacing:.06em;margin:0 0 10pt}
+.meta{font-size:10.5pt;color:#666;letter-spacing:.08em}
+.logline{margin:0 0 12mm}
+.logline h2{font-size:12pt;letter-spacing:.3em;margin:0 0 6pt;color:#444;font-weight:700}
+.logline p{margin:0;text-indent:2em;color:#333;white-space:pre-wrap}
+.scene{margin:0 0 10mm}
+.scene-no{font-family:"PingFang SC","Heiti SC","SimHei",sans-serif;font-size:10.5pt;color:#888;letter-spacing:.12em;margin:0 0 6pt;padding-bottom:3pt;border-bottom:1px dashed #ddd}
+.scene p{margin:0 0 7pt;white-space:pre-wrap;word-break:break-word;text-align:justify}
+.scene-head{font-weight:700;font-family:"PingFang SC","Heiti SC","SimHei",sans-serif;font-size:12.5pt;letter-spacing:.02em;margin-top:2pt}
+.scene strong{font-weight:700}
+.empty{color:#999}
+.scene-head,.scene-no{break-after:avoid}`;
+}
+function exportPdfHtml(d){
+  const title=exportEscHtml(d.p.title||'未命名');
+  const toolbar=`<div class="print-bar"><div><b>《${title}》</b><small>在打印面板里把目标选为「存储为 PDF」即可保存</small></div><button type="button" onclick="window.print()">存储为 PDF</button></div>`;
+  const barCss=`.print-bar{position:fixed;left:0;right:0;top:0;height:54px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 22px;background:#1f2328;color:#fff;font-family:-apple-system,"PingFang SC",sans-serif;font-size:13px;z-index:99}
+.print-bar small{opacity:.72;margin-left:12px;font-size:12px}
+.print-bar button{padding:8px 20px;border-radius:999px;border:0;background:#d8f36a;color:#1b2112;font-weight:600;font-size:13px;cursor:pointer;flex:none}
+body{padding:80px 24px 48px;background:#f4f1ea}
+.cover,.logline,.scene{max-width:760px;margin-left:auto;margin-right:auto;background:#fff}
+.cover{padding:34px 40px 26px;margin-bottom:0}
+.logline{padding:6px 40px 4px;margin-bottom:0}
+.scene{padding:0 40px;margin-bottom:0}
+.scene:last-child{padding-bottom:36px}
+@media print{.print-bar{display:none!important}body{padding:0!important;background:#fff!important}.cover,.logline,.scene{max-width:none;padding:0;margin:0 0 10mm;background:transparent}.cover{padding:6mm 0 10mm}}`;
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>《${title}》· PDF</title><style>${exportPrintCss()}\n${barCss}</style></head><body>${toolbar}${exportBodyHtml(d)}</body></html>`;
+}
+function exportScriptPdf(){
+  const d=currentExportDoc();
+  if(!d){toast(isNovel(P())?'没有可导出的小说':'没有可导出的剧本',true);return}
+  const html=exportPdfHtml(d);
+  const bridge=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.printPage;
+  if(bridge){
+    bridge.postMessage({html,title:'《'+(d.p.title||'未命名')+'》'});
+    toast('已打开打印面板，选择「存储为 PDF」即可保存');
+    return;
+  }
+  let w=null;
+  try{w=window.open('', '_blank')}catch(e){}
+  if(w){
+    try{
+      w.document.open();w.document.write(html);w.document.close();
+      setTimeout(()=>{try{w.focus();w.print()}catch(e){}},500);
+      toast('已打开打印页面，选择「存储为 PDF」即可保存');
+      return;
+    }catch(e){}
+  }
+  const old=document.getElementById('printFrame');if(old)old.remove();
+  const ifr=document.createElement('iframe');ifr.id='printFrame';ifr.setAttribute('aria-hidden','true');
+  ifr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none';
+  document.body.appendChild(ifr);
+  const doc=ifr.contentWindow.document;doc.open();doc.write(html);doc.close();
+  setTimeout(()=>{
+    try{ifr.contentWindow.focus();ifr.contentWindow.print()}catch(e){}
+    setTimeout(()=>{try{ifr.remove()}catch(e){}},60000);
+  },350);
+  toast('已调起打印面板，选择「存储为 PDF」即可保存');
+}
+let _crcTable=null;
+function crc32(u8){
+  if(!_crcTable){_crcTable=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;_crcTable[n]=c>>>0}}
+  let c=0xFFFFFFFF;
+  for(let i=0;i<u8.length;i++)c=_crcTable[(c^u8[i])&0xFF]^(c>>>8);
+  return (c^0xFFFFFFFF)>>>0;
+}
+function zipStoreBlob(files){
+  const enc=new TextEncoder(),parts=[],central=[];let offset=0;
+  const now=new Date();
+  const dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((Math.floor(now.getSeconds()/2))&31);
+  const dosDate=(((now.getFullYear()-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+  files.forEach(f=>{
+    const name=enc.encode(f.name),data=typeof f.data==='string'?enc.encode(f.data):f.data;
+    const crc=crc32(data),size=data.length;
+    const lh=new Uint8Array(30+name.length),dv=new DataView(lh.buffer);
+    dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(6,0x0800,true);dv.setUint16(8,0,true);
+    dv.setUint16(10,dosTime,true);dv.setUint16(12,dosDate,true);dv.setUint32(14,crc,true);dv.setUint32(18,size,true);dv.setUint32(22,size,true);
+    dv.setUint16(26,name.length,true);dv.setUint16(28,0,true);lh.set(name,30);
+    parts.push(lh,data);
+    const ch=new Uint8Array(46+name.length),cv=new DataView(ch.buffer);
+    cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);
+    cv.setUint16(10,0,true);cv.setUint16(12,dosTime,true);cv.setUint16(14,dosDate,true);cv.setUint32(16,crc,true);cv.setUint32(20,size,true);cv.setUint32(24,size,true);
+    cv.setUint16(28,name.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);
+    ch.set(name,46);central.push(ch);
+    offset+=lh.length+size;
+  });
+  let cdSize=0;central.forEach(c=>cdSize+=c.length);
+  const eocd=new Uint8Array(22),ev=new DataView(eocd.buffer);
+  ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);
+  ev.setUint32(12,cdSize,true);ev.setUint32(16,offset,true);ev.setUint16(20,0,true);
+  return new Blob([...parts,...central,eocd],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function xmlEscape(s){return String(s==null?'':s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function docxRun(text,opt){
+  opt=opt||{};
+  const pr=[];
+  if(opt.font)pr.push(`<w:rFonts w:ascii="${opt.font}" w:hAnsi="${opt.font}" w:eastAsia="${opt.font}"/>`);
+  if(opt.bold)pr.push('<w:b/><w:bCs/>');
+  if(opt.size)pr.push(`<w:sz w:val="${opt.size}"/><w:szCs w:val="${opt.size}"/>`);
+  if(opt.color)pr.push(`<w:color w:val="${opt.color}"/>`);
+  const rpr=pr.length?`<w:rPr>${pr.join('')}</w:rPr>`:'';
+  const inner=String(text).split('\n').map(l=>`<w:t xml:space="preserve">${xmlEscape(l)}</w:t>`).join('<w:br/>');
+  return `<w:r>${rpr}${inner}</w:r>`;
+}
+function docxPara(runs,opt){
+  opt=opt||{};
+  const pr=[];
+  if(opt.align)pr.push(`<w:jc w:val="${opt.align}"/>`);
+  if(opt.indentFirst)pr.push(`<w:ind w:firstLine="${opt.indentFirst}"/>`);
+  const sp=[];
+  if(opt.before!=null)sp.push(`w:before="${opt.before}"`);
+  if(opt.after!=null)sp.push(`w:after="${opt.after}"`);
+  if(opt.line!=null)sp.push(`w:line="${opt.line}" w:lineRule="auto"`);
+  if(sp.length)pr.push(`<w:spacing ${sp.join(' ')}/>`);
+  return `<w:p>${pr.length?`<w:pPr>${pr.join('')}</w:pPr>`:''}${runs}</w:p>`;
+}
+function buildDocxDocument(d){
+  const {p,novel,unit,scenes}=d;
+  const paras=[];
+  paras.push(docxPara(docxRun('《'+(p.title||'未命名')+'》',{bold:true,size:44,font:'宋体'}),{align:'center',after:100,line:320}));
+  const meta=[novel?'小说':'剧本',p.genre||'',new Date().toLocaleDateString('zh-CN')].filter(Boolean).join(' · ');
+  paras.push(docxPara(docxRun(meta,{size:21,color:'666666',font:'宋体'}),{align:'center',after:320}));
+  paras.push(docxPara(docxRun('故事梗概',{bold:true,size:24,font:'黑体'}),{before:120,after:80}));
+  paras.push(docxPara(docxRun(p.logline||'（未填写）',{size:24,font:'宋体',color:'333333'}),{indentFirst:480,line:360,after:200}));
+  scenes.forEach(s=>{
+    paras.push(docxPara(docxRun('第 '+s.no+' '+unit,{size:20,color:'888888',font:'黑体'}),{before:280,after:80}));
+    if(s.empty){
+      paras.push(docxPara(docxRun('（本'+unit+'暂无正文）',{size:24,color:'999999',font:'宋体'}),{line:360,after:100}));
+    }else{
+      splitTextBlocks(s.text).forEach(lines=>{
+        if(lines.length===1&&isSceneHeadLine(lines[0])){
+          paras.push(docxPara(docxRun(lines[0],{bold:true,size:26,font:'黑体'}),{before:80,after:100,line:360}));
+        }else{
+          paras.push(docxPara(docxRun(lines.join('\n'),{size:24,font:'宋体'}),{line:360,after:100}));
+        }
+      });
+    }
+  });
+  const sect='<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1247" w:right="1134" w:bottom="1361" w:left="1134" w:header="851" w:footer="992" w:gutter="0"/><w:cols w:space="425"/><w:docGrid w:type="lines" w:linePitch="312"/></w:sectPr>';
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+paras.join('')+sect+'</w:body></w:document>';
+}
+function buildDocxStyles(){
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:eastAsia="宋体" w:cs="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="en-US" w:eastAsia="zh-CN"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>';
+}
+function exportScriptDocx(){
+  const d=currentExportDoc();
+  if(!d){toast(isNovel(P())?'没有可导出的小说':'没有可导出的剧本',true);return}
+  try{
+    const files=[
+      {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'},
+      {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+      {name:'word/_rels/document.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+      {name:'word/document.xml',data:buildDocxDocument(d)},
+      {name:'word/styles.xml',data:buildDocxStyles()}
+    ];
+    const blob=zipStoreBlob(files);
+    triggerDownload(blob,exportBaseName(d.p)+'.docx');
+    toast('已导出 Word 文档（.docx）');
+  }catch(e){toast('导出 Word 失败：'+e.message,true)}
+}
+function closeExportMenu(){
+  const m=$('#exportMenu');if(m&&!m.hidden){m.hidden=true;const b=$('#exportScript');if(b)b.setAttribute('aria-expanded','false')}
+}
+$('#exportScript').onclick=e=>{
+  e.stopPropagation();
+  const p=P();if(!p||!p.scenes.length){toast(isNovel(p)?'没有可导出的小说':'没有可导出的剧本',true);return}
+  const m=$('#exportMenu');const show=m.hidden;m.hidden=!show;$('#exportScript').setAttribute('aria-expanded',String(show));
 };
+$('#exportMenu').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-exp]');if(!b)return;
+  const kind=b.dataset.exp;closeExportMenu();
+  if(kind==='txt')exportScriptTxt();
+  else if(kind==='docx')exportScriptDocx();
+  else if(kind==='pdf')exportScriptPdf();
+});
+document.addEventListener('click',e=>{if(!e.target.closest('#exportWrap'))closeExportMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExportMenu()});
 
 /* ---------- 推演引擎 ---------- */
 const BASE_SYSTEM_PROMPT=`你是「编剧创作台」的创作引擎，一位兼具剧作与小说叙事能力的资深文学编辑。您必须同时遵守故事逻辑、人物真实性与语言品质。
@@ -5247,12 +5503,342 @@ function resetImportModal(){
   $('#analyzeImport').style.display='inline-flex';$('#analyzeImport').textContent='开始分析';$('#analyzeImport').disabled=false;
 }
 $('#topImport').onclick=()=>{resetImportModal();open('importModal')};
-$('#importFile').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  if(f.size>2*1024*1024){toast('文本文件不能超过 2MB',true);e.target.value='';return}
-  try{const text=await f.text();$('#importText').value=text;$('#importFileMeta').textContent=`${f.name} · ${text.length.toLocaleString()} 字符`;toast('文本已载入')}
-  catch(err){toast('文件读取失败',true)}e.target.value='';
-};
+/* ---------- 文件读取：文本 / PDF / Word ---------- */
+const FILE_MAX_BYTES=30*1024*1024;
+const LIB_URLS={pdf:'libs/pdf.min.js',pdfWorker:'libs/pdf.worker.min.js',mammoth:'libs/mammoth.browser.min.js'};
+const _libCache={};
+function libAbs(p){
+  try{
+    const u=new URL(p,location.href);
+    const sc=new URLSearchParams(location.search).get('sharecode');
+    if(sc&&!u.searchParams.has('sharecode'))u.searchParams.set('sharecode',sc);
+    return u.href;
+  }catch(e){return p}
+}
+function loadLib(key){
+  if(_libCache[key])return _libCache[key];
+  _libCache[key]=new Promise((res,rej)=>{
+    const s=document.createElement('script');s.src=libAbs(LIB_URLS[key]);s.async=true;
+    s.onload=()=>res();
+    s.onerror=()=>{delete _libCache[key];try{s.remove()}catch(e){}rej(new Error('解析组件加载失败，请检查网络后重试'))};
+    document.head.appendChild(s);
+  });
+  return _libCache[key];
+}
+function fileExtOf(name){const m=/\.([a-z0-9]+)$/i.exec(String(name||''));return m?m[1].toLowerCase():''}
+function normalizeExtractedText(t){
+  return String(t||'')
+    .replace(/\r\n?/g,'\n')
+    .replace(/\u00a0/g,' ')
+    .replace(/[\u200b\u200c\u200d\ufeff]/g,'')
+    .replace(/[ \t]+\n/g,'\n')
+    .replace(/\n{3,}/g,'\n\n')
+    .trim();
+}
+function decodeTextBytes(buf){
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}
+  catch(e){try{return new TextDecoder('gb18030').decode(buf)}catch(e2){return new TextDecoder('utf-8').decode(buf)}}
+}
+function htmlToPlain(html){
+  const doc=new DOMParser().parseFromString(String(html||''),'text/html');
+  doc.querySelectorAll('script,style,noscript,head,xml').forEach(n=>n.remove());
+  doc.querySelectorAll('br').forEach(n=>n.replaceWith('\n'));
+  doc.querySelectorAll('p,div,li,tr,h1,h2,h3,h4,h5,h6,section,article,blockquote,td,th').forEach(n=>n.append('\n'));
+  return normalizeExtractedText(doc.body?doc.body.textContent:'');
+}
+function rtfToText(rtf){
+  let out='',bytes=[],groupSkip=[false],ucSkip=1,nextSkip=0;
+  const skipping=()=>groupSkip.some(Boolean);
+  const mCodepage=/\\ansicpg(\d+)/.exec(rtf);
+  let enc='windows-1252';
+  if(mCodepage){const n=Number(mCodepage[1]);if(n===936)enc='gbk';else if(n===65001)enc='utf-8';}
+  const flush=()=>{if(bytes.length){try{out+=new TextDecoder(enc).decode(new Uint8Array(bytes))}catch(e){out+=String.fromCharCode.apply(null,bytes)}bytes=[]}};
+  let i=0;const n=rtf.length;
+  while(i<n){
+    const ch=rtf[i];
+    if(ch==='{'){flush();groupSkip.push(false);i++;continue}
+    if(ch==='}'){flush();groupSkip.pop();i++;continue}
+    if(ch==='\\'){
+      const nx=rtf[i+1];
+      if(nx==='\\'||nx==='{'||nx==='}'){
+        flush();
+        if(nextSkip>0)nextSkip--;else if(!skipping())out+=nx;
+        i+=2;continue;
+      }
+      if(nx==='*'){groupSkip[groupSkip.length-1]=true;i+=2;continue}
+      if(nx==="'"){
+        const hex=rtf.substr(i+2,2);
+        if(/^[0-9a-fA-F]{2}$/.test(hex)){
+          if(nextSkip>0)nextSkip--;else if(!skipping())bytes.push(parseInt(hex,16));
+          i+=4;continue;
+        }
+      }
+      if(nx==='~'){flush();if(!skipping())out+=' ';i+=2;continue}
+      if(nx==='-'||nx==='_'){i+=2;continue}
+      if(nx==='\r'||nx==='\n'){flush();if(!skipping())out+='\n';i+=2;continue}
+      const m=/^\\([a-zA-Z]+)(-?\d+)? ?/.exec(rtf.slice(i,i+40));
+      if(m){
+        const word=m[1],arg=m[2]!==undefined?Number(m[2]):null;
+        i+=m[0].length;
+        if(['fonttbl','colortbl','stylesheet','info','pict','object','header','headerl','headerr','footer','footerl','footerr','listtable','listoverridetable','revtbl','rsidtbl','generator','xmlnstbl','themedata','colorschememapping','datastore'].includes(word)){
+          groupSkip[groupSkip.length-1]=true;continue;
+        }
+        if(skipping())continue;
+        if(word==='uc'&&arg!==null){ucSkip=Math.max(0,arg);continue}
+        if(word==='u'&&arg!==null){flush();out+=String.fromCharCode(arg<0?arg+65536:arg);nextSkip=ucSkip;continue}
+        flush();
+        if(word==='par'||word==='line'||word==='sect'||word==='page')out+='\n';
+        else if(word==='tab')out+='\t';
+        else if(word==='emdash')out+='—';
+        else if(word==='endash')out+='–';
+        else if(word==='lquote')out+='‘';
+        else if(word==='rquote')out+='’';
+        else if(word==='ldblquote')out+='“';
+        else if(word==='rdblquote')out+='”';
+        else if(word==='bullet')out+='•';
+        continue;
+      }
+      i+=2;continue;
+    }
+    if(ch==='\r'||ch==='\n'){i++;continue}
+    if(nextSkip>0){nextSkip--;i++;continue}
+    if(!skipping()){flush();out+=ch}
+    i++;
+  }
+  flush();
+  return normalizeExtractedText(out);
+}
+async function extractPdfText(buf){
+  await loadLib('pdf');
+  const pdfjs=window.pdfjsLib;
+  if(!pdfjs)throw new Error('PDF 解析组件不可用');
+  pdfjs.GlobalWorkerOptions.workerSrc=libAbs(LIB_URLS.pdfWorker);
+  let doc;
+  try{
+    doc=await pdfjs.getDocument({data:new Uint8Array(buf),isEvalSupported:false}).promise;
+  }catch(e){
+    if(e&&e.name==='PasswordException')throw new Error('这个 PDF 有密码保护，无法读取');
+    throw new Error('PDF 读取失败：'+((e&&e.message)||'文件可能已损坏'));
+  }
+  const pages=[];
+  try{
+    for(let i=1;i<=doc.numPages;i++){
+      const page=await doc.getPage(i);
+      const tc=await page.getTextContent();
+      let line='',lines=[];
+      (tc.items||[]).forEach(it=>{
+        if(typeof it.str!=='string')return;
+        const str=it.str;
+        if(str){
+          if(line&&/[A-Za-z0-9]$/.test(line)&&/^[A-Za-z0-9]/.test(str))line+=' ';
+          line+=str;
+        }
+        if(it.hasEOL){lines.push(line);line=''}
+      });
+      if(line)lines.push(line);
+      pages.push(lines.join('\n'));
+    }
+  }finally{
+    try{doc.destroy()}catch(e){}
+  }
+  return normalizeExtractedText(pages.filter(s=>s.trim()).join('\n\n').replace(/[\u2E80-\u2FDF\uF900-\uFAFF]/g,ch=>{try{return ch.normalize('NFKC')}catch(e){return ch}}));
+}
+function cfbStreams(buf){
+  const u8=new Uint8Array(buf),dv=new DataView(buf);
+  if(u8.length<512||u8[0]!==0xD0||u8[1]!==0xCF||u8[2]!==0x11||u8[3]!==0xE0)throw new Error('不是有效的 Word 文档');
+  const secSize=1<<dv.getUint16(0x1E,true),miniSize=1<<dv.getUint16(0x20,true);
+  const dirStart=dv.getUint32(0x30,true),miniCutoff=dv.getUint32(0x38,true),minifatStart=dv.getUint32(0x3C,true);
+  const difatStart=dv.getUint32(0x44,true),END=0xFFFFFFFA;
+  if(secSize<128||secSize>65536||miniSize<8||miniSize>secSize)throw new Error('Word 文档结构异常');
+  const secOff=s=>(s+1)*secSize;
+  const fatSects=[];
+  for(let i=0;i<109;i++){const s=dv.getUint32(0x4C+i*4,true);if(s<END)fatSects.push(s)}
+  let ds=difatStart,guard=0;
+  while(ds<END&&guard++<100000){
+    const base=secOff(ds);if(base+secSize>u8.length)break;
+    const cnt=Math.floor(secSize/4)-1;
+    for(let i=0;i<cnt;i++){const s=dv.getUint32(base+i*4,true);if(s<END)fatSects.push(s)}
+    ds=dv.getUint32(base+secSize-4,true);
+  }
+  const fat=[];
+  for(const s of fatSects){
+    const base=secOff(s);if(base+secSize>u8.length)continue;
+    for(let i=0;i<Math.floor(secSize/4);i++)fat.push(dv.getUint32(base+i*4,true));
+  }
+  const chain=start=>{const out=[];let s=start,g=0;while(s<END&&g++<1000000){out.push(s);const nx=fat[s];if(nx===undefined||nx>=END)break;s=nx}return out};
+  const readChain=(start,size)=>{
+    const secs=chain(start);
+    const cap=size!=null?size:secs.length*secSize;
+    const res=new Uint8Array(cap);let p=0;
+    for(const s of secs){
+      if(p>=cap)break;
+      const base=secOff(s);if(base>=u8.length)break;
+      const take=Math.min(secSize,cap-p,u8.length-base);if(take<=0)break;
+      res.set(u8.subarray(base,base+take),p);p+=take;
+    }
+    return p===cap?res:res.subarray(0,p);
+  };
+  const dirBytes=readChain(dirStart,null);
+  const ddv=new DataView(dirBytes.buffer,dirBytes.byteOffset,dirBytes.byteLength);
+  const entries=[];
+  for(let off=0;off+128<=dirBytes.length;off+=128){
+    const nameLen=ddv.getUint16(off+0x40,true);
+    let name='';
+    if(nameLen>=2&&nameLen<=64)name=new TextDecoder('utf-16le').decode(dirBytes.subarray(off,off+nameLen-2));
+    const type=dirBytes[off+0x42];
+    if(type)entries.push({name,type,start:ddv.getUint32(off+0x74,true),size:ddv.getUint32(off+0x78,true)});
+  }
+  const root=entries.find(e=>e.type===5);
+  let mini=null,minifat=[];
+  const loadMini=()=>{
+    if(mini)return;
+    mini=root?readChain(root.start,root.size):new Uint8Array(0);
+    const mf=readChain(minifatStart,null);
+    const mdv=new DataView(mf.buffer,mf.byteOffset,mf.byteLength);
+    for(let i=0;i+4<=mf.length;i+=4)minifat.push(mdv.getUint32(i,true));
+  };
+  const get=name=>{
+    const e=entries.find(x=>x.name===name&&(x.type===2||x.type===1||x.type===5));if(!e)return null;
+    if(e.type===2&&e.size<miniCutoff){
+      loadMini();
+      const out=new Uint8Array(e.size);let s=e.start,p=0,g=0;
+      while(s<END&&p<e.size&&g++<1000000){
+        const base=s*miniSize;if(base>=mini.length)break;
+        const take=Math.min(miniSize,e.size-p,mini.length-base);
+        out.set(mini.subarray(base,base+take),p);p+=take;
+        const nx=minifat[s];if(nx===undefined||nx>=END)break;s=nx;
+      }
+      return p===out.length?out:out.subarray(0,p);
+    }
+    return readChain(e.start,e.size);
+  };
+  return {get,names:entries.map(e=>e.name)};
+}
+function wordFieldCleanup(raw){
+  let out='';const stack=[];
+  for(const ch of raw){
+    const c=ch.codePointAt(0);
+    if(c===0x13){stack.push(0);continue}
+    if(c===0x14){if(stack.length&&stack[stack.length-1]===0)stack[stack.length-1]=1;continue}
+    if(c===0x15){stack.pop();continue}
+    if(stack.length&&stack[stack.length-1]===0)continue;
+    if(c===0x0D||c===0x0B||c===0x0C||c===0x07){out+='\n';continue}
+    if(c===0x09){out+='\t';continue}
+    if(c===0x1E){out+='-';continue}
+    if(c===0xA0){out+=' ';continue}
+    if(c<0x20||c===0x1F)continue;
+    out+=ch;
+  }
+  return out;
+}
+function extractWordBinaryText(buf){
+  const cfb=cfbStreams(buf);
+  const wd=cfb.get('WordDocument');
+  if(!wd)throw new Error('不是有效的 Word 文档');
+  if(wd.length<0x0200)throw new Error('Word 文档损坏');
+  const wdv=new DataView(wd.buffer,wd.byteOffset,wd.byteLength);
+  const flags=wdv.getUint16(0x0A,true);
+  const tbl=cfb.get((flags&0x0200)?'1Table':'0Table')||cfb.get('1Table')||cfb.get('0Table');
+  if(!tbl)throw new Error('Word 文档缺少文本索引');
+  const tdv=new DataView(tbl.buffer,tbl.byteOffset,tbl.byteLength);
+  const ccpText=wdv.getUint32(0x4C,true)||0;
+  const fcClx=wdv.getUint32(0x01A2,true),lcbClx=wdv.getUint32(0x01A6,true);
+  if(!lcbClx||fcClx+lcbClx>tbl.length)throw new Error('Word 文档文本索引损坏');
+  let i=fcClx;const end=fcClx+lcbClx;
+  while(i<end&&tbl[i]===1){const cb=tdv.getUint16(i+1,true);i+=3+cb}
+  if(i>=end||tbl[i]!==2)throw new Error('Word 文档文本片段表损坏');
+  const lcb=tdv.getUint32(i+1,true);
+  const plc=i+5,plcLen=Math.min(lcb,end-plc);
+  if(plcLen<16)throw new Error('Word 文档没有正文');
+  const n=Math.floor((plcLen-4)/12);
+  const latin=new TextDecoder('windows-1252'),utf16=new TextDecoder('utf-16le');
+  const chunks=[];
+  for(let k=0;k<n;k++){
+    const cpS=tdv.getUint32(plc+k*4,true),cpE=tdv.getUint32(plc+(k+1)*4,true);
+    if(cpE<=cpS)continue;
+    if(ccpText&&cpS>=ccpText)continue;
+    const count=Math.min(cpE,ccpText||cpE)-cpS;if(count<=0)continue;
+    const pcd=plc+(n+1)*4+k*8;
+    let fc=tdv.getUint32(pcd+2,true);
+    const compressed=(fc&0x40000000)!==0;
+    fc=fc&0x3FFFFFFF;
+    if(compressed){
+      fc=Math.floor(fc/2);
+      if(fc>=wd.length)continue;
+      chunks.push(latin.decode(wd.subarray(fc,Math.min(wd.length,fc+count))));
+    }else{
+      if(fc>=wd.length)continue;
+      chunks.push(utf16.decode(wd.subarray(fc,Math.min(wd.length,fc+count*2))));
+    }
+  }
+  return normalizeExtractedText(wordFieldCleanup(chunks.join('')));
+}
+async function extractTextFromFile(file){
+  const ext=fileExtOf(file.name);
+  if(file.size>FILE_MAX_BYTES)throw new Error('文件不能超过 30MB');
+  const buf=await file.arrayBuffer();
+  const u8=new Uint8Array(buf);
+  if(ext==='pdf'||(u8[0]===0x25&&u8[1]===0x50&&u8[2]===0x44&&u8[3]===0x46)){
+    return await extractPdfText(buf);
+  }
+  const isZip=u8[0]===0x50&&u8[1]===0x4B&&(u8[2]===0x03||u8[2]===0x05||u8[2]===0x07);
+  const isOle=u8[0]===0xD0&&u8[1]===0xCF&&u8[2]===0x11&&u8[3]===0xE0;
+  if(isZip||ext==='docx'){
+    await loadLib('mammoth');
+    if(!window.mammoth)throw new Error('Word 解析组件不可用');
+    let res;
+    try{res=await window.mammoth.extractRawText({arrayBuffer:buf})}
+    catch(e){throw new Error('Word 文档读取失败：'+((e&&e.message)||'文件可能已损坏'))}
+    return normalizeExtractedText(res&&res.value);
+  }
+  if(isOle){
+    try{return extractWordBinaryText(buf)}
+    catch(e){throw new Error((e&&e.message)||'Word 文档读取失败')}
+  }
+  const head=new TextDecoder('latin1').decode(u8.subarray(0,Math.min(u8.length,1024)));
+  if(head.replace(/^\s+/,'').startsWith('{\\rtf'))return rtfToText(new TextDecoder('latin1').decode(u8));
+  if(/<html|<body|<w:worddocument|<!doctype html/i.test(head))return htmlToPlain(decodeTextBytes(buf));
+  const txt=decodeTextBytes(buf);
+  if(ext==='pdf'||ext==='doc'||ext==='docx'){
+    if(/^\s*</.test(txt))return htmlToPlain(txt);
+    if(ext==='pdf')throw new Error('PDF 读取失败：文件可能已损坏');
+  }
+  return normalizeExtractedText(txt);
+}
+async function loadImportFileInto(target){
+  const f=target.files&&target.files[0];if(!f)return;
+  const isNew=target.id==='newProjFile';
+  const ta=isNew?$('#newProjText'):$('#importText');
+  const meta=isNew?$('#newProjFileMeta'):$('#importFileMeta');
+  const ext=fileExtOf(f.name);
+  if(ext&&!['txt','md','markdown','text','pdf','doc','docx'].includes(ext)&&!/^text\//.test(f.type||'')){
+    toast('支持 .txt / .md / .pdf / .doc / .docx 文件',true);target.value='';return;
+  }
+  if(f.size>FILE_MAX_BYTES){toast('文件不能超过 30MB',true);target.value='';return}
+  const oldMeta=meta.textContent;
+  meta.textContent='正在读取 '+f.name+'…';
+  toast('正在读取 '+f.name+'…');
+  try{
+    const raw=await extractTextFromFile(f);
+    const text=(raw||'').trim();
+    if(!text)throw new Error(ext==='pdf'?'这个 PDF 里没有可提取的文字（可能是扫描件或图片型 PDF）':'文件里没有可读取的文字');
+    if(ext==='pdf'&&text.length<10)throw new Error('这个 PDF 可提取的文字过少，可能是扫描件或图片型 PDF');
+    ta.value=text;
+    ta.dispatchEvent(new Event('input'));
+    meta.textContent=f.name+' · '+text.length.toLocaleString()+' 字符';
+    if(isNew){
+      if(!$('#newProjName').value.trim())$('#newProjName').value=f.name.replace(/\.[^.]+$/,'').slice(0,40);
+      toast('文件已载入，创建时会自动分析');
+    }else{
+      toast('文本已载入');
+    }
+  }catch(err){
+    meta.textContent=oldMeta||'';
+    toast((err&&err.message)||'文件读取失败',true);
+  }
+  target.value='';
+}
+$('#importFile').onchange=e=>loadImportFileInto(e.target);
 $('#importText').addEventListener('input',()=>{importAnalysis=null;$('#importResult').hidden=true;$('#confirmImport').style.display='none';$('#analyzeImport').style.display='inline-flex';$('#analyzeImport').textContent='开始分析'});
 
 /* 新建项目弹窗里的导入区 */
@@ -5261,17 +5847,7 @@ function resetNewProjectModal(){
   $('#newProjText').value='';$('#newProjFile').value='';$('#newProjFileMeta').textContent='';
   const btn=$('#createProj');if(btn){btn.disabled=false;btn.textContent='创建项目'}
 }
-$('#newProjFile').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  if(f.size>2*1024*1024){toast('文本文件不能超过 2MB',true);e.target.value='';return}
-  try{
-    const text=await f.text();$('#newProjText').value=text;
-    $('#newProjFileMeta').textContent=`${f.name} · ${text.length.toLocaleString()} 字符`;
-    if(!$('#newProjName').value.trim())$('#newProjName').value=f.name.replace(/\.(txt|md|text)$/i,'').slice(0,40);
-    toast('文件已载入，创建时会自动分析');
-  }catch(err){toast('文件读取失败',true)}
-  e.target.value='';
-};
+$('#newProjFile').onchange=e=>loadImportFileInto(e.target);
 $('#newProjText').addEventListener('input',()=>{$('#newProjFileMeta').textContent=''});
 
 function aStr(v){return String(v==null?'':v).trim()}
